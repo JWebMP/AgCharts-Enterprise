@@ -17,14 +17,11 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  * Verifies that waterfall series serialize correctly to JSON with cumulative
  * flow data, including positive/negative and total bar styling.
  */
-public class AgWaterfallSeriesTest
-{
+public class AgWaterfallSeriesTest {
     @Test
-    public void testWaterfallBasicConfiguration()
-    {
-        AgWaterfallSeriesOptions<?> series = new AgWaterfallSeriesOptions<>()
-                .setxKey("category")
-                .setValueKey("amount");
+    public void testWaterfallBasicConfiguration() {
+        AgWaterfallSeriesOptions<?> series =
+                new AgWaterfallSeriesOptions<>().setxKey("category").setValueKey("amount");
 
         String json = new JavaScriptPart<>().objectAsString(series);
 
@@ -34,25 +31,24 @@ public class AgWaterfallSeriesTest
     }
 
     @Test
-    public void testWaterfallWithColors()
-    {
+    public void testWaterfallWithColors() {
         AgWaterfallSeriesOptions<?> series = new AgWaterfallSeriesOptions<>()
                 .setxKey("category")
                 .setValueKey("amount")
-                .setFill("#00AA00")          // Green for positive
+                .setFill("#00AA00") // Green for positive
                 .setNegativeFill("#CC0000") // Red for negative
-                .setTotalFill("#0066CC");   // Blue for total
+                .setTotalFill("#0066CC"); // Blue for total
 
         String json = new JavaScriptPart<>().objectAsString(series);
 
         assertTrue(json.contains("\"fill\":\"#00AA00\""), json);
-        assertTrue(json.contains("\"negativeFill\":\"#CC0000\"") || json.contains("\"negative-fill\":\"#CC0000\""), json);
+        assertTrue(
+                json.contains("\"negativeFill\":\"#CC0000\"") || json.contains("\"negative-fill\":\"#CC0000\""), json);
         assertTrue(json.contains("\"totalFill\":\"#0066CC\"") || json.contains("\"total-fill\":\"#0066CC\""), json);
     }
 
     @Test
-    public void testWaterfallWithData()
-    {
+    public void testWaterfallWithData() {
         List<Map<String, Object>> data = new ArrayList<>();
         Map<String, Object> item1 = new HashMap<>();
         item1.put("category", "Starting");
@@ -77,8 +73,7 @@ public class AgWaterfallSeriesTest
     }
 
     @Test
-    public void testWaterfallWithDisplayNames()
-    {
+    public void testWaterfallWithDisplayNames() {
         AgWaterfallSeriesOptions<?> series = new AgWaterfallSeriesOptions<>()
                 .setxKey("category")
                 .setValueKey("amount")
@@ -88,12 +83,13 @@ public class AgWaterfallSeriesTest
         String json = new JavaScriptPart<>().objectAsString(series);
 
         assertTrue(json.contains("\"xName\":\"Stage\"") || json.contains("\"x-name\":\"Stage\""), json);
-        assertTrue(json.contains("\"valueName\":\"Change Amount\"") || json.contains("\"value-name\":\"Change Amount\""), json);
+        assertTrue(
+                json.contains("\"valueName\":\"Change Amount\"") || json.contains("\"value-name\":\"Change Amount\""),
+                json);
     }
 
     @Test
-    public void testWaterfallWithStyling()
-    {
+    public void testWaterfallWithStyling() {
         AgWaterfallSeriesOptions<?> series = new AgWaterfallSeriesOptions<>()
                 .setxKey("category")
                 .setValueKey("amount")
@@ -113,11 +109,9 @@ public class AgWaterfallSeriesTest
     }
 
     @Test
-    public void testWaterfallNullExclusion()
-    {
-        AgWaterfallSeriesOptions<?> series = new AgWaterfallSeriesOptions<>()
-                .setxKey("category")
-                .setValueKey("amount");
+    public void testWaterfallNullExclusion() {
+        AgWaterfallSeriesOptions<?> series =
+                new AgWaterfallSeriesOptions<>().setxKey("category").setValueKey("amount");
 
         String json = new JavaScriptPart<>().objectAsString(series);
 
@@ -125,8 +119,7 @@ public class AgWaterfallSeriesTest
     }
 
     @Test
-    public void testWaterfallCompleteConfiguration()
-    {
+    public void testWaterfallCompleteConfiguration() {
         List<Map<String, Object>> data = new ArrayList<>();
         Map<String, Object> item = new HashMap<>();
         item.put("category", "Q1");
@@ -161,8 +154,7 @@ public class AgWaterfallSeriesTest
     /**
      * Helper to verify that null values are properly excluded.
      */
-    private void assertNoNullFields(String json)
-    {
+    private void assertNoNullFields(String json) {
         assertTrue(!json.contains(":null"), "JSON should not contain null values: " + json);
         assertTrue(!json.contains("undefined"), "JSON should not contain undefined: " + json);
     }

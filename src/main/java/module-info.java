@@ -10,7 +10,6 @@ module com.jwebmp.plugins.agchartsenterprise {
     exports com.jwebmp.plugins.agchartsenterprise.options.series;
 
     requires transitive com.jwebmp.plugins.agcharts;
-
     requires com.jwebmp.client;
     requires com.jwebmp.core;
     requires com.jwebmp.core.angular;
@@ -18,13 +17,27 @@ module com.jwebmp.plugins.agchartsenterprise {
     requires tools.jackson.databind;
     requires static lombok;
 
-    provides IPageConfigurator with AgChartsEnterprisePageConfigurator;
-    provides IGuiceScanModuleInclusions with AgChartsEnterpriseModuleScanInclusion;
+    provides IPageConfigurator with
+            AgChartsEnterprisePageConfigurator;
+    provides IGuiceScanModuleInclusions with
+            AgChartsEnterpriseModuleScanInclusion;
 
-    opens com.jwebmp.plugins.agchartsenterprise to com.google.guice, tools.jackson.databind, com.jwebmp.core;
-    opens com.jwebmp.plugins.agchartsenterprise.implementations to com.google.guice;
-    opens com.jwebmp.plugins.agchartsenterprise.options.gauge to com.google.guice, tools.jackson.databind, com.jwebmp.core;
-    opens com.jwebmp.plugins.agchartsenterprise.options.axes to com.google.guice, tools.jackson.databind, com.jwebmp.core;
-    opens com.jwebmp.plugins.agchartsenterprise.options.series to com.google.guice, tools.jackson.databind, com.jwebmp.core;
-
+    opens com.jwebmp.plugins.agchartsenterprise to
+            com.google.guice,
+            tools.jackson.databind,
+            com.jwebmp.core;
+    opens com.jwebmp.plugins.agchartsenterprise.implementations to
+            com.google.guice;
+    opens com.jwebmp.plugins.agchartsenterprise.options.gauge to
+            com.google.guice,
+            tools.jackson.databind,
+            com.jwebmp.core;
+    opens com.jwebmp.plugins.agchartsenterprise.options.axes to
+            com.google.guice,
+            tools.jackson.databind,
+            com.jwebmp.core;
+    opens com.jwebmp.plugins.agchartsenterprise.options.series to
+            com.google.guice,
+            tools.jackson.databind,
+            com.jwebmp.core;
 }

@@ -8,14 +8,12 @@ import com.jwebmp.plugins.agchartsenterprise.options.gauge.AgRadialGaugeScale;
  * <p>
  * Provides a simple way to instantiate a gauge with value and scale min/max.
  */
-public class AgRadialGauge<J extends AgRadialGauge<J>> extends AgGauge<J>
-{
+public class AgRadialGauge<J extends AgRadialGauge<J>> extends AgGauge<J> {
     private Number value;
     private Number min;
     private Number max;
 
-    public AgRadialGauge(String id, Number value, Number min, Number max)
-    {
+    public AgRadialGauge(String id, Number value, Number min, Number max) {
         super(id);
         this.value = value;
         this.min = min;
@@ -32,8 +30,7 @@ public class AgRadialGauge<J extends AgRadialGauge<J>> extends AgGauge<J>
      * @return this instance for method chaining
      */
     @SuppressWarnings("unchecked")
-    public @org.jspecify.annotations.NonNull J setValue(Number value)
-    {
+    public @org.jspecify.annotations.NonNull J setValue(Number value) {
         this.value = value;
         return (J) this;
     }
@@ -48,8 +45,7 @@ public class AgRadialGauge<J extends AgRadialGauge<J>> extends AgGauge<J>
      * @return this instance for method chaining
      */
     @SuppressWarnings("unchecked")
-    public @org.jspecify.annotations.NonNull J setMin(Number min)
-    {
+    public @org.jspecify.annotations.NonNull J setMin(Number min) {
         this.min = min;
         return (J) this;
     }
@@ -64,8 +60,7 @@ public class AgRadialGauge<J extends AgRadialGauge<J>> extends AgGauge<J>
      * @return this instance for method chaining
      */
     @SuppressWarnings("unchecked")
-    public @org.jspecify.annotations.NonNull J setMax(Number max)
-    {
+    public @org.jspecify.annotations.NonNull J setMax(Number max) {
         this.max = max;
         return (J) this;
     }
@@ -79,13 +74,8 @@ public class AgRadialGauge<J extends AgRadialGauge<J>> extends AgGauge<J>
      * @return the configured radial gauge options
      */
     @Override
-    public AgRadialGaugeOptions<?> getInitialOptions()
-    {
-        AgRadialGaugeScale<?> scale = new AgRadialGaugeScale<>()
-                .setMin(min)
-                .setMax(max);
-        return new AgRadialGaugeOptions<>()
-                .setValue(value)
-                .setScale(scale);
+    public AgRadialGaugeOptions<?> getInitialOptions() {
+        AgRadialGaugeScale<?> scale = new AgRadialGaugeScale<>().setMin(min).setMax(max);
+        return new AgRadialGaugeOptions<>().setValue(value).setScale(scale);
     }
 }

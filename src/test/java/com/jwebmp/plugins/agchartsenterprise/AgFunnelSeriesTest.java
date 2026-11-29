@@ -11,59 +11,50 @@ import static org.junit.jupiter.api.Assertions.*;
 /**
  * Test class for AgFunnelSeriesOptions.
  */
-class AgFunnelSeriesTest
-{
+class AgFunnelSeriesTest {
     private AgFunnelSeriesOptions<?> options;
 
     @BeforeEach
-    void setUp()
-    {
+    void setUp() {
         options = new AgFunnelSeriesOptions<>();
     }
 
     @Test
-    void testBasicConfiguration()
-    {
+    void testBasicConfiguration() {
         assertNotNull(options);
         assertEquals("funnel", options.getType());
     }
 
     @Test
-    void testLabelAndValueProperties()
-    {
-        options.setLabelKey("stage")
-               .setValueKey("count");
+    void testLabelAndValueProperties() {
+        options.setLabelKey("stage").setValueKey("count");
 
         assertEquals("stage", options.getLabelKey());
         assertEquals("count", options.getValueKey());
     }
 
     @Test
-    void testDisplayNames()
-    {
-        options.setLabelName("Stage")
-               .setValueName("Count");
+    void testDisplayNames() {
+        options.setLabelName("Stage").setValueName("Count");
 
         assertEquals("Stage", options.getLabelName());
         assertEquals("Count", options.getValueName());
     }
 
     @Test
-    void testDataBinding()
-    {
+    void testDataBinding() {
         List<?> mockData = List.of();
         options.setData(mockData);
         assertEquals(mockData, options.getData());
     }
 
     @Test
-    void testStageStyling()
-    {
+    void testStageStyling() {
         options.setFill("#4472C4")
-               .setFillOpacity(0.8)
-               .setStroke("#000000")
-               .setStrokeWidth(1)
-               .setCornerRadius(4);
+                .setFillOpacity(0.8)
+                .setStroke("#000000")
+                .setStrokeWidth(1)
+                .setCornerRadius(4);
 
         assertEquals("#4472C4", options.getFill());
         assertEquals(0.8, options.getFillOpacity());
@@ -73,8 +64,7 @@ class AgFunnelSeriesTest
     }
 
     @Test
-    void testOrientation()
-    {
+    void testOrientation() {
         options.setOrientation("vertical");
         assertEquals("vertical", options.getOrientation());
 
@@ -83,11 +73,8 @@ class AgFunnelSeriesTest
     }
 
     @Test
-    void testVisibilityProperties()
-    {
-        options.setVisible(true)
-               .setShowInLegend(true)
-               .setShowInMiniChart(false);
+    void testVisibilityProperties() {
+        options.setVisible(true).setShowInLegend(true).setShowInMiniChart(false);
 
         assertTrue(options.getVisible());
         assertTrue(options.getShowInLegend());
@@ -95,22 +82,21 @@ class AgFunnelSeriesTest
     }
 
     @Test
-    void testCompleteConfiguration()
-    {
+    void testCompleteConfiguration() {
         options.setType("funnel")
-               .setLabelKey("stage")
-               .setValueKey("value")
-               .setLabelName("Stage Name")
-               .setValueName("Stage Value")
-               .setVisible(true)
-               .setShowInLegend(true)
-               .setShowInMiniChart(true)
-               .setFill("#70AD47")
-               .setFillOpacity(0.85)
-               .setStroke("#203864")
-               .setStrokeWidth(2)
-               .setCornerRadius(3)
-               .setOrientation("vertical");
+                .setLabelKey("stage")
+                .setValueKey("value")
+                .setLabelName("Stage Name")
+                .setValueName("Stage Value")
+                .setVisible(true)
+                .setShowInLegend(true)
+                .setShowInMiniChart(true)
+                .setFill("#70AD47")
+                .setFillOpacity(0.85)
+                .setStroke("#203864")
+                .setStrokeWidth(2)
+                .setCornerRadius(3)
+                .setOrientation("vertical");
 
         assertEquals("funnel", options.getType());
         assertEquals("stage", options.getLabelKey());

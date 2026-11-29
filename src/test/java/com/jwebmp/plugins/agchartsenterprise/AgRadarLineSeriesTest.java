@@ -9,15 +9,12 @@ import java.util.List;
 import static org.junit.jupiter.api.Assertions.*;
 
 @DisplayName("Radar Line Series Tests")
-class AgRadarLineSeriesTest
-{
+class AgRadarLineSeriesTest {
     @Test
     @DisplayName("Should create radar line series with basic configuration")
-    void testBasicConfiguration()
-    {
-        AgRadarLineSeriesOptions<?> series = new AgRadarLineSeriesOptions<>()
-                .setAngleKey("category")
-                .setRadiusKey("value");
+    void testBasicConfiguration() {
+        AgRadarLineSeriesOptions<?> series =
+                new AgRadarLineSeriesOptions<>().setAngleKey("category").setRadiusKey("value");
 
         assertEquals("radar-line", series.getType());
         assertEquals("category", series.getAngleKey());
@@ -26,8 +23,7 @@ class AgRadarLineSeriesTest
 
     @Test
     @DisplayName("Should configure radar line series with display names")
-    void testDisplayNames()
-    {
+    void testDisplayNames() {
         AgRadarLineSeriesOptions<?> series = new AgRadarLineSeriesOptions<>()
                 .setAngleKey("category")
                 .setRadiusKey("value")
@@ -40,12 +36,16 @@ class AgRadarLineSeriesTest
 
     @Test
     @DisplayName("Should configure radar line series with data")
-    void testDataConfiguration()
-    {
+    void testDataConfiguration() {
         List<?> testData = List.of(
-                new Object() { public String category = "A"; public double value = 10; },
-                new Object() { public String category = "B"; public double value = 20; }
-        );
+                new Object() {
+                    public String category = "A";
+                    public double value = 10;
+                },
+                new Object() {
+                    public String category = "B";
+                    public double value = 20;
+                });
 
         AgRadarLineSeriesOptions<?> series = new AgRadarLineSeriesOptions<>()
                 .setAngleKey("category")
@@ -58,8 +58,7 @@ class AgRadarLineSeriesTest
 
     @Test
     @DisplayName("Should configure radar line series with line styling")
-    void testLineStyleConfiguration()
-    {
+    void testLineStyleConfiguration() {
         AgRadarLineSeriesOptions<?> series = new AgRadarLineSeriesOptions<>()
                 .setAngleKey("category")
                 .setRadiusKey("value")
@@ -78,8 +77,7 @@ class AgRadarLineSeriesTest
 
     @Test
     @DisplayName("Should configure radar line series with marker styling")
-    void testMarkerStyleConfiguration()
-    {
+    void testMarkerStyleConfiguration() {
         AgRadarLineSeriesOptions<?> series = new AgRadarLineSeriesOptions<>()
                 .setAngleKey("category")
                 .setRadiusKey("value")
@@ -94,8 +92,7 @@ class AgRadarLineSeriesTest
 
     @Test
     @DisplayName("Should configure radar line series visibility and display options")
-    void testVisibilityConfiguration()
-    {
+    void testVisibilityConfiguration() {
         AgRadarLineSeriesOptions<?> series = new AgRadarLineSeriesOptions<>()
                 .setAngleKey("category")
                 .setRadiusKey("value")
@@ -110,8 +107,7 @@ class AgRadarLineSeriesTest
 
     @Test
     @DisplayName("Should handle null values in radar line series configuration")
-    void testNullExclusion()
-    {
+    void testNullExclusion() {
         AgRadarLineSeriesOptions<?> series = new AgRadarLineSeriesOptions<>()
                 .setAngleKey("category")
                 .setRadiusKey("value")
@@ -126,8 +122,7 @@ class AgRadarLineSeriesTest
 
     @Test
     @DisplayName("Should support complete radar line series configuration with all properties")
-    void testCompleteConfiguration()
-    {
+    void testCompleteConfiguration() {
         List<?> testData = List.of(new Object());
 
         AgRadarLineSeriesOptions<?> series = new AgRadarLineSeriesOptions<>()

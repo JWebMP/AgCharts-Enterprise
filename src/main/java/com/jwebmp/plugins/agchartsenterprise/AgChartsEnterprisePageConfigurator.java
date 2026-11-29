@@ -26,28 +26,27 @@ import lombok.Setter;
         pluginArtifactId = "agcharts-enterprise",
         pluginModuleName = "com.jwebmp.plugins.agchartsenterprise",
         pluginLastUpdatedDate = "2025-09-23",
-        pluginStatus = PluginStatus.Released
-)
-
+        pluginStatus = PluginStatus.Released)
 @TsDependency(value = "ag-charts-enterprise", version = "^13.0.0")
-@com.jwebmp.core.base.angular.client.annotations.boot.NgBootImportReference(value = "AgChartsEnterpriseModule", reference = "ag-charts-enterprise")
-@com.jwebmp.core.base.angular.client.annotations.boot.NgBootImportReference(value = "AgChartsModule", reference = "ag-charts-angular")
-public class AgChartsEnterprisePageConfigurator implements IPageConfigurator<AgChartsEnterprisePageConfigurator>
-{
+@com.jwebmp.core.base.angular.client.annotations.boot.NgBootImportReference(
+        value = "AgChartsEnterpriseModule",
+        reference = "ag-charts-enterprise")
+@com.jwebmp.core.base.angular.client.annotations.boot.NgBootImportReference(
+        value = "AgChartsModule",
+        reference = "ag-charts-angular")
+public class AgChartsEnterprisePageConfigurator implements IPageConfigurator<AgChartsEnterprisePageConfigurator> {
     @Getter
     @Setter
     private static String AG_CHARTS_LICENSE_KEY = "";
 
     @Override
-    public IPage<?> configure(IPage<?> page)
-    {
+    public IPage<?> configure(IPage<?> page) {
         // Angular handles resource loading via dependencies
         return page;
     }
 
     @Override
-    public boolean enabled()
-    {
+    public boolean enabled() {
         return true;
     }
 }

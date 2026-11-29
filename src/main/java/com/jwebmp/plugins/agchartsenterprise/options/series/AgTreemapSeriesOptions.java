@@ -32,8 +32,7 @@ import java.util.List;
  * @param <J> the CRTP parameter for fluent API chaining
  */
 @JsonInclude(JsonInclude.Include.NON_NULL)
-public class AgTreemapSeriesOptions<J extends AgTreemapSeriesOptions<J>> extends AgSeriesBaseOptions<J>
-{
+public class AgTreemapSeriesOptions<J extends AgTreemapSeriesOptions<J>> extends AgSeriesBaseOptions<J> {
     // --- Required keys ---
     private String labelKey;
     private String secondaryLabelKey;
@@ -49,6 +48,7 @@ public class AgTreemapSeriesOptions<J extends AgTreemapSeriesOptions<J>> extends
     // --- Identity & linkage ---
     @JsonProperty("id")
     private String id;
+
     private Object context;
 
     // --- Data/visibility/misc ---
@@ -62,6 +62,7 @@ public class AgTreemapSeriesOptions<J extends AgTreemapSeriesOptions<J>> extends
 
     // --- Labels & Styling ---
     private AgSeriesLabelOptions<?> label;
+
     @JsonRawValue
     private String itemStyler;
 
@@ -76,10 +77,10 @@ public class AgTreemapSeriesOptions<J extends AgTreemapSeriesOptions<J>> extends
     // --- Color scale ---
     @JsonRawValue
     private String colorScale;
+
     private Double colorDomain;
 
-    public AgTreemapSeriesOptions()
-    {
+    public AgTreemapSeriesOptions() {
         setType("treemap");
     }
 
@@ -88,8 +89,7 @@ public class AgTreemapSeriesOptions<J extends AgTreemapSeriesOptions<J>> extends
      *
      * @return the label key, or null if not set
      */
-    public String getLabelKey()
-    {
+    public String getLabelKey() {
         return labelKey;
     }
 
@@ -99,8 +99,7 @@ public class AgTreemapSeriesOptions<J extends AgTreemapSeriesOptions<J>> extends
      * @param labelKey the property name
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setLabelKey(String labelKey)
-    {
+    public @org.jspecify.annotations.NonNull J setLabelKey(String labelKey) {
         this.labelKey = labelKey;
         return (J) this;
     }
@@ -110,8 +109,7 @@ public class AgTreemapSeriesOptions<J extends AgTreemapSeriesOptions<J>> extends
      *
      * @return the secondary label key, or null if not set
      */
-    public String getSecondaryLabelKey()
-    {
+    public String getSecondaryLabelKey() {
         return secondaryLabelKey;
     }
 
@@ -121,8 +119,7 @@ public class AgTreemapSeriesOptions<J extends AgTreemapSeriesOptions<J>> extends
      * @param secondaryLabelKey the property name
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setSecondaryLabelKey(String secondaryLabelKey)
-    {
+    public @org.jspecify.annotations.NonNull J setSecondaryLabelKey(String secondaryLabelKey) {
         this.secondaryLabelKey = secondaryLabelKey;
         return (J) this;
     }
@@ -132,8 +129,7 @@ public class AgTreemapSeriesOptions<J extends AgTreemapSeriesOptions<J>> extends
      *
      * @return the value key, or null if not set
      */
-    public String getValueKey()
-    {
+    public String getValueKey() {
         return valueKey;
     }
 
@@ -143,8 +139,7 @@ public class AgTreemapSeriesOptions<J extends AgTreemapSeriesOptions<J>> extends
      * @param valueKey the property name
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setValueKey(String valueKey)
-    {
+    public @org.jspecify.annotations.NonNull J setValueKey(String valueKey) {
         this.valueKey = valueKey;
         return (J) this;
     }
@@ -154,8 +149,7 @@ public class AgTreemapSeriesOptions<J extends AgTreemapSeriesOptions<J>> extends
      *
      * @return the color key, or null if not set
      */
-    public String getColorKey()
-    {
+    public String getColorKey() {
         return colorKey;
     }
 
@@ -165,8 +159,7 @@ public class AgTreemapSeriesOptions<J extends AgTreemapSeriesOptions<J>> extends
      * @param colorKey the property name
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setColorKey(String colorKey)
-    {
+    public @org.jspecify.annotations.NonNull J setColorKey(String colorKey) {
         this.colorKey = colorKey;
         return (J) this;
     }
@@ -176,8 +169,7 @@ public class AgTreemapSeriesOptions<J extends AgTreemapSeriesOptions<J>> extends
      *
      * @return the label display name, or null for default
      */
-    public String getLabelName()
-    {
+    public String getLabelName() {
         return labelName;
     }
 
@@ -187,8 +179,7 @@ public class AgTreemapSeriesOptions<J extends AgTreemapSeriesOptions<J>> extends
      * @param labelName the display name
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setLabelName(String labelName)
-    {
+    public @org.jspecify.annotations.NonNull J setLabelName(String labelName) {
         this.labelName = labelName;
         return (J) this;
     }
@@ -198,8 +189,7 @@ public class AgTreemapSeriesOptions<J extends AgTreemapSeriesOptions<J>> extends
      *
      * @return the secondary label display name, or null for default
      */
-    public String getSecondaryLabelName()
-    {
+    public String getSecondaryLabelName() {
         return secondaryLabelName;
     }
 
@@ -209,8 +199,7 @@ public class AgTreemapSeriesOptions<J extends AgTreemapSeriesOptions<J>> extends
      * @param secondaryLabelName the display name
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setSecondaryLabelName(String secondaryLabelName)
-    {
+    public @org.jspecify.annotations.NonNull J setSecondaryLabelName(String secondaryLabelName) {
         this.secondaryLabelName = secondaryLabelName;
         return (J) this;
     }
@@ -220,8 +209,7 @@ public class AgTreemapSeriesOptions<J extends AgTreemapSeriesOptions<J>> extends
      *
      * @return the value display name, or null for default
      */
-    public String getValueName()
-    {
+    public String getValueName() {
         return valueName;
     }
 
@@ -231,8 +219,7 @@ public class AgTreemapSeriesOptions<J extends AgTreemapSeriesOptions<J>> extends
      * @param valueName the display name
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setValueName(String valueName)
-    {
+    public @org.jspecify.annotations.NonNull J setValueName(String valueName) {
         this.valueName = valueName;
         return (J) this;
     }
@@ -242,8 +229,7 @@ public class AgTreemapSeriesOptions<J extends AgTreemapSeriesOptions<J>> extends
      *
      * @return the color display name, or null for default
      */
-    public String getColorName()
-    {
+    public String getColorName() {
         return colorName;
     }
 
@@ -253,8 +239,7 @@ public class AgTreemapSeriesOptions<J extends AgTreemapSeriesOptions<J>> extends
      * @param colorName the display name
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setColorName(String colorName)
-    {
+    public @org.jspecify.annotations.NonNull J setColorName(String colorName) {
         this.colorName = colorName;
         return (J) this;
     }
@@ -264,8 +249,7 @@ public class AgTreemapSeriesOptions<J extends AgTreemapSeriesOptions<J>> extends
      *
      * @return the series id, or null if not set
      */
-    public String getId()
-    {
+    public String getId() {
         return id;
     }
 
@@ -275,8 +259,7 @@ public class AgTreemapSeriesOptions<J extends AgTreemapSeriesOptions<J>> extends
      * @param id the unique identifier
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setId(String id)
-    {
+    public @org.jspecify.annotations.NonNull J setId(String id) {
         this.id = id;
         return (J) this;
     }
@@ -286,8 +269,7 @@ public class AgTreemapSeriesOptions<J extends AgTreemapSeriesOptions<J>> extends
      *
      * @return the context object, or null if not set
      */
-    public Object getContext()
-    {
+    public Object getContext() {
         return context;
     }
 
@@ -297,8 +279,7 @@ public class AgTreemapSeriesOptions<J extends AgTreemapSeriesOptions<J>> extends
      * @param context the context object passed to callbacks
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setContext(Object context)
-    {
+    public @org.jspecify.annotations.NonNull J setContext(Object context) {
         this.context = context;
         return (J) this;
     }
@@ -308,8 +289,7 @@ public class AgTreemapSeriesOptions<J extends AgTreemapSeriesOptions<J>> extends
      *
      * @return the array of data objects, or null if not set
      */
-    public List<?> getData()
-    {
+    public List<?> getData() {
         return data;
     }
 
@@ -319,8 +299,7 @@ public class AgTreemapSeriesOptions<J extends AgTreemapSeriesOptions<J>> extends
      * @param data the array of treemap data objects
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setData(List<?> data)
-    {
+    public @org.jspecify.annotations.NonNull J setData(List<?> data) {
         this.data = data;
         return (J) this;
     }
@@ -330,8 +309,7 @@ public class AgTreemapSeriesOptions<J extends AgTreemapSeriesOptions<J>> extends
      *
      * @return true if visible, false if hidden, or null for default (true)
      */
-    public Boolean getVisible()
-    {
+    public Boolean getVisible() {
         return visible;
     }
 
@@ -341,8 +319,7 @@ public class AgTreemapSeriesOptions<J extends AgTreemapSeriesOptions<J>> extends
      * @param visible true to show, false to hide
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setVisible(Boolean visible)
-    {
+    public @org.jspecify.annotations.NonNull J setVisible(Boolean visible) {
         this.visible = visible;
         return (J) this;
     }
@@ -352,8 +329,7 @@ public class AgTreemapSeriesOptions<J extends AgTreemapSeriesOptions<J>> extends
      *
      * @return the CSS cursor name, or null for default
      */
-    public String getCursor()
-    {
+    public String getCursor() {
         return cursor;
     }
 
@@ -363,8 +339,7 @@ public class AgTreemapSeriesOptions<J extends AgTreemapSeriesOptions<J>> extends
      * @param cursor the CSS cursor name (e.g., "pointer")
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setCursor(String cursor)
-    {
+    public @org.jspecify.annotations.NonNull J setCursor(String cursor) {
         this.cursor = cursor;
         return (J) this;
     }
@@ -374,8 +349,7 @@ public class AgTreemapSeriesOptions<J extends AgTreemapSeriesOptions<J>> extends
      *
      * @return the range as String or Integer, or null for default
      */
-    public Object getNodeClickRange()
-    {
+    public Object getNodeClickRange() {
         return nodeClickRange;
     }
 
@@ -385,8 +359,7 @@ public class AgTreemapSeriesOptions<J extends AgTreemapSeriesOptions<J>> extends
      * @param range the CSS distance (e.g., "5px")
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setNodeClickRange(String range)
-    {
+    public @org.jspecify.annotations.NonNull J setNodeClickRange(String range) {
         this.nodeClickRange = range;
         return (J) this;
     }
@@ -397,8 +370,7 @@ public class AgTreemapSeriesOptions<J extends AgTreemapSeriesOptions<J>> extends
      * @param pixels the distance in pixels
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setNodeClickRange(Integer pixels)
-    {
+    public @org.jspecify.annotations.NonNull J setNodeClickRange(Integer pixels) {
         this.nodeClickRange = pixels;
         return (J) this;
     }
@@ -408,8 +380,7 @@ public class AgTreemapSeriesOptions<J extends AgTreemapSeriesOptions<J>> extends
      *
      * @return the listeners configuration, or null if not set
      */
-    public AgSeriesListeners<?> getListeners()
-    {
+    public AgSeriesListeners<?> getListeners() {
         return listeners;
     }
 
@@ -419,8 +390,7 @@ public class AgTreemapSeriesOptions<J extends AgTreemapSeriesOptions<J>> extends
      * @param listeners the listeners configuration
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setListeners(AgSeriesListeners<?> listeners)
-    {
+    public @org.jspecify.annotations.NonNull J setListeners(AgSeriesListeners<?> listeners) {
         this.listeners = listeners;
         return (J) this;
     }
@@ -430,8 +400,7 @@ public class AgTreemapSeriesOptions<J extends AgTreemapSeriesOptions<J>> extends
      *
      * @return true to show in mini chart, false to hide, or null for default
      */
-    public Boolean getShowInMiniChart()
-    {
+    public Boolean getShowInMiniChart() {
         return showInMiniChart;
     }
 
@@ -441,8 +410,7 @@ public class AgTreemapSeriesOptions<J extends AgTreemapSeriesOptions<J>> extends
      * @param showInMiniChart true to include in mini chart, false to exclude
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setShowInMiniChart(Boolean showInMiniChart)
-    {
+    public @org.jspecify.annotations.NonNull J setShowInMiniChart(Boolean showInMiniChart) {
         this.showInMiniChart = showInMiniChart;
         return (J) this;
     }
@@ -452,8 +420,7 @@ public class AgTreemapSeriesOptions<J extends AgTreemapSeriesOptions<J>> extends
      *
      * @return true to show in legend, false to hide, or null for default
      */
-    public Boolean getShowInLegend()
-    {
+    public Boolean getShowInLegend() {
         return showInLegend;
     }
 
@@ -463,8 +430,7 @@ public class AgTreemapSeriesOptions<J extends AgTreemapSeriesOptions<J>> extends
      * @param showInLegend true to show in legend, false to hide
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setShowInLegend(Boolean showInLegend)
-    {
+    public @org.jspecify.annotations.NonNull J setShowInLegend(Boolean showInLegend) {
         this.showInLegend = showInLegend;
         return (J) this;
     }
@@ -474,8 +440,7 @@ public class AgTreemapSeriesOptions<J extends AgTreemapSeriesOptions<J>> extends
      *
      * @return the label configuration, or null if not set
      */
-    public AgSeriesLabelOptions<?> getLabel()
-    {
+    public AgSeriesLabelOptions<?> getLabel() {
         return label;
     }
 
@@ -485,8 +450,7 @@ public class AgTreemapSeriesOptions<J extends AgTreemapSeriesOptions<J>> extends
      * @param label the label configuration
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setLabel(AgSeriesLabelOptions<?> label)
-    {
+    public @org.jspecify.annotations.NonNull J setLabel(AgSeriesLabelOptions<?> label) {
         this.label = label;
         return (J) this;
     }
@@ -496,8 +460,7 @@ public class AgTreemapSeriesOptions<J extends AgTreemapSeriesOptions<J>> extends
      *
      * @return the item styler function, or null if not set
      */
-    public String getItemStyler()
-    {
+    public String getItemStyler() {
         return itemStyler;
     }
 
@@ -507,8 +470,7 @@ public class AgTreemapSeriesOptions<J extends AgTreemapSeriesOptions<J>> extends
      * @param itemStyler the item styler function
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setItemStyler(String itemStyler)
-    {
+    public @org.jspecify.annotations.NonNull J setItemStyler(String itemStyler) {
         this.itemStyler = itemStyler;
         return (J) this;
     }
@@ -518,8 +480,7 @@ public class AgTreemapSeriesOptions<J extends AgTreemapSeriesOptions<J>> extends
      *
      * @return the hex color code or CSS color name, or null for default
      */
-    public String getFill()
-    {
+    public String getFill() {
         return fill;
     }
 
@@ -529,8 +490,7 @@ public class AgTreemapSeriesOptions<J extends AgTreemapSeriesOptions<J>> extends
      * @param fill the hex color code or CSS color name
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setFill(String fill)
-    {
+    public @org.jspecify.annotations.NonNull J setFill(String fill) {
         this.fill = fill;
         return (J) this;
     }
@@ -540,8 +500,7 @@ public class AgTreemapSeriesOptions<J extends AgTreemapSeriesOptions<J>> extends
      *
      * @return the opacity (0..1), or null for default (1)
      */
-    public Double getFillOpacity()
-    {
+    public Double getFillOpacity() {
         return fillOpacity;
     }
 
@@ -551,8 +510,7 @@ public class AgTreemapSeriesOptions<J extends AgTreemapSeriesOptions<J>> extends
      * @param fillOpacity the opacity value (0..1)
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setFillOpacity(Double fillOpacity)
-    {
+    public @org.jspecify.annotations.NonNull J setFillOpacity(Double fillOpacity) {
         this.fillOpacity = fillOpacity;
         return (J) this;
     }
@@ -562,8 +520,7 @@ public class AgTreemapSeriesOptions<J extends AgTreemapSeriesOptions<J>> extends
      *
      * @return the hex color code or CSS color name, or null for default
      */
-    public String getStroke()
-    {
+    public String getStroke() {
         return stroke;
     }
 
@@ -573,8 +530,7 @@ public class AgTreemapSeriesOptions<J extends AgTreemapSeriesOptions<J>> extends
      * @param stroke the hex color code or CSS color name
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setStroke(String stroke)
-    {
+    public @org.jspecify.annotations.NonNull J setStroke(String stroke) {
         this.stroke = stroke;
         return (J) this;
     }
@@ -584,8 +540,7 @@ public class AgTreemapSeriesOptions<J extends AgTreemapSeriesOptions<J>> extends
      *
      * @return the stroke width in pixels, or null for default (1)
      */
-    public Integer getStrokeWidth()
-    {
+    public Integer getStrokeWidth() {
         return strokeWidth;
     }
 
@@ -595,8 +550,7 @@ public class AgTreemapSeriesOptions<J extends AgTreemapSeriesOptions<J>> extends
      * @param strokeWidth the width in pixels
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setStrokeWidth(Integer strokeWidth)
-    {
+    public @org.jspecify.annotations.NonNull J setStrokeWidth(Integer strokeWidth) {
         this.strokeWidth = strokeWidth;
         return (J) this;
     }
@@ -606,8 +560,7 @@ public class AgTreemapSeriesOptions<J extends AgTreemapSeriesOptions<J>> extends
      *
      * @return the opacity (0..1), or null for default (1)
      */
-    public Double getStrokeOpacity()
-    {
+    public Double getStrokeOpacity() {
         return strokeOpacity;
     }
 
@@ -617,8 +570,7 @@ public class AgTreemapSeriesOptions<J extends AgTreemapSeriesOptions<J>> extends
      * @param strokeOpacity the opacity value (0..1)
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setStrokeOpacity(Double strokeOpacity)
-    {
+    public @org.jspecify.annotations.NonNull J setStrokeOpacity(Double strokeOpacity) {
         this.strokeOpacity = strokeOpacity;
         return (J) this;
     }
@@ -628,8 +580,7 @@ public class AgTreemapSeriesOptions<J extends AgTreemapSeriesOptions<J>> extends
      *
      * @return the corner radius in pixels, or null for no rounding
      */
-    public Integer getCornerRadius()
-    {
+    public Integer getCornerRadius() {
         return cornerRadius;
     }
 
@@ -639,8 +590,7 @@ public class AgTreemapSeriesOptions<J extends AgTreemapSeriesOptions<J>> extends
      * @param cornerRadius the radius in pixels
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setCornerRadius(Integer cornerRadius)
-    {
+    public @org.jspecify.annotations.NonNull J setCornerRadius(Integer cornerRadius) {
         this.cornerRadius = cornerRadius;
         return (J) this;
     }
@@ -650,8 +600,7 @@ public class AgTreemapSeriesOptions<J extends AgTreemapSeriesOptions<J>> extends
      *
      * @return the color scale function, or null for default
      */
-    public String getColorScale()
-    {
+    public String getColorScale() {
         return colorScale;
     }
 
@@ -661,8 +610,7 @@ public class AgTreemapSeriesOptions<J extends AgTreemapSeriesOptions<J>> extends
      * @param colorScale the color scale function
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setColorScale(String colorScale)
-    {
+    public @org.jspecify.annotations.NonNull J setColorScale(String colorScale) {
         this.colorScale = colorScale;
         return (J) this;
     }
@@ -672,8 +620,7 @@ public class AgTreemapSeriesOptions<J extends AgTreemapSeriesOptions<J>> extends
      *
      * @return the domain value, or null for auto-scaling
      */
-    public Double getColorDomain()
-    {
+    public Double getColorDomain() {
         return colorDomain;
     }
 
@@ -683,8 +630,7 @@ public class AgTreemapSeriesOptions<J extends AgTreemapSeriesOptions<J>> extends
      * @param colorDomain the domain value
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setColorDomain(Double colorDomain)
-    {
+    public @org.jspecify.annotations.NonNull J setColorDomain(Double colorDomain) {
         this.colorDomain = colorDomain;
         return (J) this;
     }

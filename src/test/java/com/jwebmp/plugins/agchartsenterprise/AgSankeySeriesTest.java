@@ -11,29 +11,23 @@ import static org.junit.jupiter.api.Assertions.*;
 /**
  * Test class for AgSankeySeriesOptions.
  */
-class AgSankeySeriesTest
-{
+class AgSankeySeriesTest {
     private AgSankeySeriesOptions<?> options;
 
     @BeforeEach
-    void setUp()
-    {
+    void setUp() {
         options = new AgSankeySeriesOptions<>();
     }
 
     @Test
-    void testBasicConfiguration()
-    {
+    void testBasicConfiguration() {
         assertNotNull(options);
         assertEquals("sankey", options.getType());
     }
 
     @Test
-    void testSourceTargetValueProperties()
-    {
-        options.setSourceKey("from")
-               .setTargetKey("to")
-               .setValueKey("amount");
+    void testSourceTargetValueProperties() {
+        options.setSourceKey("from").setTargetKey("to").setValueKey("amount");
 
         assertEquals("from", options.getSourceKey());
         assertEquals("to", options.getTargetKey());
@@ -41,11 +35,8 @@ class AgSankeySeriesTest
     }
 
     @Test
-    void testDisplayNames()
-    {
-        options.setSourceName("Source Node")
-               .setTargetName("Target Node")
-               .setValueName("Flow Value");
+    void testDisplayNames() {
+        options.setSourceName("Source Node").setTargetName("Target Node").setValueName("Flow Value");
 
         assertEquals("Source Node", options.getSourceName());
         assertEquals("Target Node", options.getTargetName());
@@ -53,21 +44,19 @@ class AgSankeySeriesTest
     }
 
     @Test
-    void testDataBinding()
-    {
+    void testDataBinding() {
         List<?> mockData = List.of();
         options.setData(mockData);
         assertEquals(mockData, options.getData());
     }
 
     @Test
-    void testLinkStyling()
-    {
+    void testLinkStyling() {
         options.setFill("#FF0000")
-               .setFillOpacity(0.8)
-               .setStroke("#000000")
-               .setStrokeWidth(2)
-               .setStrokeOpacity(1.0);
+                .setFillOpacity(0.8)
+                .setStroke("#000000")
+                .setStrokeWidth(2)
+                .setStrokeOpacity(1.0);
 
         assertEquals("#FF0000", options.getFill());
         assertEquals(0.8, options.getFillOpacity());
@@ -77,12 +66,11 @@ class AgSankeySeriesTest
     }
 
     @Test
-    void testNodeStyling()
-    {
+    void testNodeStyling() {
         options.setNodeFill("#00FF00")
-               .setNodeStroke("#0000FF")
-               .setNodeStrokeWidth(1)
-               .setNodeOpacity(0.9);
+                .setNodeStroke("#0000FF")
+                .setNodeStrokeWidth(1)
+                .setNodeOpacity(0.9);
 
         assertEquals("#00FF00", options.getNodeFill());
         assertEquals("#0000FF", options.getNodeStroke());
@@ -91,12 +79,11 @@ class AgSankeySeriesTest
     }
 
     @Test
-    void testNodePadding()
-    {
+    void testNodePadding() {
         options.setNodePaddingTop(10)
-               .setNodePaddingRight(20)
-               .setNodePaddingBottom(30)
-               .setNodePaddingLeft(40);
+                .setNodePaddingRight(20)
+                .setNodePaddingBottom(30)
+                .setNodePaddingLeft(40);
 
         assertEquals(10, options.getNodePaddingTop());
         assertEquals(20, options.getNodePaddingRight());
@@ -105,31 +92,30 @@ class AgSankeySeriesTest
     }
 
     @Test
-    void testCompleteConfiguration()
-    {
+    void testCompleteConfiguration() {
         options.setType("sankey")
-               .setSourceKey("source")
-               .setTargetKey("target")
-               .setValueKey("value")
-               .setSourceName("Source")
-               .setTargetName("Target")
-               .setValueName("Amount")
-               .setVisible(true)
-               .setShowInLegend(true)
-               .setShowInMiniChart(false)
-               .setFill("#1f77b4")
-               .setFillOpacity(0.8)
-               .setStroke("#333333")
-               .setStrokeWidth(1)
-               .setStrokeOpacity(0.5)
-               .setNodeFill("#2ca02c")
-               .setNodeStroke("#1f77b4")
-               .setNodeStrokeWidth(2)
-               .setNodeOpacity(1.0)
-               .setNodePaddingTop(5)
-               .setNodePaddingRight(5)
-               .setNodePaddingBottom(5)
-               .setNodePaddingLeft(5);
+                .setSourceKey("source")
+                .setTargetKey("target")
+                .setValueKey("value")
+                .setSourceName("Source")
+                .setTargetName("Target")
+                .setValueName("Amount")
+                .setVisible(true)
+                .setShowInLegend(true)
+                .setShowInMiniChart(false)
+                .setFill("#1f77b4")
+                .setFillOpacity(0.8)
+                .setStroke("#333333")
+                .setStrokeWidth(1)
+                .setStrokeOpacity(0.5)
+                .setNodeFill("#2ca02c")
+                .setNodeStroke("#1f77b4")
+                .setNodeStrokeWidth(2)
+                .setNodeOpacity(1.0)
+                .setNodePaddingTop(5)
+                .setNodePaddingRight(5)
+                .setNodePaddingBottom(5)
+                .setNodePaddingLeft(5);
 
         assertEquals("sankey", options.getType());
         assertEquals("source", options.getSourceKey());

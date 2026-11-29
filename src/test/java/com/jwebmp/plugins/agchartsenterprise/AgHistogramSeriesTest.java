@@ -17,13 +17,10 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  * Verifies that histogram series serialize correctly to JSON with frequency
  * distribution data, including bin configuration and cumulative options.
  */
-public class AgHistogramSeriesTest
-{
+public class AgHistogramSeriesTest {
     @Test
-    public void testHistogramBasicConfiguration()
-    {
-        AgHistogramSeriesOptions<?> series = new AgHistogramSeriesOptions<>()
-                .setxKey("value");
+    public void testHistogramBasicConfiguration() {
+        AgHistogramSeriesOptions<?> series = new AgHistogramSeriesOptions<>().setxKey("value");
 
         String json = new JavaScriptPart<>().objectAsString(series);
 
@@ -32,11 +29,9 @@ public class AgHistogramSeriesTest
     }
 
     @Test
-    public void testHistogramWithBinCount()
-    {
-        AgHistogramSeriesOptions<?> series = new AgHistogramSeriesOptions<>()
-                .setxKey("value")
-                .setBinCount(20);
+    public void testHistogramWithBinCount() {
+        AgHistogramSeriesOptions<?> series =
+                new AgHistogramSeriesOptions<>().setxKey("value").setBinCount(20);
 
         String json = new JavaScriptPart<>().objectAsString(series);
 
@@ -44,8 +39,7 @@ public class AgHistogramSeriesTest
     }
 
     @Test
-    public void testHistogramWithCumulative()
-    {
+    public void testHistogramWithCumulative() {
         AgHistogramSeriesOptions<?> series = new AgHistogramSeriesOptions<>()
                 .setxKey("value")
                 .setBinCount(15)
@@ -57,8 +51,7 @@ public class AgHistogramSeriesTest
     }
 
     @Test
-    public void testHistogramWithData()
-    {
+    public void testHistogramWithData() {
         List<Map<String, Object>> data = new ArrayList<>();
         Map<String, Object> item1 = new HashMap<>();
         item1.put("value", 42.5);
@@ -80,8 +73,7 @@ public class AgHistogramSeriesTest
     }
 
     @Test
-    public void testHistogramWithDisplayNames()
-    {
+    public void testHistogramWithDisplayNames() {
         AgHistogramSeriesOptions<?> series = new AgHistogramSeriesOptions<>()
                 .setxKey("value")
                 .setxName("Measurement")
@@ -90,12 +82,13 @@ public class AgHistogramSeriesTest
         String json = new JavaScriptPart<>().objectAsString(series);
 
         assertTrue(json.contains("\"xName\":\"Measurement\"") || json.contains("\"x-name\":\"Measurement\""), json);
-        assertTrue(json.contains("\"yName\":\"Frequency Count\"") || json.contains("\"y-name\":\"Frequency Count\""), json);
+        assertTrue(
+                json.contains("\"yName\":\"Frequency Count\"") || json.contains("\"y-name\":\"Frequency Count\""),
+                json);
     }
 
     @Test
-    public void testHistogramWithStyling()
-    {
+    public void testHistogramWithStyling() {
         AgHistogramSeriesOptions<?> series = new AgHistogramSeriesOptions<>()
                 .setxKey("value")
                 .setBinCount(20)
@@ -116,10 +109,8 @@ public class AgHistogramSeriesTest
     }
 
     @Test
-    public void testHistogramNullExclusion()
-    {
-        AgHistogramSeriesOptions<?> series = new AgHistogramSeriesOptions<>()
-                .setxKey("value");
+    public void testHistogramNullExclusion() {
+        AgHistogramSeriesOptions<?> series = new AgHistogramSeriesOptions<>().setxKey("value");
 
         String json = new JavaScriptPart<>().objectAsString(series);
 
@@ -127,8 +118,7 @@ public class AgHistogramSeriesTest
     }
 
     @Test
-    public void testHistogramCompleteConfiguration()
-    {
+    public void testHistogramCompleteConfiguration() {
         List<Map<String, Object>> data = new ArrayList<>();
         for (int i = 0; i < 100; i++) {
             Map<String, Object> item = new HashMap<>();
@@ -164,8 +154,7 @@ public class AgHistogramSeriesTest
     /**
      * Helper to verify that null values are properly excluded.
      */
-    private void assertNoNullFields(String json)
-    {
+    private void assertNoNullFields(String json) {
         assertTrue(!json.contains(":null"), "JSON should not contain null values: " + json);
         assertTrue(!json.contains("undefined"), "JSON should not contain undefined: " + json);
     }

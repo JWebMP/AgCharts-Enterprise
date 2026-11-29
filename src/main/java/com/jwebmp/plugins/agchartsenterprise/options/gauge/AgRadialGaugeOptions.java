@@ -15,8 +15,7 @@ import java.util.List;
  * Enterprise: Radial Gauge root options.
  */
 @JsonInclude(JsonInclude.Include.NON_NULL)
-public class AgRadialGaugeOptions<J extends AgRadialGaugeOptions<J>> extends JavaScriptPart<J>
-{
+public class AgRadialGaugeOptions<J extends AgRadialGaugeOptions<J>> extends JavaScriptPart<J> {
     private final String type = "radial-gauge";
 
     // core
@@ -30,8 +29,8 @@ public class AgRadialGaugeOptions<J extends AgRadialGaugeOptions<J>> extends Jav
     private Integer width;
     private Integer height;
     private Integer minHeight; // default 300 at runtime
-    private Integer minWidth;  // default 300 at runtime
-    private Object padding;    // number | {top,right,bottom,left}
+    private Integer minWidth; // default 300 at runtime
+    private Object padding; // number | {top,right,bottom,left}
 
     private AgChartBackground<?> background;
     private AgChartCaptionOptions<?> title;
@@ -54,7 +53,7 @@ public class AgRadialGaugeOptions<J extends AgRadialGaugeOptions<J>> extends Jav
     private Double innerRadiusRatio; // ratio
 
     private Integer startAngle; // deg
-    private Integer endAngle;   // deg
+    private Integer endAngle; // deg
 
     private AgGaugeSegmentation<?> segmentation;
     private Integer cornerRadius;
@@ -81,7 +80,9 @@ public class AgRadialGaugeOptions<J extends AgRadialGaugeOptions<J>> extends Jav
      *
      * @return the chart type, always "radial-gauge"
      */
-    public String getType() {return type;}
+    public String getType() {
+        return type;
+    }
 
     /**
      * Gets the current value displayed on the gauge.
@@ -92,7 +93,9 @@ public class AgRadialGaugeOptions<J extends AgRadialGaugeOptions<J>> extends Jav
      *
      * @return the current gauge value, or null if not set
      */
-    public Number getValue() {return value;}
+    public Number getValue() {
+        return value;
+    }
 
     /**
      * Sets the current value to display on the gauge.
@@ -104,8 +107,7 @@ public class AgRadialGaugeOptions<J extends AgRadialGaugeOptions<J>> extends Jav
      * @param value the numeric value to display on the gauge
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setValue(Number value)
-    {
+    public @org.jspecify.annotations.NonNull J setValue(Number value) {
         this.value = value;
         return (J) this;
     }
@@ -119,7 +121,9 @@ public class AgRadialGaugeOptions<J extends AgRadialGaugeOptions<J>> extends Jav
      *
      * @return the theme configuration (AgChartTheme, String, or AgChartThemeName), or null if using default
      */
-    public Object getTheme() {return theme;}
+    public Object getTheme() {
+        return theme;
+    }
 
     /**
      * Sets a custom theme object for the gauge.
@@ -131,8 +135,7 @@ public class AgRadialGaugeOptions<J extends AgRadialGaugeOptions<J>> extends Jav
      * @param theme the custom theme object defining all visual properties
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setTheme(AgChartTheme<?> theme)
-    {
+    public @org.jspecify.annotations.NonNull J setTheme(AgChartTheme<?> theme) {
         this.theme = theme;
         return (J) this;
     }
@@ -147,8 +150,7 @@ public class AgRadialGaugeOptions<J extends AgRadialGaugeOptions<J>> extends Jav
      * @param themeName the name of a built-in theme (e.g., "ag-default", "ag-dark")
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setTheme(String themeName)
-    {
+    public @org.jspecify.annotations.NonNull J setTheme(String themeName) {
         this.theme = themeName;
         return (J) this;
     }
@@ -163,8 +165,7 @@ public class AgRadialGaugeOptions<J extends AgRadialGaugeOptions<J>> extends Jav
      * @param themeName the predefined theme constant (e.g., AgChartThemeName.AG_DEFAULT)
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setTheme(AgChartThemeName themeName)
-    {
+    public @org.jspecify.annotations.NonNull J setTheme(AgChartThemeName themeName) {
         this.theme = themeName != null ? themeName.toString() : null;
         return (J) this;
     }
@@ -177,7 +178,9 @@ public class AgRadialGaugeOptions<J extends AgRadialGaugeOptions<J>> extends Jav
      *
      * @return the DOM container element, or null if not set or not applicable
      */
-    public Object getContainer() {return container;}
+    public Object getContainer() {
+        return container;
+    }
 
     /**
      * Sets the DOM container element for the gauge.
@@ -189,8 +192,7 @@ public class AgRadialGaugeOptions<J extends AgRadialGaugeOptions<J>> extends Jav
      * @param container the DOM element that will contain the gauge
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setContainer(Object container)
-    {
+    public @org.jspecify.annotations.NonNull J setContainer(Object container) {
         this.container = container;
         return (J) this;
     }
@@ -203,7 +205,9 @@ public class AgRadialGaugeOptions<J extends AgRadialGaugeOptions<J>> extends Jav
      *
      * @return the fixed width in pixels, or null for automatic sizing
      */
-    public Integer getWidth() {return width;}
+    public Integer getWidth() {
+        return width;
+    }
 
     /**
      * Sets a fixed width for the gauge in pixels.
@@ -215,8 +219,7 @@ public class AgRadialGaugeOptions<J extends AgRadialGaugeOptions<J>> extends Jav
      * @param width the desired width in pixels, or null for automatic sizing
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setWidth(Integer width)
-    {
+    public @org.jspecify.annotations.NonNull J setWidth(Integer width) {
         this.width = width;
         return (J) this;
     }
@@ -229,7 +232,9 @@ public class AgRadialGaugeOptions<J extends AgRadialGaugeOptions<J>> extends Jav
      *
      * @return the fixed height in pixels, or null for automatic sizing
      */
-    public Integer getHeight() {return height;}
+    public Integer getHeight() {
+        return height;
+    }
 
     /**
      * Sets a fixed height for the gauge in pixels.
@@ -241,8 +246,7 @@ public class AgRadialGaugeOptions<J extends AgRadialGaugeOptions<J>> extends Jav
      * @param height the desired height in pixels, or null for automatic sizing
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setHeight(Integer height)
-    {
+    public @org.jspecify.annotations.NonNull J setHeight(Integer height) {
         this.height = height;
         return (J) this;
     }
@@ -255,7 +259,9 @@ public class AgRadialGaugeOptions<J extends AgRadialGaugeOptions<J>> extends Jav
      *
      * @return the minimum height in pixels, or null if using default (300px)
      */
-    public Integer getMinHeight() {return minHeight;}
+    public Integer getMinHeight() {
+        return minHeight;
+    }
 
     /**
      * Sets the minimum height constraint for the gauge.
@@ -267,8 +273,7 @@ public class AgRadialGaugeOptions<J extends AgRadialGaugeOptions<J>> extends Jav
      * @param minHeight the minimum height in pixels (defaults to 300px if null)
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setMinHeight(Integer minHeight)
-    {
+    public @org.jspecify.annotations.NonNull J setMinHeight(Integer minHeight) {
         this.minHeight = minHeight;
         return (J) this;
     }
@@ -281,7 +286,9 @@ public class AgRadialGaugeOptions<J extends AgRadialGaugeOptions<J>> extends Jav
      *
      * @return the minimum width in pixels, or null if using default (300px)
      */
-    public Integer getMinWidth() {return minWidth;}
+    public Integer getMinWidth() {
+        return minWidth;
+    }
 
     /**
      * Sets the minimum width constraint for the gauge.
@@ -293,8 +300,7 @@ public class AgRadialGaugeOptions<J extends AgRadialGaugeOptions<J>> extends Jav
      * @param minWidth the minimum width in pixels (defaults to 300px if null)
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setMinWidth(Integer minWidth)
-    {
+    public @org.jspecify.annotations.NonNull J setMinWidth(Integer minWidth) {
         this.minWidth = minWidth;
         return (J) this;
     }
@@ -308,7 +314,9 @@ public class AgRadialGaugeOptions<J extends AgRadialGaugeOptions<J>> extends Jav
      *
      * @return the padding configuration (Integer for uniform, or Object for individual sides), or null for default
      */
-    public Object getPadding() {return padding;}
+    public Object getPadding() {
+        return padding;
+    }
 
     /**
      * Sets uniform padding around all sides of the gauge.
@@ -319,8 +327,7 @@ public class AgRadialGaugeOptions<J extends AgRadialGaugeOptions<J>> extends Jav
      * @param padding the padding value in pixels to apply to all sides
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setPadding(Integer padding)
-    {
+    public @org.jspecify.annotations.NonNull J setPadding(Integer padding) {
         this.padding = padding;
         return (J) this;
     }
@@ -335,8 +342,7 @@ public class AgRadialGaugeOptions<J extends AgRadialGaugeOptions<J>> extends Jav
      * @param padding an object with padding properties for individual sides
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setPadding(Object padding)
-    {
+    public @org.jspecify.annotations.NonNull J setPadding(Object padding) {
         this.padding = padding;
         return (J) this;
     }
@@ -350,7 +356,9 @@ public class AgRadialGaugeOptions<J extends AgRadialGaugeOptions<J>> extends Jav
      *
      * @return the background configuration, or null if using default transparent background
      */
-    public AgChartBackground<?> getBackground() {return background;}
+    public AgChartBackground<?> getBackground() {
+        return background;
+    }
 
     /**
      * Sets the background configuration for the gauge.
@@ -362,8 +370,7 @@ public class AgRadialGaugeOptions<J extends AgRadialGaugeOptions<J>> extends Jav
      * @param background the background configuration for styling behind gauge elements
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setBackground(AgChartBackground<?> background)
-    {
+    public @org.jspecify.annotations.NonNull J setBackground(AgChartBackground<?> background) {
         this.background = background;
         return (J) this;
     }
@@ -377,7 +384,9 @@ public class AgRadialGaugeOptions<J extends AgRadialGaugeOptions<J>> extends Jav
      *
      * @return the title configuration, or null if no title is displayed
      */
-    public AgChartCaptionOptions<?> getTitle() {return title;}
+    public AgChartCaptionOptions<?> getTitle() {
+        return title;
+    }
 
     /**
      * Sets the main title for the gauge.
@@ -389,8 +398,7 @@ public class AgRadialGaugeOptions<J extends AgRadialGaugeOptions<J>> extends Jav
      * @param title the title configuration including text, positioning, and styling
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setTitle(AgChartCaptionOptions<?> title)
-    {
+    public @org.jspecify.annotations.NonNull J setTitle(AgChartCaptionOptions<?> title) {
         this.title = title;
         return (J) this;
     }
@@ -404,74 +412,83 @@ public class AgRadialGaugeOptions<J extends AgRadialGaugeOptions<J>> extends Jav
      *
      * @return the subtitle configuration, or null if no subtitle is displayed
      */
-    public AgChartCaptionOptions<?> getSubtitle() {return subtitle;}
+    public AgChartCaptionOptions<?> getSubtitle() {
+        return subtitle;
+    }
 
-    public @org.jspecify.annotations.NonNull J setSubtitle(AgChartCaptionOptions<?> subtitle)
-    {
+    public @org.jspecify.annotations.NonNull J setSubtitle(AgChartCaptionOptions<?> subtitle) {
         this.subtitle = subtitle;
         return (J) this;
     }
 
-    public AgChartCaptionOptions<?> getFootnote() {return footnote;}
+    public AgChartCaptionOptions<?> getFootnote() {
+        return footnote;
+    }
 
-    public @org.jspecify.annotations.NonNull J setFootnote(AgChartCaptionOptions<?> footnote)
-    {
+    public @org.jspecify.annotations.NonNull J setFootnote(AgChartCaptionOptions<?> footnote) {
         this.footnote = footnote;
         return (J) this;
     }
 
-    public AgChartTooltipOptions<?> getTooltip() {return tooltip;}
+    public AgChartTooltipOptions<?> getTooltip() {
+        return tooltip;
+    }
 
-    public @org.jspecify.annotations.NonNull J setTooltip(AgChartTooltipOptions<?> tooltip)
-    {
+    public @org.jspecify.annotations.NonNull J setTooltip(AgChartTooltipOptions<?> tooltip) {
         this.tooltip = tooltip;
         return (J) this;
     }
 
-    public Object getAnimation() {return animation;}
+    public Object getAnimation() {
+        return animation;
+    }
 
-    public @org.jspecify.annotations.NonNull J setAnimation(Object animation)
-    {
+    public @org.jspecify.annotations.NonNull J setAnimation(Object animation) {
         this.animation = animation;
         return (J) this;
     }
 
-    public Object getContextMenu() {return contextMenu;}
+    public Object getContextMenu() {
+        return contextMenu;
+    }
 
-    public @org.jspecify.annotations.NonNull J setContextMenu(Object contextMenu)
-    {
+    public @org.jspecify.annotations.NonNull J setContextMenu(Object contextMenu) {
         this.contextMenu = contextMenu;
         return (J) this;
     }
 
-    public Object getContext() {return context;}
+    public Object getContext() {
+        return context;
+    }
 
-    public @org.jspecify.annotations.NonNull J setContext(Object context)
-    {
+    public @org.jspecify.annotations.NonNull J setContext(Object context) {
         this.context = context;
         return (J) this;
     }
 
-    public AgLocaleOptions<?> getLocale() {return locale;}
+    public AgLocaleOptions<?> getLocale() {
+        return locale;
+    }
 
-    public @org.jspecify.annotations.NonNull J setLocale(AgLocaleOptions<?> locale)
-    {
+    public @org.jspecify.annotations.NonNull J setLocale(AgLocaleOptions<?> locale) {
         this.locale = locale;
         return (J) this;
     }
 
-    public Object getListeners() {return listeners;}
+    public Object getListeners() {
+        return listeners;
+    }
 
-    public @org.jspecify.annotations.NonNull J setListeners(Object listeners)
-    {
+    public @org.jspecify.annotations.NonNull J setListeners(Object listeners) {
         this.listeners = listeners;
         return (J) this;
     }
 
-    public List<AgRadialGaugeTarget<?>> getTargets() {return targets;}
+    public List<AgRadialGaugeTarget<?>> getTargets() {
+        return targets;
+    }
 
-    public @org.jspecify.annotations.NonNull J setTargets(List<AgRadialGaugeTarget<?>> targets)
-    {
+    public @org.jspecify.annotations.NonNull J setTargets(List<AgRadialGaugeTarget<?>> targets) {
         this.targets = targets;
         return (J) this;
     }
@@ -485,7 +502,9 @@ public class AgRadialGaugeOptions<J extends AgRadialGaugeOptions<J>> extends Jav
      *
      * @return the outer radius in pixels, or null if using ratio-based sizing
      */
-    public Integer getOuterRadius() {return outerRadius;}
+    public Integer getOuterRadius() {
+        return outerRadius;
+    }
 
     /**
      * Sets the outer radius of the gauge in pixels.
@@ -497,8 +516,7 @@ public class AgRadialGaugeOptions<J extends AgRadialGaugeOptions<J>> extends Jav
      * @param outerRadius the outer radius in pixels (must be positive)
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setOuterRadius(Integer outerRadius)
-    {
+    public @org.jspecify.annotations.NonNull J setOuterRadius(Integer outerRadius) {
         this.outerRadius = outerRadius;
         return (J) this;
     }
@@ -512,7 +530,9 @@ public class AgRadialGaugeOptions<J extends AgRadialGaugeOptions<J>> extends Jav
      *
      * @return the inner radius in pixels, or null if using ratio-based sizing or solid gauge
      */
-    public Integer getInnerRadius() {return innerRadius;}
+    public Integer getInnerRadius() {
+        return innerRadius;
+    }
 
     /**
      * Sets the inner radius of the gauge in pixels.
@@ -524,8 +544,7 @@ public class AgRadialGaugeOptions<J extends AgRadialGaugeOptions<J>> extends Jav
      * @param innerRadius the inner radius in pixels (must be positive and less than outer radius)
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setInnerRadius(Integer innerRadius)
-    {
+    public @org.jspecify.annotations.NonNull J setInnerRadius(Integer innerRadius) {
         this.innerRadius = innerRadius;
         return (J) this;
     }
@@ -539,7 +558,9 @@ public class AgRadialGaugeOptions<J extends AgRadialGaugeOptions<J>> extends Jav
      *
      * @return the outer radius ratio (0.0 to 1.0), or null if using pixel-based sizing
      */
-    public Double getOuterRadiusRatio() {return outerRadiusRatio;}
+    public Double getOuterRadiusRatio() {
+        return outerRadiusRatio;
+    }
 
     /**
      * Sets the outer radius as a ratio of available space.
@@ -551,8 +572,7 @@ public class AgRadialGaugeOptions<J extends AgRadialGaugeOptions<J>> extends Jav
      * @param outerRadiusRatio the outer radius ratio (should be between 0.0 and 1.0)
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setOuterRadiusRatio(Double outerRadiusRatio)
-    {
+    public @org.jspecify.annotations.NonNull J setOuterRadiusRatio(Double outerRadiusRatio) {
         this.outerRadiusRatio = outerRadiusRatio;
         return (J) this;
     }
@@ -566,7 +586,9 @@ public class AgRadialGaugeOptions<J extends AgRadialGaugeOptions<J>> extends Jav
      *
      * @return the inner radius ratio (0.0 to 1.0), or null if using pixel-based sizing or solid gauge
      */
-    public Double getInnerRadiusRatio() {return innerRadiusRatio;}
+    public Double getInnerRadiusRatio() {
+        return innerRadiusRatio;
+    }
 
     /**
      * Sets the inner radius as a ratio of the outer radius.
@@ -578,8 +600,7 @@ public class AgRadialGaugeOptions<J extends AgRadialGaugeOptions<J>> extends Jav
      * @param innerRadiusRatio the inner radius ratio (should be between 0.0 and 1.0, less than 1.0)
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setInnerRadiusRatio(Double innerRadiusRatio)
-    {
+    public @org.jspecify.annotations.NonNull J setInnerRadiusRatio(Double innerRadiusRatio) {
         this.innerRadiusRatio = innerRadiusRatio;
         return (J) this;
     }
@@ -593,7 +614,9 @@ public class AgRadialGaugeOptions<J extends AgRadialGaugeOptions<J>> extends Jav
      *
      * @return the start angle in degrees, or null if using default (-90 degrees)
      */
-    public Integer getStartAngle() {return startAngle;}
+    public Integer getStartAngle() {
+        return startAngle;
+    }
 
     /**
      * Sets the starting angle of the gauge arc in degrees.
@@ -605,8 +628,7 @@ public class AgRadialGaugeOptions<J extends AgRadialGaugeOptions<J>> extends Jav
      * @param startAngle the start angle in degrees (typically -180 to 180)
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setStartAngle(Integer startAngle)
-    {
+    public @org.jspecify.annotations.NonNull J setStartAngle(Integer startAngle) {
         this.startAngle = startAngle;
         return (J) this;
     }
@@ -620,7 +642,9 @@ public class AgRadialGaugeOptions<J extends AgRadialGaugeOptions<J>> extends Jav
      *
      * @return the end angle in degrees, or null if using default (90 degrees)
      */
-    public Integer getEndAngle() {return endAngle;}
+    public Integer getEndAngle() {
+        return endAngle;
+    }
 
     /**
      * Sets the ending angle of the gauge arc in degrees.
@@ -632,104 +656,115 @@ public class AgRadialGaugeOptions<J extends AgRadialGaugeOptions<J>> extends Jav
      * @param endAngle the end angle in degrees (must be greater than start angle)
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setEndAngle(Integer endAngle)
-    {
+    public @org.jspecify.annotations.NonNull J setEndAngle(Integer endAngle) {
         this.endAngle = endAngle;
         return (J) this;
     }
 
-    public AgGaugeSegmentation<?> getSegmentation() {return segmentation;}
+    public AgGaugeSegmentation<?> getSegmentation() {
+        return segmentation;
+    }
 
-    public @org.jspecify.annotations.NonNull J setSegmentation(AgGaugeSegmentation<?> segmentation)
-    {
+    public @org.jspecify.annotations.NonNull J setSegmentation(AgGaugeSegmentation<?> segmentation) {
         this.segmentation = segmentation;
         return (J) this;
     }
 
-    public Integer getCornerRadius() {return cornerRadius;}
+    public Integer getCornerRadius() {
+        return cornerRadius;
+    }
 
-    public @org.jspecify.annotations.NonNull J setCornerRadius(Integer cornerRadius)
-    {
+    public @org.jspecify.annotations.NonNull J setCornerRadius(Integer cornerRadius) {
         this.cornerRadius = cornerRadius;
         return (J) this;
     }
 
-    public AgGaugeCornerMode getCornerMode() {return cornerMode;}
+    public AgGaugeCornerMode getCornerMode() {
+        return cornerMode;
+    }
 
-    public @org.jspecify.annotations.NonNull J setCornerMode(AgGaugeCornerMode cornerMode)
-    {
+    public @org.jspecify.annotations.NonNull J setCornerMode(AgGaugeCornerMode cornerMode) {
         this.cornerMode = cornerMode;
         return (J) this;
     }
 
-    public AgRadialGaugeNeedleStyle<?> getNeedle() {return needle;}
+    public AgRadialGaugeNeedleStyle<?> getNeedle() {
+        return needle;
+    }
 
-    public @org.jspecify.annotations.NonNull J setNeedle(AgRadialGaugeNeedleStyle<?> needle)
-    {
+    public @org.jspecify.annotations.NonNull J setNeedle(AgRadialGaugeNeedleStyle<?> needle) {
         this.needle = needle;
         return (J) this;
     }
 
-    public AgRadialGaugeScale<?> getScale() {return scale;}
+    public AgRadialGaugeScale<?> getScale() {
+        return scale;
+    }
 
-    public @org.jspecify.annotations.NonNull J setScale(AgRadialGaugeScale<?> scale)
-    {
+    public @org.jspecify.annotations.NonNull J setScale(AgRadialGaugeScale<?> scale) {
         this.scale = scale;
         return (J) this;
     }
 
-    public AgRadialGaugeBarStyle<?> getBar() {return bar;}
+    public AgRadialGaugeBarStyle<?> getBar() {
+        return bar;
+    }
 
-    public @org.jspecify.annotations.NonNull J setBar(AgRadialGaugeBarStyle<?> bar)
-    {
+    public @org.jspecify.annotations.NonNull J setBar(AgRadialGaugeBarStyle<?> bar) {
         this.bar = bar;
         return (J) this;
     }
 
-    public AgRadialGaugeLabelOptions<?> getLabel() {return label;}
+    public AgRadialGaugeLabelOptions<?> getLabel() {
+        return label;
+    }
 
-    public @org.jspecify.annotations.NonNull J setLabel(AgRadialGaugeLabelOptions<?> label)
-    {
+    public @org.jspecify.annotations.NonNull J setLabel(AgRadialGaugeLabelOptions<?> label) {
         this.label = label;
         return (J) this;
     }
 
-    public AgRadialGaugeSecondaryLabelOptions<?> getSecondaryLabel() {return secondaryLabel;}
+    public AgRadialGaugeSecondaryLabelOptions<?> getSecondaryLabel() {
+        return secondaryLabel;
+    }
 
-    public @org.jspecify.annotations.NonNull J setSecondaryLabel(AgRadialGaugeSecondaryLabelOptions<?> secondaryLabel)
-    {
+    public @org.jspecify.annotations.NonNull J setSecondaryLabel(AgRadialGaugeSecondaryLabelOptions<?> secondaryLabel) {
         this.secondaryLabel = secondaryLabel;
         return (J) this;
     }
 
-    public Integer getSpacing() {return spacing;}
+    public Integer getSpacing() {
+        return spacing;
+    }
 
-    public @org.jspecify.annotations.NonNull J setSpacing(Integer spacing)
-    {
+    public @org.jspecify.annotations.NonNull J setSpacing(Integer spacing) {
         this.spacing = spacing;
         return (J) this;
     }
 
-    public String getCursor() {return cursor;}
+    public String getCursor() {
+        return cursor;
+    }
 
-    public @org.jspecify.annotations.NonNull J setCursor(String cursor)
-    {
+    public @org.jspecify.annotations.NonNull J setCursor(String cursor) {
         this.cursor = cursor;
         return (J) this;
     }
 
-    public Object getHighlight() {return highlight;}
+    public Object getHighlight() {
+        return highlight;
+    }
 
-    public @org.jspecify.annotations.NonNull J setHighlight(Object highlight)
-    {
+    public @org.jspecify.annotations.NonNull J setHighlight(Object highlight) {
         this.highlight = highlight;
         return (J) this;
     }
 
-    public Object getNodeClickRange() {return nodeClickRange;}
+    public Object getNodeClickRange() {
+        return nodeClickRange;
+    }
 
-    public @org.jspecify.annotations.NonNull J setNodeClickRange(Object nodeClickRange)
-    {
+    public @org.jspecify.annotations.NonNull J setNodeClickRange(Object nodeClickRange) {
         this.nodeClickRange = nodeClickRange;
         return (J) this;
     }

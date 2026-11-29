@@ -5,13 +5,13 @@ import com.jwebmp.plugins.agcharts.options.axes.AgAxisBaseOptions;
 
 /**
  * Radius Number Axis options for polar charts.
- * 
+ *
  * <p>
  * The Radius Number Axis is used in polar charts to represent numeric data
  * along the radius (distance from center). It complements the Angle Axis
  * to create fully-configured polar coordinate systems.
  * </p>
- * 
+ *
  * <p>
  * Key properties:
  * <ul>
@@ -21,20 +21,18 @@ import com.jwebmp.plugins.agcharts.options.axes.AgAxisBaseOptions;
  *       in degrees (0-360)</li>
  * </ul>
  * </p>
- * 
+ *
  * @param <J> the CRTP parameter for fluent API chaining
  */
 @JsonInclude(JsonInclude.Include.NON_NULL)
-public class AgRadiusNumberAxisOptions<J extends AgRadiusNumberAxisOptions<J>> extends AgAxisBaseOptions<J>
-{
+public class AgRadiusNumberAxisOptions<J extends AgRadiusNumberAxisOptions<J>> extends AgAxisBaseOptions<J> {
     private Double innerRadiusRatio; // 0..1 sets inner hole size
-    private Integer positionAngle;   // degrees for axis line position
+    private Integer positionAngle; // degrees for axis line position
 
     /**
      * Constructor initializing the axis type as "radius-number".
      */
-    public AgRadiusNumberAxisOptions()
-    {
+    public AgRadiusNumberAxisOptions() {
         setType("radius-number");
     }
 
@@ -47,8 +45,7 @@ public class AgRadiusNumberAxisOptions<J extends AgRadiusNumberAxisOptions<J>> e
      *
      * @return the inner radius ratio as a value between 0 and 1, or null if not set
      */
-    public Double getInnerRadiusRatio()
-    {
+    public Double getInnerRadiusRatio() {
         return innerRadiusRatio;
     }
 
@@ -63,8 +60,7 @@ public class AgRadiusNumberAxisOptions<J extends AgRadiusNumberAxisOptions<J>> e
      * @param innerRadiusRatio the inner radius ratio, should be between 0 and 1
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setInnerRadiusRatio(Double innerRadiusRatio)
-    {
+    public @org.jspecify.annotations.NonNull J setInnerRadiusRatio(Double innerRadiusRatio) {
         this.innerRadiusRatio = innerRadiusRatio;
         return (J) this;
     }
@@ -78,8 +74,7 @@ public class AgRadiusNumberAxisOptions<J extends AgRadiusNumberAxisOptions<J>> e
      *
      * @return the position angle in degrees (0-360), or null if not set
      */
-    public Integer getPositionAngle()
-    {
+    public Integer getPositionAngle() {
         return positionAngle;
     }
 
@@ -93,8 +88,7 @@ public class AgRadiusNumberAxisOptions<J extends AgRadiusNumberAxisOptions<J>> e
      * @param positionAngle the position angle in degrees (0-360), typically 0, 90, 180, or 270
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setPositionAngle(Integer positionAngle)
-    {
+    public @org.jspecify.annotations.NonNull J setPositionAngle(Integer positionAngle) {
         this.positionAngle = positionAngle;
         return (J) this;
     }

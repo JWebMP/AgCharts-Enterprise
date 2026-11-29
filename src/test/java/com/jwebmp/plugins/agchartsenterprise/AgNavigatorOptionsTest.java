@@ -13,21 +13,18 @@ public class AgNavigatorOptionsTest {
 
     @Test
     public void testNavigatorSerialization() {
-        AgSeriesLabelOptions<?> label = new AgSeriesLabelOptions<>()
-                .setFontSize(20)
-                .setFontWeight("bold");
+        AgSeriesLabelOptions<?> label =
+                new AgSeriesLabelOptions<>().setFontSize(20).setFontWeight("bold");
 
         AgNavigatorOptions<?> nav = new AgNavigatorOptions<>()
                 .setEnabled(true)
                 .setHeight(50)
                 .setCornerRadius(8)
                 .setSpacing(12)
-                .setMiniChart(new AgNavigatorMiniChartOptions<>()
-                        .setEnabled(true)
-                        .setLabel(label));
+                .setMiniChart(
+                        new AgNavigatorMiniChartOptions<>().setEnabled(true).setLabel(label));
 
-        AgChartOptions<?> options = new AgChartOptions<>()
-                .setNavigator(nav);
+        AgChartOptions<?> options = new AgChartOptions<>().setNavigator(nav);
 
         String json = new JavaScriptPart<>().objectAsString(options);
 

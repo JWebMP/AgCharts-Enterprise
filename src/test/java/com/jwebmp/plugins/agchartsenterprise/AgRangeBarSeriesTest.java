@@ -17,11 +17,9 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  * Verifies that range bar series serialize correctly to JSON with min-max data,
  * including styling and visual customization options.
  */
-public class AgRangeBarSeriesTest
-{
+public class AgRangeBarSeriesTest {
     @Test
-    public void testRangeBarBasicConfiguration()
-    {
+    public void testRangeBarBasicConfiguration() {
         AgRangeBarSeriesOptions<?> series = new AgRangeBarSeriesOptions<>()
                 .setxKey("category")
                 .setyLowKey("minValue")
@@ -36,13 +34,12 @@ public class AgRangeBarSeriesTest
     }
 
     @Test
-    public void testRangeBarWithColors()
-    {
+    public void testRangeBarWithColors() {
         AgRangeBarSeriesOptions<?> series = new AgRangeBarSeriesOptions<>()
                 .setxKey("category")
                 .setyLowKey("minValue")
                 .setyHighKey("maxValue")
-                .setFill("#0066CC")     // Blue fill
+                .setFill("#0066CC") // Blue fill
                 .setStroke("#004499"); // Dark blue outline
 
         String json = new JavaScriptPart<>().objectAsString(series);
@@ -52,8 +49,7 @@ public class AgRangeBarSeriesTest
     }
 
     @Test
-    public void testRangeBarWithData()
-    {
+    public void testRangeBarWithData() {
         List<Map<String, Object>> data = new ArrayList<>();
         Map<String, Object> item1 = new HashMap<>();
         item1.put("category", "Q1");
@@ -82,8 +78,7 @@ public class AgRangeBarSeriesTest
     }
 
     @Test
-    public void testRangeBarWithDisplayNames()
-    {
+    public void testRangeBarWithDisplayNames() {
         AgRangeBarSeriesOptions<?> series = new AgRangeBarSeriesOptions<>()
                 .setxKey("category")
                 .setyLowKey("minValue")
@@ -95,13 +90,16 @@ public class AgRangeBarSeriesTest
         String json = new JavaScriptPart<>().objectAsString(series);
 
         assertTrue(json.contains("\"xName\":\"Product\"") || json.contains("\"x-name\":\"Product\""), json);
-        assertTrue(json.contains("\"yLowName\":\"Minimum Sales\"") || json.contains("\"y-low-name\":\"Minimum Sales\""), json);
-        assertTrue(json.contains("\"yHighName\":\"Maximum Sales\"") || json.contains("\"y-high-name\":\"Maximum Sales\""), json);
+        assertTrue(
+                json.contains("\"yLowName\":\"Minimum Sales\"") || json.contains("\"y-low-name\":\"Minimum Sales\""),
+                json);
+        assertTrue(
+                json.contains("\"yHighName\":\"Maximum Sales\"") || json.contains("\"y-high-name\":\"Maximum Sales\""),
+                json);
     }
 
     @Test
-    public void testRangeBarWithStyling()
-    {
+    public void testRangeBarWithStyling() {
         AgRangeBarSeriesOptions<?> series = new AgRangeBarSeriesOptions<>()
                 .setxKey("category")
                 .setyLowKey("minValue")
@@ -122,8 +120,7 @@ public class AgRangeBarSeriesTest
     }
 
     @Test
-    public void testRangeBarNullExclusion()
-    {
+    public void testRangeBarNullExclusion() {
         // Test that null values are not serialized (JsonInclude.NON_NULL)
         AgRangeBarSeriesOptions<?> series = new AgRangeBarSeriesOptions<>()
                 .setxKey("category")
@@ -138,8 +135,7 @@ public class AgRangeBarSeriesTest
     }
 
     @Test
-    public void testRangeBarCompleteConfiguration()
-    {
+    public void testRangeBarCompleteConfiguration() {
         List<Map<String, Object>> data = new ArrayList<>();
         Map<String, Object> item = new HashMap<>();
         item.put("category", "Q1");
@@ -181,8 +177,7 @@ public class AgRangeBarSeriesTest
     /**
      * Helper to verify that null values are properly excluded from JSON serialization.
      */
-    private void assertNoNullFields(String json)
-    {
+    private void assertNoNullFields(String json) {
         assertTrue(!json.contains(":null"), "JSON should not contain null values: " + json);
         assertTrue(!json.contains("undefined"), "JSON should not contain undefined: " + json);
     }

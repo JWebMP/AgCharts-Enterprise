@@ -31,8 +31,7 @@ import java.util.List;
  *
  * @param <J> the CRTP parameter for fluent API chaining
  */
-public class AgRadarLineChart<J extends AgRadarLineChart<J>> extends AgChart<J>
-{
+public class AgRadarLineChart<J extends AgRadarLineChart<J>> extends AgChart<J> {
     // --- Required keys ---
     private String angleKey;
     private String radiusKey;
@@ -64,8 +63,7 @@ public class AgRadarLineChart<J extends AgRadarLineChart<J>> extends AgChart<J>
      *
      * @param id the unique chart identifier
      */
-    public AgRadarLineChart(String id)
-    {
+    public AgRadarLineChart(String id) {
         super(id);
     }
 
@@ -75,8 +73,7 @@ public class AgRadarLineChart<J extends AgRadarLineChart<J>> extends AgChart<J>
      * @param angleKey the property name
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setAngleKey(String angleKey)
-    {
+    public @org.jspecify.annotations.NonNull J setAngleKey(String angleKey) {
         this.angleKey = angleKey;
         return (J) this;
     }
@@ -87,8 +84,7 @@ public class AgRadarLineChart<J extends AgRadarLineChart<J>> extends AgChart<J>
      * @param radiusKey the property name
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setRadiusKey(String radiusKey)
-    {
+    public @org.jspecify.annotations.NonNull J setRadiusKey(String radiusKey) {
         this.radiusKey = radiusKey;
         return (J) this;
     }
@@ -99,8 +95,7 @@ public class AgRadarLineChart<J extends AgRadarLineChart<J>> extends AgChart<J>
      * @param angleName the display name
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setAngleName(String angleName)
-    {
+    public @org.jspecify.annotations.NonNull J setAngleName(String angleName) {
         this.angleName = angleName;
         return (J) this;
     }
@@ -111,8 +106,7 @@ public class AgRadarLineChart<J extends AgRadarLineChart<J>> extends AgChart<J>
      * @param radiusName the display name
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setRadiusName(String radiusName)
-    {
+    public @org.jspecify.annotations.NonNull J setRadiusName(String radiusName) {
         this.radiusName = radiusName;
         return (J) this;
     }
@@ -123,8 +117,7 @@ public class AgRadarLineChart<J extends AgRadarLineChart<J>> extends AgChart<J>
      * @param data the array of radar data points
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setData(List<?> data)
-    {
+    public @org.jspecify.annotations.NonNull J setData(List<?> data) {
         this.data = data;
         return (J) this;
     }
@@ -135,8 +128,7 @@ public class AgRadarLineChart<J extends AgRadarLineChart<J>> extends AgChart<J>
      * @param visible true to show, false to hide
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setVisible(Boolean visible)
-    {
+    public @org.jspecify.annotations.NonNull J setVisible(Boolean visible) {
         this.visible = visible;
         return (J) this;
     }
@@ -147,8 +139,7 @@ public class AgRadarLineChart<J extends AgRadarLineChart<J>> extends AgChart<J>
      * @param showInLegend true to show in legend, false to hide
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setShowInLegend(Boolean showInLegend)
-    {
+    public @org.jspecify.annotations.NonNull J setShowInLegend(Boolean showInLegend) {
         this.showInLegend = showInLegend;
         return (J) this;
     }
@@ -159,8 +150,7 @@ public class AgRadarLineChart<J extends AgRadarLineChart<J>> extends AgChart<J>
      * @param showInMiniChart true to show in mini chart, false to hide
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setShowInMiniChart(Boolean showInMiniChart)
-    {
+    public @org.jspecify.annotations.NonNull J setShowInMiniChart(Boolean showInMiniChart) {
         this.showInMiniChart = showInMiniChart;
         return (J) this;
     }
@@ -171,8 +161,7 @@ public class AgRadarLineChart<J extends AgRadarLineChart<J>> extends AgChart<J>
      * @param stroke the hex color code or CSS color name
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setStroke(String stroke)
-    {
+    public @org.jspecify.annotations.NonNull J setStroke(String stroke) {
         this.stroke = stroke;
         return (J) this;
     }
@@ -183,8 +172,7 @@ public class AgRadarLineChart<J extends AgRadarLineChart<J>> extends AgChart<J>
      * @param strokeWidth the width in pixels
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setStrokeWidth(Integer strokeWidth)
-    {
+    public @org.jspecify.annotations.NonNull J setStrokeWidth(Integer strokeWidth) {
         this.strokeWidth = strokeWidth;
         return (J) this;
     }
@@ -195,8 +183,7 @@ public class AgRadarLineChart<J extends AgRadarLineChart<J>> extends AgChart<J>
      * @param strokeOpacity the opacity (0..1)
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setStrokeOpacity(Double strokeOpacity)
-    {
+    public @org.jspecify.annotations.NonNull J setStrokeOpacity(Double strokeOpacity) {
         this.strokeOpacity = strokeOpacity;
         return (J) this;
     }
@@ -207,8 +194,7 @@ public class AgRadarLineChart<J extends AgRadarLineChart<J>> extends AgChart<J>
      * @param lineDash the dash pattern (e.g., [5, 5])
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setLineDash(List<Integer> lineDash)
-    {
+    public @org.jspecify.annotations.NonNull J setLineDash(List<Integer> lineDash) {
         this.lineDash = lineDash;
         return (J) this;
     }
@@ -219,8 +205,7 @@ public class AgRadarLineChart<J extends AgRadarLineChart<J>> extends AgChart<J>
      * @param lineDashOffset the offset in pixels
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setLineDashOffset(Integer lineDashOffset)
-    {
+    public @org.jspecify.annotations.NonNull J setLineDashOffset(Integer lineDashOffset) {
         this.lineDashOffset = lineDashOffset;
         return (J) this;
     }
@@ -231,8 +216,7 @@ public class AgRadarLineChart<J extends AgRadarLineChart<J>> extends AgChart<J>
      * @param markerFill the hex color code or CSS color name
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setMarkerFill(String markerFill)
-    {
+    public @org.jspecify.annotations.NonNull J setMarkerFill(String markerFill) {
         this.markerFill = markerFill;
         return (J) this;
     }
@@ -243,8 +227,7 @@ public class AgRadarLineChart<J extends AgRadarLineChart<J>> extends AgChart<J>
      * @param markerStroke the hex color code or CSS color name
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setMarkerStroke(String markerStroke)
-    {
+    public @org.jspecify.annotations.NonNull J setMarkerStroke(String markerStroke) {
         this.markerStroke = markerStroke;
         return (J) this;
     }
@@ -255,20 +238,18 @@ public class AgRadarLineChart<J extends AgRadarLineChart<J>> extends AgChart<J>
      * @param markerSize the size in pixels
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setMarkerSize(Integer markerSize)
-    {
+    public @org.jspecify.annotations.NonNull J setMarkerSize(Integer markerSize) {
         this.markerSize = markerSize;
         return (J) this;
     }
 
     @Override
-    public Uni<AgChartOptions<?>> getInitialOptions(com.jwebmp.core.base.ajax.AjaxCall<?> call, com.jwebmp.core.base.ajax.AjaxResponse<?> response)
-    {
+    public Uni<AgChartOptions<?>> getInitialOptions(
+            com.jwebmp.core.base.ajax.AjaxCall<?> call, com.jwebmp.core.base.ajax.AjaxResponse<?> response) {
         return Uni.createFrom().item(() -> {
             // Build radar line series with configured properties
-            AgRadarLineSeriesOptions<?> series = new AgRadarLineSeriesOptions<>()
-                    .setAngleKey(angleKey)
-                    .setRadiusKey(radiusKey);
+            AgRadarLineSeriesOptions<?> series =
+                    new AgRadarLineSeriesOptions<>().setAngleKey(angleKey).setRadiusKey(radiusKey);
 
             // Set optional display names
             if (angleName != null) series.setAngleName(angleName);
@@ -292,8 +273,7 @@ public class AgRadarLineChart<J extends AgRadarLineChart<J>> extends AgChart<J>
             if (markerStroke != null) series.setMarkerStroke(markerStroke);
             if (markerSize != null) series.setMarkerSize(markerSize);
 
-            return new AgChartOptions<>()
-                    .setSeries(List.of(series));
+            return new AgChartOptions<>().setSeries(List.of(series));
         });
     }
 }

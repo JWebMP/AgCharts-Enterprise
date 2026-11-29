@@ -11,47 +11,38 @@ import static org.junit.jupiter.api.Assertions.*;
 /**
  * Test class for AgSunburstSeriesOptions.
  */
-class AgSunburstSeriesTest
-{
+class AgSunburstSeriesTest {
     private AgSunburstSeriesOptions<?> options;
 
     @BeforeEach
-    void setUp()
-    {
+    void setUp() {
         options = new AgSunburstSeriesOptions<>();
     }
 
     @Test
-    void testBasicConfiguration()
-    {
+    void testBasicConfiguration() {
         assertNotNull(options);
         assertEquals("sunburst", options.getType());
     }
 
     @Test
-    void testLabelAndValueProperties()
-    {
-        options.setLabelKey("name")
-               .setValueKey("value");
+    void testLabelAndValueProperties() {
+        options.setLabelKey("name").setValueKey("value");
 
         assertEquals("name", options.getLabelKey());
         assertEquals("value", options.getValueKey());
     }
 
     @Test
-    void testColorProperty()
-    {
+    void testColorProperty() {
         options.setColorKey("metric");
 
         assertEquals("metric", options.getColorKey());
     }
 
     @Test
-    void testDisplayNames()
-    {
-        options.setLabelName("Label")
-               .setValueName("Value")
-               .setColorName("Metric");
+    void testDisplayNames() {
+        options.setLabelName("Label").setValueName("Value").setColorName("Metric");
 
         assertEquals("Label", options.getLabelName());
         assertEquals("Value", options.getValueName());
@@ -59,21 +50,19 @@ class AgSunburstSeriesTest
     }
 
     @Test
-    void testDataBinding()
-    {
+    void testDataBinding() {
         List<?> mockData = List.of();
         options.setData(mockData);
         assertEquals(mockData, options.getData());
     }
 
     @Test
-    void testSegmentStyling()
-    {
+    void testSegmentStyling() {
         options.setFill("#9467bd")
-               .setFillOpacity(0.9)
-               .setStroke("#1f77b4")
-               .setStrokeWidth(1)
-               .setCornerRadius(2);
+                .setFillOpacity(0.9)
+                .setStroke("#1f77b4")
+                .setStrokeWidth(1)
+                .setCornerRadius(2);
 
         assertEquals("#9467bd", options.getFill());
         assertEquals(0.9, options.getFillOpacity());
@@ -83,21 +72,16 @@ class AgSunburstSeriesTest
     }
 
     @Test
-    void testColorScaling()
-    {
-        options.setColorScale("plasma")
-               .setColorDomain(50.0);
+    void testColorScaling() {
+        options.setColorScale("plasma").setColorDomain(50.0);
 
         assertEquals("plasma", options.getColorScale());
         assertEquals(50.0, options.getColorDomain());
     }
 
     @Test
-    void testVisibilityProperties()
-    {
-        options.setVisible(true)
-               .setShowInLegend(false)
-               .setShowInMiniChart(true);
+    void testVisibilityProperties() {
+        options.setVisible(true).setShowInLegend(false).setShowInMiniChart(true);
 
         assertTrue(options.getVisible());
         assertFalse(options.getShowInLegend());
@@ -105,25 +89,24 @@ class AgSunburstSeriesTest
     }
 
     @Test
-    void testCompleteConfiguration()
-    {
+    void testCompleteConfiguration() {
         options.setType("sunburst")
-               .setLabelKey("label")
-               .setValueKey("amount")
-               .setColorKey("category")
-               .setLabelName("Label")
-               .setValueName("Amount")
-               .setColorName("Category")
-               .setVisible(true)
-               .setShowInLegend(true)
-               .setShowInMiniChart(false)
-               .setFill("#e377c2")
-               .setFillOpacity(0.85)
-               .setStroke("#7f7f7f")
-               .setStrokeWidth(2)
-               .setCornerRadius(3)
-               .setColorScale("inferno")
-               .setColorDomain(200.0);
+                .setLabelKey("label")
+                .setValueKey("amount")
+                .setColorKey("category")
+                .setLabelName("Label")
+                .setValueName("Amount")
+                .setColorName("Category")
+                .setVisible(true)
+                .setShowInLegend(true)
+                .setShowInMiniChart(false)
+                .setFill("#e377c2")
+                .setFillOpacity(0.85)
+                .setStroke("#7f7f7f")
+                .setStrokeWidth(2)
+                .setCornerRadius(3)
+                .setColorScale("inferno")
+                .setColorDomain(200.0);
 
         assertEquals("sunburst", options.getType());
         assertEquals("label", options.getLabelKey());

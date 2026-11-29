@@ -17,11 +17,9 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  * Verifies that candlestick series serialize correctly to JSON with OHLC data,
  * including color configuration for up/down days and styling options.
  */
-public class AgCandlestickSeriesTest
-{
+public class AgCandlestickSeriesTest {
     @Test
-    public void testCandlestickBasicConfiguration()
-    {
+    public void testCandlestickBasicConfiguration() {
         AgCandlestickSeriesOptions<?> series = new AgCandlestickSeriesOptions<>()
                 .setDateKey("date")
                 .setOpenKey("open")
@@ -40,15 +38,14 @@ public class AgCandlestickSeriesTest
     }
 
     @Test
-    public void testCandlestickWithColors()
-    {
+    public void testCandlestickWithColors() {
         AgCandlestickSeriesOptions<?> series = new AgCandlestickSeriesOptions<>()
                 .setDateKey("date")
                 .setOpenKey("open")
                 .setCloseKey("close")
                 .setHighKey("high")
                 .setLowKey("low")
-                .setUpColor("#00AA00")    // Green for bullish
+                .setUpColor("#00AA00") // Green for bullish
                 .setDownColor("#CC0000"); // Red for bearish
 
         String json = new JavaScriptPart<>().objectAsString(series);
@@ -58,8 +55,7 @@ public class AgCandlestickSeriesTest
     }
 
     @Test
-    public void testCandlestickWithData()
-    {
+    public void testCandlestickWithData() {
         List<Map<String, Object>> data = new ArrayList<>();
         Map<String, Object> point1 = new HashMap<>();
         point1.put("date", "2025-01-01");
@@ -85,8 +81,7 @@ public class AgCandlestickSeriesTest
     }
 
     @Test
-    public void testCandlestickWithDisplayNames()
-    {
+    public void testCandlestickWithDisplayNames() {
         AgCandlestickSeriesOptions<?> series = new AgCandlestickSeriesOptions<>()
                 .setDateKey("date")
                 .setOpenKey("open")
@@ -102,13 +97,16 @@ public class AgCandlestickSeriesTest
         String json = new JavaScriptPart<>().objectAsString(series);
 
         assertTrue(json.contains("\"dateName\":\"Trade Date\"") || json.contains("\"date-name\":\"Trade Date\""), json);
-        assertTrue(json.contains("\"openName\":\"Opening Price\"") || json.contains("\"open-name\":\"Opening Price\""), json);
-        assertTrue(json.contains("\"closeName\":\"Closing Price\"") || json.contains("\"close-name\":\"Closing Price\""), json);
+        assertTrue(
+                json.contains("\"openName\":\"Opening Price\"") || json.contains("\"open-name\":\"Opening Price\""),
+                json);
+        assertTrue(
+                json.contains("\"closeName\":\"Closing Price\"") || json.contains("\"close-name\":\"Closing Price\""),
+                json);
     }
 
     @Test
-    public void testCandlestickWithStyling()
-    {
+    public void testCandlestickWithStyling() {
         AgCandlestickSeriesOptions<?> series = new AgCandlestickSeriesOptions<>()
                 .setDateKey("date")
                 .setOpenKey("open")
@@ -130,8 +128,7 @@ public class AgCandlestickSeriesTest
     }
 
     @Test
-    public void testCandlestickNullExclusion()
-    {
+    public void testCandlestickNullExclusion() {
         // Test that null values are not serialized (JsonInclude.NON_NULL)
         AgCandlestickSeriesOptions<?> series = new AgCandlestickSeriesOptions<>()
                 .setDateKey("date")
@@ -148,8 +145,7 @@ public class AgCandlestickSeriesTest
     }
 
     @Test
-    public void testCandlestickCompleteConfiguration()
-    {
+    public void testCandlestickCompleteConfiguration() {
         List<Map<String, Object>> data = new ArrayList<>();
         Map<String, Object> point = new HashMap<>();
         point.put("date", "2025-01-01");
@@ -195,8 +191,7 @@ public class AgCandlestickSeriesTest
     /**
      * Helper to verify that null values are properly excluded from JSON serialization.
      */
-    private void assertNoNullFields(String json)
-    {
+    private void assertNoNullFields(String json) {
         assertTrue(!json.contains(":null"), "JSON should not contain null values: " + json);
         assertTrue(!json.contains("undefined"), "JSON should not contain undefined: " + json);
     }

@@ -30,13 +30,12 @@ import java.util.List;
  * @param <J> the CRTP parameter for fluent API chaining
  */
 @JsonInclude(JsonInclude.Include.NON_NULL)
-public class AgHistogramSeriesOptions<J extends AgHistogramSeriesOptions<J>> extends AgSeriesBaseOptions<J>
-{
+public class AgHistogramSeriesOptions<J extends AgHistogramSeriesOptions<J>> extends AgSeriesBaseOptions<J> {
     // --- Required keys ---
-    private String xKey;        // Numeric data property for binning
+    private String xKey; // Numeric data property for binning
 
     // --- Histogram configuration ---
-    private Integer binCount;   // Number of bins/buckets
+    private Integer binCount; // Number of bins/buckets
     private Boolean cumulative; // Show cumulative frequency
 
     // --- Display names ---
@@ -46,6 +45,7 @@ public class AgHistogramSeriesOptions<J extends AgHistogramSeriesOptions<J>> ext
     // --- Identity & linkage ---
     @JsonProperty("id")
     private String id;
+
     private Object context;
 
     // --- Data/visibility/misc ---
@@ -59,6 +59,7 @@ public class AgHistogramSeriesOptions<J extends AgHistogramSeriesOptions<J>> ext
 
     // --- Labels & Styling ---
     private AgSeriesLabelOptions<?> label;
+
     @JsonRawValue
     private String itemStyler;
 
@@ -72,8 +73,7 @@ public class AgHistogramSeriesOptions<J extends AgHistogramSeriesOptions<J>> ext
     // --- Corner radius ---
     private Integer cornerRadius;
 
-    public AgHistogramSeriesOptions()
-    {
+    public AgHistogramSeriesOptions() {
         setType("histogram");
     }
 
@@ -82,8 +82,7 @@ public class AgHistogramSeriesOptions<J extends AgHistogramSeriesOptions<J>> ext
      *
      * @return the x key, or null if not set
      */
-    public String getxKey()
-    {
+    public String getxKey() {
         return xKey;
     }
 
@@ -93,8 +92,7 @@ public class AgHistogramSeriesOptions<J extends AgHistogramSeriesOptions<J>> ext
      * @param xKey the property name
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setxKey(String xKey)
-    {
+    public @org.jspecify.annotations.NonNull J setxKey(String xKey) {
         this.xKey = xKey;
         return (J) this;
     }
@@ -104,8 +102,7 @@ public class AgHistogramSeriesOptions<J extends AgHistogramSeriesOptions<J>> ext
      *
      * @return the bin count, or null for automatic calculation
      */
-    public Integer getBinCount()
-    {
+    public Integer getBinCount() {
         return binCount;
     }
 
@@ -115,8 +112,7 @@ public class AgHistogramSeriesOptions<J extends AgHistogramSeriesOptions<J>> ext
      * @param binCount the number of bins (auto if null)
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setBinCount(Integer binCount)
-    {
+    public @org.jspecify.annotations.NonNull J setBinCount(Integer binCount) {
         this.binCount = binCount;
         return (J) this;
     }
@@ -126,8 +122,7 @@ public class AgHistogramSeriesOptions<J extends AgHistogramSeriesOptions<J>> ext
      *
      * @return true for cumulative, false for simple, or null for default (false)
      */
-    public Boolean getCumulative()
-    {
+    public Boolean getCumulative() {
         return cumulative;
     }
 
@@ -137,8 +132,7 @@ public class AgHistogramSeriesOptions<J extends AgHistogramSeriesOptions<J>> ext
      * @param cumulative true for cumulative frequency distribution
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setCumulative(Boolean cumulative)
-    {
+    public @org.jspecify.annotations.NonNull J setCumulative(Boolean cumulative) {
         this.cumulative = cumulative;
         return (J) this;
     }
@@ -148,8 +142,7 @@ public class AgHistogramSeriesOptions<J extends AgHistogramSeriesOptions<J>> ext
      *
      * @return the x display name, or null for default
      */
-    public String getxName()
-    {
+    public String getxName() {
         return xName;
     }
 
@@ -159,8 +152,7 @@ public class AgHistogramSeriesOptions<J extends AgHistogramSeriesOptions<J>> ext
      * @param xName the display name
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setxName(String xName)
-    {
+    public @org.jspecify.annotations.NonNull J setxName(String xName) {
         this.xName = xName;
         return (J) this;
     }
@@ -170,8 +162,7 @@ public class AgHistogramSeriesOptions<J extends AgHistogramSeriesOptions<J>> ext
      *
      * @return the y display name, or null for default
      */
-    public String getyName()
-    {
+    public String getyName() {
         return yName;
     }
 
@@ -181,8 +172,7 @@ public class AgHistogramSeriesOptions<J extends AgHistogramSeriesOptions<J>> ext
      * @param yName the display name
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setyName(String yName)
-    {
+    public @org.jspecify.annotations.NonNull J setyName(String yName) {
         this.yName = yName;
         return (J) this;
     }
@@ -192,8 +182,7 @@ public class AgHistogramSeriesOptions<J extends AgHistogramSeriesOptions<J>> ext
      *
      * @return the series id, or null if not set
      */
-    public String getId()
-    {
+    public String getId() {
         return id;
     }
 
@@ -203,8 +192,7 @@ public class AgHistogramSeriesOptions<J extends AgHistogramSeriesOptions<J>> ext
      * @param id the unique identifier
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setId(String id)
-    {
+    public @org.jspecify.annotations.NonNull J setId(String id) {
         this.id = id;
         return (J) this;
     }
@@ -214,8 +202,7 @@ public class AgHistogramSeriesOptions<J extends AgHistogramSeriesOptions<J>> ext
      *
      * @return the context object, or null if not set
      */
-    public Object getContext()
-    {
+    public Object getContext() {
         return context;
     }
 
@@ -225,8 +212,7 @@ public class AgHistogramSeriesOptions<J extends AgHistogramSeriesOptions<J>> ext
      * @param context the context object passed to callbacks
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setContext(Object context)
-    {
+    public @org.jspecify.annotations.NonNull J setContext(Object context) {
         this.context = context;
         return (J) this;
     }
@@ -236,8 +222,7 @@ public class AgHistogramSeriesOptions<J extends AgHistogramSeriesOptions<J>> ext
      *
      * @return the array of data objects with numeric values
      */
-    public List<?> getData()
-    {
+    public List<?> getData() {
         return data;
     }
 
@@ -247,8 +232,7 @@ public class AgHistogramSeriesOptions<J extends AgHistogramSeriesOptions<J>> ext
      * @param data the array of data objects with numeric xKey values
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setData(List<?> data)
-    {
+    public @org.jspecify.annotations.NonNull J setData(List<?> data) {
         this.data = data;
         return (J) this;
     }
@@ -258,8 +242,7 @@ public class AgHistogramSeriesOptions<J extends AgHistogramSeriesOptions<J>> ext
      *
      * @return true if visible, false if hidden, or null for default (true)
      */
-    public Boolean getVisible()
-    {
+    public Boolean getVisible() {
         return visible;
     }
 
@@ -269,8 +252,7 @@ public class AgHistogramSeriesOptions<J extends AgHistogramSeriesOptions<J>> ext
      * @param visible true to show, false to hide
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setVisible(Boolean visible)
-    {
+    public @org.jspecify.annotations.NonNull J setVisible(Boolean visible) {
         this.visible = visible;
         return (J) this;
     }
@@ -280,8 +262,7 @@ public class AgHistogramSeriesOptions<J extends AgHistogramSeriesOptions<J>> ext
      *
      * @return the CSS cursor name, or null for default
      */
-    public String getCursor()
-    {
+    public String getCursor() {
         return cursor;
     }
 
@@ -291,8 +272,7 @@ public class AgHistogramSeriesOptions<J extends AgHistogramSeriesOptions<J>> ext
      * @param cursor the CSS cursor name (e.g., "pointer")
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setCursor(String cursor)
-    {
+    public @org.jspecify.annotations.NonNull J setCursor(String cursor) {
         this.cursor = cursor;
         return (J) this;
     }
@@ -302,8 +282,7 @@ public class AgHistogramSeriesOptions<J extends AgHistogramSeriesOptions<J>> ext
      *
      * @return the range as String or Integer, or null for default
      */
-    public Object getNodeClickRange()
-    {
+    public Object getNodeClickRange() {
         return nodeClickRange;
     }
 
@@ -313,8 +292,7 @@ public class AgHistogramSeriesOptions<J extends AgHistogramSeriesOptions<J>> ext
      * @param range the CSS distance (e.g., "5px")
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setNodeClickRange(String range)
-    {
+    public @org.jspecify.annotations.NonNull J setNodeClickRange(String range) {
         this.nodeClickRange = range;
         return (J) this;
     }
@@ -325,8 +303,7 @@ public class AgHistogramSeriesOptions<J extends AgHistogramSeriesOptions<J>> ext
      * @param pixels the distance in pixels
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setNodeClickRange(Integer pixels)
-    {
+    public @org.jspecify.annotations.NonNull J setNodeClickRange(Integer pixels) {
         this.nodeClickRange = pixels;
         return (J) this;
     }
@@ -336,8 +313,7 @@ public class AgHistogramSeriesOptions<J extends AgHistogramSeriesOptions<J>> ext
      *
      * @return the listeners configuration, or null if not set
      */
-    public AgSeriesListeners<?> getListeners()
-    {
+    public AgSeriesListeners<?> getListeners() {
         return listeners;
     }
 
@@ -347,8 +323,7 @@ public class AgHistogramSeriesOptions<J extends AgHistogramSeriesOptions<J>> ext
      * @param listeners the listeners configuration
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setListeners(AgSeriesListeners<?> listeners)
-    {
+    public @org.jspecify.annotations.NonNull J setListeners(AgSeriesListeners<?> listeners) {
         this.listeners = listeners;
         return (J) this;
     }
@@ -358,8 +333,7 @@ public class AgHistogramSeriesOptions<J extends AgHistogramSeriesOptions<J>> ext
      *
      * @return true to show in mini chart, false to hide, or null for default
      */
-    public Boolean getShowInMiniChart()
-    {
+    public Boolean getShowInMiniChart() {
         return showInMiniChart;
     }
 
@@ -369,8 +343,7 @@ public class AgHistogramSeriesOptions<J extends AgHistogramSeriesOptions<J>> ext
      * @param showInMiniChart true to include in mini chart, false to exclude
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setShowInMiniChart(Boolean showInMiniChart)
-    {
+    public @org.jspecify.annotations.NonNull J setShowInMiniChart(Boolean showInMiniChart) {
         this.showInMiniChart = showInMiniChart;
         return (J) this;
     }
@@ -380,8 +353,7 @@ public class AgHistogramSeriesOptions<J extends AgHistogramSeriesOptions<J>> ext
      *
      * @return true to show in legend, false to hide, or null for default
      */
-    public Boolean getShowInLegend()
-    {
+    public Boolean getShowInLegend() {
         return showInLegend;
     }
 
@@ -391,8 +363,7 @@ public class AgHistogramSeriesOptions<J extends AgHistogramSeriesOptions<J>> ext
      * @param showInLegend true to show in legend, false to hide
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setShowInLegend(Boolean showInLegend)
-    {
+    public @org.jspecify.annotations.NonNull J setShowInLegend(Boolean showInLegend) {
         this.showInLegend = showInLegend;
         return (J) this;
     }
@@ -402,8 +373,7 @@ public class AgHistogramSeriesOptions<J extends AgHistogramSeriesOptions<J>> ext
      *
      * @return the label configuration, or null if not set
      */
-    public AgSeriesLabelOptions<?> getLabel()
-    {
+    public AgSeriesLabelOptions<?> getLabel() {
         return label;
     }
 
@@ -413,8 +383,7 @@ public class AgHistogramSeriesOptions<J extends AgHistogramSeriesOptions<J>> ext
      * @param label the label configuration
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setLabel(AgSeriesLabelOptions<?> label)
-    {
+    public @org.jspecify.annotations.NonNull J setLabel(AgSeriesLabelOptions<?> label) {
         this.label = label;
         return (J) this;
     }
@@ -424,8 +393,7 @@ public class AgHistogramSeriesOptions<J extends AgHistogramSeriesOptions<J>> ext
      *
      * @return the item styler function, or null if not set
      */
-    public String getItemStyler()
-    {
+    public String getItemStyler() {
         return itemStyler;
     }
 
@@ -435,8 +403,7 @@ public class AgHistogramSeriesOptions<J extends AgHistogramSeriesOptions<J>> ext
      * @param itemStyler the item styler function
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setItemStyler(String itemStyler)
-    {
+    public @org.jspecify.annotations.NonNull J setItemStyler(String itemStyler) {
         this.itemStyler = itemStyler;
         return (J) this;
     }
@@ -446,8 +413,7 @@ public class AgHistogramSeriesOptions<J extends AgHistogramSeriesOptions<J>> ext
      *
      * @return the hex color code or CSS color name, or null for default
      */
-    public String getFill()
-    {
+    public String getFill() {
         return fill;
     }
 
@@ -457,8 +423,7 @@ public class AgHistogramSeriesOptions<J extends AgHistogramSeriesOptions<J>> ext
      * @param fill the hex color code or CSS color name
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setFill(String fill)
-    {
+    public @org.jspecify.annotations.NonNull J setFill(String fill) {
         this.fill = fill;
         return (J) this;
     }
@@ -468,8 +433,7 @@ public class AgHistogramSeriesOptions<J extends AgHistogramSeriesOptions<J>> ext
      *
      * @return the opacity (0..1), or null for default (1)
      */
-    public Double getFillOpacity()
-    {
+    public Double getFillOpacity() {
         return fillOpacity;
     }
 
@@ -479,8 +443,7 @@ public class AgHistogramSeriesOptions<J extends AgHistogramSeriesOptions<J>> ext
      * @param fillOpacity the opacity value (0..1)
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setFillOpacity(Double fillOpacity)
-    {
+    public @org.jspecify.annotations.NonNull J setFillOpacity(Double fillOpacity) {
         this.fillOpacity = fillOpacity;
         return (J) this;
     }
@@ -490,8 +453,7 @@ public class AgHistogramSeriesOptions<J extends AgHistogramSeriesOptions<J>> ext
      *
      * @return the hex color code or CSS color name, or null for default
      */
-    public String getStroke()
-    {
+    public String getStroke() {
         return stroke;
     }
 
@@ -501,8 +463,7 @@ public class AgHistogramSeriesOptions<J extends AgHistogramSeriesOptions<J>> ext
      * @param stroke the hex color code or CSS color name
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setStroke(String stroke)
-    {
+    public @org.jspecify.annotations.NonNull J setStroke(String stroke) {
         this.stroke = stroke;
         return (J) this;
     }
@@ -512,8 +473,7 @@ public class AgHistogramSeriesOptions<J extends AgHistogramSeriesOptions<J>> ext
      *
      * @return the stroke width in pixels, or null for default (1)
      */
-    public Integer getStrokeWidth()
-    {
+    public Integer getStrokeWidth() {
         return strokeWidth;
     }
 
@@ -523,8 +483,7 @@ public class AgHistogramSeriesOptions<J extends AgHistogramSeriesOptions<J>> ext
      * @param strokeWidth the width in pixels
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setStrokeWidth(Integer strokeWidth)
-    {
+    public @org.jspecify.annotations.NonNull J setStrokeWidth(Integer strokeWidth) {
         this.strokeWidth = strokeWidth;
         return (J) this;
     }
@@ -534,8 +493,7 @@ public class AgHistogramSeriesOptions<J extends AgHistogramSeriesOptions<J>> ext
      *
      * @return the opacity (0..1), or null for default (1)
      */
-    public Double getStrokeOpacity()
-    {
+    public Double getStrokeOpacity() {
         return strokeOpacity;
     }
 
@@ -545,8 +503,7 @@ public class AgHistogramSeriesOptions<J extends AgHistogramSeriesOptions<J>> ext
      * @param strokeOpacity the opacity value (0..1)
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setStrokeOpacity(Double strokeOpacity)
-    {
+    public @org.jspecify.annotations.NonNull J setStrokeOpacity(Double strokeOpacity) {
         this.strokeOpacity = strokeOpacity;
         return (J) this;
     }
@@ -556,8 +513,7 @@ public class AgHistogramSeriesOptions<J extends AgHistogramSeriesOptions<J>> ext
      *
      * @return the corner radius in pixels, or null for sharp corners
      */
-    public Integer getCornerRadius()
-    {
+    public Integer getCornerRadius() {
         return cornerRadius;
     }
 
@@ -567,8 +523,7 @@ public class AgHistogramSeriesOptions<J extends AgHistogramSeriesOptions<J>> ext
      * @param cornerRadius the corner radius in pixels
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setCornerRadius(Integer cornerRadius)
-    {
+    public @org.jspecify.annotations.NonNull J setCornerRadius(Integer cornerRadius) {
         this.cornerRadius = cornerRadius;
         return (J) this;
     }

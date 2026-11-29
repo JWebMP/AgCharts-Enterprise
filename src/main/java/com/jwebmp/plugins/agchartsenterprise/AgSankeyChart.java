@@ -12,8 +12,7 @@ import java.util.List;
  *
  * @param <J> the CRTP parameter for fluent API chaining
  */
-public class AgSankeyChart<J extends AgSankeyChart<J>> extends AgChart<J>
-{
+public class AgSankeyChart<J extends AgSankeyChart<J>> extends AgChart<J> {
     private String sourceKey;
     private String targetKey;
     private String valueKey;
@@ -38,152 +37,128 @@ public class AgSankeyChart<J extends AgSankeyChart<J>> extends AgChart<J>
     private Integer nodePaddingBottom;
     private Integer nodePaddingLeft;
 
-    public AgSankeyChart(String id)
-    {
+    public AgSankeyChart(String id) {
         super(id);
     }
 
-    public @org.jspecify.annotations.NonNull J setSourceKey(String sourceKey)
-    {
+    public @org.jspecify.annotations.NonNull J setSourceKey(String sourceKey) {
         this.sourceKey = sourceKey;
         return (J) this;
     }
 
-    public @org.jspecify.annotations.NonNull J setTargetKey(String targetKey)
-    {
+    public @org.jspecify.annotations.NonNull J setTargetKey(String targetKey) {
         this.targetKey = targetKey;
         return (J) this;
     }
 
-    public @org.jspecify.annotations.NonNull J setValueKey(String valueKey)
-    {
+    public @org.jspecify.annotations.NonNull J setValueKey(String valueKey) {
         this.valueKey = valueKey;
         return (J) this;
     }
 
-    public @org.jspecify.annotations.NonNull J setSourceName(String sourceName)
-    {
+    public @org.jspecify.annotations.NonNull J setSourceName(String sourceName) {
         this.sourceName = sourceName;
         return (J) this;
     }
 
-    public @org.jspecify.annotations.NonNull J setTargetName(String targetName)
-    {
+    public @org.jspecify.annotations.NonNull J setTargetName(String targetName) {
         this.targetName = targetName;
         return (J) this;
     }
 
-    public @org.jspecify.annotations.NonNull J setValueName(String valueName)
-    {
+    public @org.jspecify.annotations.NonNull J setValueName(String valueName) {
         this.valueName = valueName;
         return (J) this;
     }
 
-    public @org.jspecify.annotations.NonNull J setData(List<?> data)
-    {
+    public @org.jspecify.annotations.NonNull J setData(List<?> data) {
         this.data = data;
         return (J) this;
     }
 
-    public @org.jspecify.annotations.NonNull J setVisible(Boolean visible)
-    {
+    public @org.jspecify.annotations.NonNull J setVisible(Boolean visible) {
         this.visible = visible;
         return (J) this;
     }
 
-    public @org.jspecify.annotations.NonNull J setShowInLegend(Boolean showInLegend)
-    {
+    public @org.jspecify.annotations.NonNull J setShowInLegend(Boolean showInLegend) {
         this.showInLegend = showInLegend;
         return (J) this;
     }
 
-    public @org.jspecify.annotations.NonNull J setShowInMiniChart(Boolean showInMiniChart)
-    {
+    public @org.jspecify.annotations.NonNull J setShowInMiniChart(Boolean showInMiniChart) {
         this.showInMiniChart = showInMiniChart;
         return (J) this;
     }
 
-    public @org.jspecify.annotations.NonNull J setFill(String fill)
-    {
+    public @org.jspecify.annotations.NonNull J setFill(String fill) {
         this.fill = fill;
         return (J) this;
     }
 
-    public @org.jspecify.annotations.NonNull J setFillOpacity(Double fillOpacity)
-    {
+    public @org.jspecify.annotations.NonNull J setFillOpacity(Double fillOpacity) {
         this.fillOpacity = fillOpacity;
         return (J) this;
     }
 
-    public @org.jspecify.annotations.NonNull J setStroke(String stroke)
-    {
+    public @org.jspecify.annotations.NonNull J setStroke(String stroke) {
         this.stroke = stroke;
         return (J) this;
     }
 
-    public @org.jspecify.annotations.NonNull J setStrokeWidth(Integer strokeWidth)
-    {
+    public @org.jspecify.annotations.NonNull J setStrokeWidth(Integer strokeWidth) {
         this.strokeWidth = strokeWidth;
         return (J) this;
     }
 
-    public @org.jspecify.annotations.NonNull J setStrokeOpacity(Double strokeOpacity)
-    {
+    public @org.jspecify.annotations.NonNull J setStrokeOpacity(Double strokeOpacity) {
         this.strokeOpacity = strokeOpacity;
         return (J) this;
     }
 
-    public @org.jspecify.annotations.NonNull J setNodeFill(String nodeFill)
-    {
+    public @org.jspecify.annotations.NonNull J setNodeFill(String nodeFill) {
         this.nodeFill = nodeFill;
         return (J) this;
     }
 
-    public @org.jspecify.annotations.NonNull J setNodeStroke(String nodeStroke)
-    {
+    public @org.jspecify.annotations.NonNull J setNodeStroke(String nodeStroke) {
         this.nodeStroke = nodeStroke;
         return (J) this;
     }
 
-    public @org.jspecify.annotations.NonNull J setNodeStrokeWidth(Integer nodeStrokeWidth)
-    {
+    public @org.jspecify.annotations.NonNull J setNodeStrokeWidth(Integer nodeStrokeWidth) {
         this.nodeStrokeWidth = nodeStrokeWidth;
         return (J) this;
     }
 
-    public @org.jspecify.annotations.NonNull J setNodeOpacity(Double nodeOpacity)
-    {
+    public @org.jspecify.annotations.NonNull J setNodeOpacity(Double nodeOpacity) {
         this.nodeOpacity = nodeOpacity;
         return (J) this;
     }
 
-    public @org.jspecify.annotations.NonNull J setNodePaddingTop(Integer nodePaddingTop)
-    {
+    public @org.jspecify.annotations.NonNull J setNodePaddingTop(Integer nodePaddingTop) {
         this.nodePaddingTop = nodePaddingTop;
         return (J) this;
     }
 
-    public @org.jspecify.annotations.NonNull J setNodePaddingRight(Integer nodePaddingRight)
-    {
+    public @org.jspecify.annotations.NonNull J setNodePaddingRight(Integer nodePaddingRight) {
         this.nodePaddingRight = nodePaddingRight;
         return (J) this;
     }
 
-    public @org.jspecify.annotations.NonNull J setNodePaddingBottom(Integer nodePaddingBottom)
-    {
+    public @org.jspecify.annotations.NonNull J setNodePaddingBottom(Integer nodePaddingBottom) {
         this.nodePaddingBottom = nodePaddingBottom;
         return (J) this;
     }
 
-    public @org.jspecify.annotations.NonNull J setNodePaddingLeft(Integer nodePaddingLeft)
-    {
+    public @org.jspecify.annotations.NonNull J setNodePaddingLeft(Integer nodePaddingLeft) {
         this.nodePaddingLeft = nodePaddingLeft;
         return (J) this;
     }
 
     @Override
-    public Uni<AgChartOptions<?>> getInitialOptions(com.jwebmp.core.base.ajax.AjaxCall<?> call, com.jwebmp.core.base.ajax.AjaxResponse<?> response)
-    {
+    public Uni<AgChartOptions<?>> getInitialOptions(
+            com.jwebmp.core.base.ajax.AjaxCall<?> call, com.jwebmp.core.base.ajax.AjaxResponse<?> response) {
         return Uni.createFrom().item(() -> {
             AgSankeySeriesOptions<?> series = new AgSankeySeriesOptions<>()
                     .setSourceKey(sourceKey)

@@ -29,22 +29,20 @@ import com.jwebmp.plugins.agchartsenterprise.options.series.AgOhlcSeriesOptions;
  * @param <J> the CRTP parameter for fluent API chaining
  */
 @JsonInclude(JsonInclude.Include.NON_NULL)
-public class AgFinancialChartOptions<J extends AgFinancialChartOptions<J>> extends AgChartOptions<J>
-{
+public class AgFinancialChartOptions<J extends AgFinancialChartOptions<J>> extends AgChartOptions<J> {
     private AgCandlestickSeriesOptions<?> candlestick; // Candlestick series if using candlestick visualization
-    private AgOhlcSeriesOptions<?> ohlc;               // OHLC series if using OHLC visualization
+    private AgOhlcSeriesOptions<?> ohlc; // OHLC series if using OHLC visualization
 
-    private Boolean enableNavigator;    // Show mini chart navigator for time series
-    private Boolean enableCrosshair;    // Show crosshair interaction
-    private Boolean enableTooltip;      // Show tooltip on hover
+    private Boolean enableNavigator; // Show mini chart navigator for time series
+    private Boolean enableCrosshair; // Show crosshair interaction
+    private Boolean enableTooltip; // Show tooltip on hover
 
     /**
      * Gets the candlestick series options configured for this financial chart.
      *
      * @return the candlestick series options, or null if not configured
      */
-    public AgCandlestickSeriesOptions<?> getCandlestick()
-    {
+    public AgCandlestickSeriesOptions<?> getCandlestick() {
         return candlestick;
     }
 
@@ -58,8 +56,7 @@ public class AgFinancialChartOptions<J extends AgFinancialChartOptions<J>> exten
      * @param candlestick the candlestick series configuration
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setCandlestick(AgCandlestickSeriesOptions<?> candlestick)
-    {
+    public @org.jspecify.annotations.NonNull J setCandlestick(AgCandlestickSeriesOptions<?> candlestick) {
         this.candlestick = candlestick;
         return (J) this;
     }
@@ -69,8 +66,7 @@ public class AgFinancialChartOptions<J extends AgFinancialChartOptions<J>> exten
      *
      * @return the OHLC series options, or null if not configured
      */
-    public AgOhlcSeriesOptions<?> getOhlc()
-    {
+    public AgOhlcSeriesOptions<?> getOhlc() {
         return ohlc;
     }
 
@@ -84,8 +80,7 @@ public class AgFinancialChartOptions<J extends AgFinancialChartOptions<J>> exten
      * @param ohlc the OHLC series configuration
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setOhlc(AgOhlcSeriesOptions<?> ohlc)
-    {
+    public @org.jspecify.annotations.NonNull J setOhlc(AgOhlcSeriesOptions<?> ohlc) {
         this.ohlc = ohlc;
         return (J) this;
     }
@@ -95,8 +90,7 @@ public class AgFinancialChartOptions<J extends AgFinancialChartOptions<J>> exten
      *
      * @return true if navigator is enabled, false if disabled, or null for default
      */
-    public Boolean getEnableNavigator()
-    {
+    public Boolean getEnableNavigator() {
         return enableNavigator;
     }
 
@@ -111,8 +105,7 @@ public class AgFinancialChartOptions<J extends AgFinancialChartOptions<J>> exten
      * @param enableNavigator true to show navigator, false to hide
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setEnableNavigator(Boolean enableNavigator)
-    {
+    public @org.jspecify.annotations.NonNull J setEnableNavigator(Boolean enableNavigator) {
         this.enableNavigator = enableNavigator;
         return (J) this;
     }
@@ -122,8 +115,7 @@ public class AgFinancialChartOptions<J extends AgFinancialChartOptions<J>> exten
      *
      * @return true if crosshair is enabled, false if disabled, or null for default
      */
-    public Boolean getEnableCrosshair()
-    {
+    public Boolean getEnableCrosshair() {
         return enableCrosshair;
     }
 
@@ -138,8 +130,7 @@ public class AgFinancialChartOptions<J extends AgFinancialChartOptions<J>> exten
      * @param enableCrosshair true to enable crosshair, false to disable
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setEnableCrosshair(Boolean enableCrosshair)
-    {
+    public @org.jspecify.annotations.NonNull J setEnableCrosshair(Boolean enableCrosshair) {
         this.enableCrosshair = enableCrosshair;
         return (J) this;
     }
@@ -149,8 +140,7 @@ public class AgFinancialChartOptions<J extends AgFinancialChartOptions<J>> exten
      *
      * @return true if tooltip is enabled, false if disabled, or null for default (true)
      */
-    public Boolean getEnableTooltip()
-    {
+    public Boolean getEnableTooltip() {
         return enableTooltip;
     }
 
@@ -165,8 +155,7 @@ public class AgFinancialChartOptions<J extends AgFinancialChartOptions<J>> exten
      * @param enableTooltip true to show tooltip, false to hide
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setEnableTooltip(Boolean enableTooltip)
-    {
+    public @org.jspecify.annotations.NonNull J setEnableTooltip(Boolean enableTooltip) {
         this.enableTooltip = enableTooltip;
         return (J) this;
     }

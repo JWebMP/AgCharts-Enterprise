@@ -9,8 +9,7 @@ import java.util.List;
  * Scale options for the radial gauge.
  */
 @JsonInclude(JsonInclude.Include.NON_NULL)
-public class AgRadialGaugeScale<J extends AgRadialGaugeScale<J>> extends JavaScriptPart<J>
-{
+public class AgRadialGaugeScale<J extends AgRadialGaugeScale<J>> extends JavaScriptPart<J> {
     private Number min;
     private Number max;
 
@@ -29,7 +28,9 @@ public class AgRadialGaugeScale<J extends AgRadialGaugeScale<J>> extends JavaScr
      *
      * @return the minimum scale value, or null if not explicitly set
      */
-    public Number getMin() {return min;}
+    public Number getMin() {
+        return min;
+    }
 
     /**
      * Sets the minimum value for the gauge scale.
@@ -41,8 +42,7 @@ public class AgRadialGaugeScale<J extends AgRadialGaugeScale<J>> extends JavaScr
      * @param min the minimum scale value, should be less than max when both are defined
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setMin(Number min)
-    {
+    public @org.jspecify.annotations.NonNull J setMin(Number min) {
         this.min = min;
         return (J) this;
     }
@@ -56,7 +56,9 @@ public class AgRadialGaugeScale<J extends AgRadialGaugeScale<J>> extends JavaScr
      *
      * @return the maximum scale value, or null if not explicitly set
      */
-    public Number getMax() {return max;}
+    public Number getMax() {
+        return max;
+    }
 
     /**
      * Sets the maximum value for the gauge scale.
@@ -68,8 +70,7 @@ public class AgRadialGaugeScale<J extends AgRadialGaugeScale<J>> extends JavaScr
      * @param max the maximum scale value, should be greater than min when both are defined
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setMax(Number max)
-    {
+    public @org.jspecify.annotations.NonNull J setMax(Number max) {
         this.max = max;
         return (J) this;
     }
@@ -82,7 +83,9 @@ public class AgRadialGaugeScale<J extends AgRadialGaugeScale<J>> extends JavaScr
      *
      * @return the fill color as a CSS color string (e.g., "#FF0000", "red"), or null if using multi-color fills
      */
-    public String getFill() {return fill;}
+    public String getFill() {
+        return fill;
+    }
 
     /**
      * Sets a single fill color for the gauge scale background.
@@ -94,8 +97,7 @@ public class AgRadialGaugeScale<J extends AgRadialGaugeScale<J>> extends JavaScr
      * @param fill the CSS color string for the scale background (e.g., "#FF0000", "rgba(255,0,0,0.5)")
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setFill(String fill)
-    {
+    public @org.jspecify.annotations.NonNull J setFill(String fill) {
         this.fill = fill;
         return (J) this;
     }
@@ -109,7 +111,9 @@ public class AgRadialGaugeScale<J extends AgRadialGaugeScale<J>> extends JavaScr
      *
      * @return the list of color stops defining the multi-color fill, or null if using single fill
      */
-    public List<AgGaugeColorStop<?>> getFills() {return fills;}
+    public List<AgGaugeColorStop<?>> getFills() {
+        return fills;
+    }
 
     /**
      * Sets a multi-color fill configuration for the gauge scale.
@@ -121,8 +125,7 @@ public class AgRadialGaugeScale<J extends AgRadialGaugeScale<J>> extends JavaScr
      * @param fills the list of color stops, each defining a color and stop position (0.0 to 1.0)
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setFills(List<AgGaugeColorStop<?>> fills)
-    {
+    public @org.jspecify.annotations.NonNull J setFills(List<AgGaugeColorStop<?>> fills) {
         this.fills = fills;
         return (J) this;
     }
@@ -135,7 +138,9 @@ public class AgRadialGaugeScale<J extends AgRadialGaugeScale<J>> extends JavaScr
      *
      * @return the fill mode (CONTINUOUS for gradients, DISCRETE for segments), or null for default
      */
-    public AgGaugeFillMode getFillMode() {return fillMode;}
+    public AgGaugeFillMode getFillMode() {
+        return fillMode;
+    }
 
     /**
      * Sets the fill rendering mode for multi-color fills.
@@ -147,8 +152,7 @@ public class AgRadialGaugeScale<J extends AgRadialGaugeScale<J>> extends JavaScr
      * @param fillMode the fill rendering mode (CONTINUOUS or DISCRETE)
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setFillMode(AgGaugeFillMode fillMode)
-    {
+    public @org.jspecify.annotations.NonNull J setFillMode(AgGaugeFillMode fillMode) {
         this.fillMode = fillMode;
         return (J) this;
     }
@@ -161,7 +165,9 @@ public class AgRadialGaugeScale<J extends AgRadialGaugeScale<J>> extends JavaScr
      *
      * @return the scale label options configuration, or null if using defaults
      */
-    public AgRadialGaugeScaleLabelOptions<?> getLabel() {return label;}
+    public AgRadialGaugeScaleLabelOptions<?> getLabel() {
+        return label;
+    }
 
     /**
      * Sets the label configuration for scale tick marks.
@@ -173,8 +179,7 @@ public class AgRadialGaugeScale<J extends AgRadialGaugeScale<J>> extends JavaScr
      * @param label the scale label options for customizing tick label appearance and behavior
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setLabel(AgRadialGaugeScaleLabelOptions<?> label)
-    {
+    public @org.jspecify.annotations.NonNull J setLabel(AgRadialGaugeScaleLabelOptions<?> label) {
         this.label = label;
         return (J) this;
     }

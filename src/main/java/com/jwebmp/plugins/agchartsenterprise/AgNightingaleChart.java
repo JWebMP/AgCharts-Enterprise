@@ -31,8 +31,7 @@ import java.util.List;
  *
  * @param <J> the CRTP parameter for fluent API chaining
  */
-public class AgNightingaleChart<J extends AgNightingaleChart<J>> extends AgChart<J>
-{
+public class AgNightingaleChart<J extends AgNightingaleChart<J>> extends AgChart<J> {
     // --- Required keys ---
     private String angleKey;
     private String radiusKey;
@@ -66,8 +65,7 @@ public class AgNightingaleChart<J extends AgNightingaleChart<J>> extends AgChart
      *
      * @param id the unique chart identifier
      */
-    public AgNightingaleChart(String id)
-    {
+    public AgNightingaleChart(String id) {
         super(id);
     }
 
@@ -77,8 +75,7 @@ public class AgNightingaleChart<J extends AgNightingaleChart<J>> extends AgChart
      * @param angleKey the property name
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setAngleKey(String angleKey)
-    {
+    public @org.jspecify.annotations.NonNull J setAngleKey(String angleKey) {
         this.angleKey = angleKey;
         return (J) this;
     }
@@ -89,8 +86,7 @@ public class AgNightingaleChart<J extends AgNightingaleChart<J>> extends AgChart
      * @param radiusKey the property name
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setRadiusKey(String radiusKey)
-    {
+    public @org.jspecify.annotations.NonNull J setRadiusKey(String radiusKey) {
         this.radiusKey = radiusKey;
         return (J) this;
     }
@@ -101,8 +97,7 @@ public class AgNightingaleChart<J extends AgNightingaleChart<J>> extends AgChart
      * @param angleName the display name
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setAngleName(String angleName)
-    {
+    public @org.jspecify.annotations.NonNull J setAngleName(String angleName) {
         this.angleName = angleName;
         return (J) this;
     }
@@ -113,8 +108,7 @@ public class AgNightingaleChart<J extends AgNightingaleChart<J>> extends AgChart
      * @param radiusName the display name
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setRadiusName(String radiusName)
-    {
+    public @org.jspecify.annotations.NonNull J setRadiusName(String radiusName) {
         this.radiusName = radiusName;
         return (J) this;
     }
@@ -125,8 +119,7 @@ public class AgNightingaleChart<J extends AgNightingaleChart<J>> extends AgChart
      * @param data the array of nightingale data points
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setData(List<?> data)
-    {
+    public @org.jspecify.annotations.NonNull J setData(List<?> data) {
         this.data = data;
         return (J) this;
     }
@@ -137,8 +130,7 @@ public class AgNightingaleChart<J extends AgNightingaleChart<J>> extends AgChart
      * @param visible true to show, false to hide
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setVisible(Boolean visible)
-    {
+    public @org.jspecify.annotations.NonNull J setVisible(Boolean visible) {
         this.visible = visible;
         return (J) this;
     }
@@ -149,8 +141,7 @@ public class AgNightingaleChart<J extends AgNightingaleChart<J>> extends AgChart
      * @param showInLegend true to show in legend, false to hide
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setShowInLegend(Boolean showInLegend)
-    {
+    public @org.jspecify.annotations.NonNull J setShowInLegend(Boolean showInLegend) {
         this.showInLegend = showInLegend;
         return (J) this;
     }
@@ -161,8 +152,7 @@ public class AgNightingaleChart<J extends AgNightingaleChart<J>> extends AgChart
      * @param showInMiniChart true to show in mini chart, false to hide
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setShowInMiniChart(Boolean showInMiniChart)
-    {
+    public @org.jspecify.annotations.NonNull J setShowInMiniChart(Boolean showInMiniChart) {
         this.showInMiniChart = showInMiniChart;
         return (J) this;
     }
@@ -173,8 +163,7 @@ public class AgNightingaleChart<J extends AgNightingaleChart<J>> extends AgChart
      * @param fill the hex color code or CSS color name
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setFill(String fill)
-    {
+    public @org.jspecify.annotations.NonNull J setFill(String fill) {
         this.fill = fill;
         return (J) this;
     }
@@ -185,8 +174,7 @@ public class AgNightingaleChart<J extends AgNightingaleChart<J>> extends AgChart
      * @param fillOpacity the opacity (0..1)
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setFillOpacity(Double fillOpacity)
-    {
+    public @org.jspecify.annotations.NonNull J setFillOpacity(Double fillOpacity) {
         this.fillOpacity = fillOpacity;
         return (J) this;
     }
@@ -197,8 +185,7 @@ public class AgNightingaleChart<J extends AgNightingaleChart<J>> extends AgChart
      * @param stroke the hex color code or CSS color name
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setStroke(String stroke)
-    {
+    public @org.jspecify.annotations.NonNull J setStroke(String stroke) {
         this.stroke = stroke;
         return (J) this;
     }
@@ -209,8 +196,7 @@ public class AgNightingaleChart<J extends AgNightingaleChart<J>> extends AgChart
      * @param strokeWidth the width in pixels
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setStrokeWidth(Integer strokeWidth)
-    {
+    public @org.jspecify.annotations.NonNull J setStrokeWidth(Integer strokeWidth) {
         this.strokeWidth = strokeWidth;
         return (J) this;
     }
@@ -221,8 +207,7 @@ public class AgNightingaleChart<J extends AgNightingaleChart<J>> extends AgChart
      * @param strokeOpacity the opacity (0..1)
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setStrokeOpacity(Double strokeOpacity)
-    {
+    public @org.jspecify.annotations.NonNull J setStrokeOpacity(Double strokeOpacity) {
         this.strokeOpacity = strokeOpacity;
         return (J) this;
     }
@@ -233,8 +218,7 @@ public class AgNightingaleChart<J extends AgNightingaleChart<J>> extends AgChart
      * @param lineDash the dash pattern (e.g., [5, 5])
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setLineDash(List<Integer> lineDash)
-    {
+    public @org.jspecify.annotations.NonNull J setLineDash(List<Integer> lineDash) {
         this.lineDash = lineDash;
         return (J) this;
     }
@@ -245,8 +229,7 @@ public class AgNightingaleChart<J extends AgNightingaleChart<J>> extends AgChart
      * @param lineDashOffset the offset in pixels
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setLineDashOffset(Integer lineDashOffset)
-    {
+    public @org.jspecify.annotations.NonNull J setLineDashOffset(Integer lineDashOffset) {
         this.lineDashOffset = lineDashOffset;
         return (J) this;
     }
@@ -257,20 +240,18 @@ public class AgNightingaleChart<J extends AgNightingaleChart<J>> extends AgChart
      * @param cornerRadius the radius in pixels
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setCornerRadius(Integer cornerRadius)
-    {
+    public @org.jspecify.annotations.NonNull J setCornerRadius(Integer cornerRadius) {
         this.cornerRadius = cornerRadius;
         return (J) this;
     }
 
     @Override
-    public Uni<AgChartOptions<?>> getInitialOptions(com.jwebmp.core.base.ajax.AjaxCall<?> call, com.jwebmp.core.base.ajax.AjaxResponse<?> response)
-    {
+    public Uni<AgChartOptions<?>> getInitialOptions(
+            com.jwebmp.core.base.ajax.AjaxCall<?> call, com.jwebmp.core.base.ajax.AjaxResponse<?> response) {
         return Uni.createFrom().item(() -> {
             // Build nightingale series with configured properties
-            AgNightingaleSeriesOptions<?> series = new AgNightingaleSeriesOptions<>()
-                    .setAngleKey(angleKey)
-                    .setRadiusKey(radiusKey);
+            AgNightingaleSeriesOptions<?> series =
+                    new AgNightingaleSeriesOptions<>().setAngleKey(angleKey).setRadiusKey(radiusKey);
 
             // Set optional display names
             if (angleName != null) series.setAngleName(angleName);
@@ -296,8 +277,7 @@ public class AgNightingaleChart<J extends AgNightingaleChart<J>> extends AgChart
             // Set sector styling options
             if (cornerRadius != null) series.setCornerRadius(cornerRadius);
 
-            return new AgChartOptions<>()
-                    .setSeries(List.of(series));
+            return new AgChartOptions<>().setSeries(List.of(series));
         });
     }
 }

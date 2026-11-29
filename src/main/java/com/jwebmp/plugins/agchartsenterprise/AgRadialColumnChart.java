@@ -22,8 +22,7 @@ import java.util.List;
  * - Radius Number Axis (optionally configure inner radius ratio and position angle)
  * - A single Radial Column series with common stacking/grouping/width controls
  */
-public class AgRadialColumnChart<J extends AgRadialColumnChart<J>> extends AgChart<J>
-{
+public class AgRadialColumnChart<J extends AgRadialColumnChart<J>> extends AgChart<J> {
     private final String angleKey;
     private final String radiusKey;
 
@@ -63,195 +62,163 @@ public class AgRadialColumnChart<J extends AgRadialColumnChart<J>> extends AgCha
     private Integer radiusPositionAngle;
     private Integer radiusLabelRotation; // via label options
 
-    public AgRadialColumnChart(String id, String angleKey, String radiusKey)
-    {
+    public AgRadialColumnChart(String id, String angleKey, String radiusKey) {
         super(id);
         this.angleKey = angleKey;
         this.radiusKey = radiusKey;
     }
 
     // --- Fluent setters ---
-    public @org.jspecify.annotations.NonNull J setAngleName(String angleName)
-    {
+    public @org.jspecify.annotations.NonNull J setAngleName(String angleName) {
         this.angleName = angleName;
         return (J) this;
     }
 
-    public @org.jspecify.annotations.NonNull J setRadiusName(String radiusName)
-    {
+    public @org.jspecify.annotations.NonNull J setRadiusName(String radiusName) {
         this.radiusName = radiusName;
         return (J) this;
     }
 
-    public @org.jspecify.annotations.NonNull J setLegendItemName(String legendItemName)
-    {
+    public @org.jspecify.annotations.NonNull J setLegendItemName(String legendItemName) {
         this.legendItemName = legendItemName;
         return (J) this;
     }
 
-    public @org.jspecify.annotations.NonNull J setGrouped(Boolean grouped)
-    {
+    public @org.jspecify.annotations.NonNull J setGrouped(Boolean grouped) {
         this.grouped = grouped;
         return (J) this;
     }
 
-    public @org.jspecify.annotations.NonNull J setStacked(Boolean stacked)
-    {
+    public @org.jspecify.annotations.NonNull J setStacked(Boolean stacked) {
         this.stacked = stacked;
         return (J) this;
     }
 
-    public @org.jspecify.annotations.NonNull J setStackGroup(String stackGroup)
-    {
+    public @org.jspecify.annotations.NonNull J setStackGroup(String stackGroup) {
         this.stackGroup = stackGroup;
         return (J) this;
     }
 
-    public @org.jspecify.annotations.NonNull J setNormalizedTo(Number normalizedTo)
-    {
+    public @org.jspecify.annotations.NonNull J setNormalizedTo(Number normalizedTo) {
         this.normalizedTo = normalizedTo;
         return (J) this;
     }
 
-    public @org.jspecify.annotations.NonNull J setColumnWidthRatio(Double columnWidthRatio)
-    {
+    public @org.jspecify.annotations.NonNull J setColumnWidthRatio(Double columnWidthRatio) {
         this.columnWidthRatio = columnWidthRatio;
         return (J) this;
     }
 
-    public @org.jspecify.annotations.NonNull J setMaxColumnWidthRatio(Double maxColumnWidthRatio)
-    {
+    public @org.jspecify.annotations.NonNull J setMaxColumnWidthRatio(Double maxColumnWidthRatio) {
         this.maxColumnWidthRatio = maxColumnWidthRatio;
         return (J) this;
     }
 
-    public @org.jspecify.annotations.NonNull J setCornerRadius(Integer cornerRadius)
-    {
+    public @org.jspecify.annotations.NonNull J setCornerRadius(Integer cornerRadius) {
         this.cornerRadius = cornerRadius;
         return (J) this;
     }
 
-    public @org.jspecify.annotations.NonNull J setFillOpacity(Double fillOpacity)
-    {
+    public @org.jspecify.annotations.NonNull J setFillOpacity(Double fillOpacity) {
         this.fillOpacity = fillOpacity;
         return (J) this;
     }
 
-    public @org.jspecify.annotations.NonNull J setStroke(String stroke)
-    {
+    public @org.jspecify.annotations.NonNull J setStroke(String stroke) {
         this.stroke = stroke;
         return (J) this;
     }
 
-    public @org.jspecify.annotations.NonNull J setStrokeWidth(Integer strokeWidth)
-    {
+    public @org.jspecify.annotations.NonNull J setStrokeWidth(Integer strokeWidth) {
         this.strokeWidth = strokeWidth;
         return (J) this;
     }
 
-    public @org.jspecify.annotations.NonNull J setStrokeOpacity(Double strokeOpacity)
-    {
+    public @org.jspecify.annotations.NonNull J setStrokeOpacity(Double strokeOpacity) {
         this.strokeOpacity = strokeOpacity;
         return (J) this;
     }
 
-    public @org.jspecify.annotations.NonNull J setLineDash(List<Integer> lineDash)
-    {
+    public @org.jspecify.annotations.NonNull J setLineDash(List<Integer> lineDash) {
         this.lineDash = lineDash;
         return (J) this;
     }
 
-    public @org.jspecify.annotations.NonNull J setLineDashOffset(Integer lineDashOffset)
-    {
+    public @org.jspecify.annotations.NonNull J setLineDashOffset(Integer lineDashOffset) {
         this.lineDashOffset = lineDashOffset;
         return (J) this;
     }
 
-    public @org.jspecify.annotations.NonNull J setLabel(AgBarSeriesLabelOptions<?> label)
-    {
+    public @org.jspecify.annotations.NonNull J setLabel(AgBarSeriesLabelOptions<?> label) {
         this.label = label;
         return (J) this;
     }
 
-    public @org.jspecify.annotations.NonNull J setShowInLegend(Boolean showInLegend)
-    {
+    public @org.jspecify.annotations.NonNull J setShowInLegend(Boolean showInLegend) {
         this.showInLegend = showInLegend;
         return (J) this;
     }
 
-    public @org.jspecify.annotations.NonNull J setData(List<?> data)
-    {
+    public @org.jspecify.annotations.NonNull J setData(List<?> data) {
         this.data = data;
         return (J) this;
     }
 
-    public @org.jspecify.annotations.NonNull J setAnglePaddingInner(Double anglePaddingInner)
-    {
+    public @org.jspecify.annotations.NonNull J setAnglePaddingInner(Double anglePaddingInner) {
         this.anglePaddingInner = anglePaddingInner;
         return (J) this;
     }
 
-    public @org.jspecify.annotations.NonNull J setAngleGroupPaddingInner(Double angleGroupPaddingInner)
-    {
+    public @org.jspecify.annotations.NonNull J setAngleGroupPaddingInner(Double angleGroupPaddingInner) {
         this.angleGroupPaddingInner = angleGroupPaddingInner;
         return (J) this;
     }
 
-    public @org.jspecify.annotations.NonNull J setAngleLabelOrientation(AgAxisLabelOrientation orientation)
-    {
+    public @org.jspecify.annotations.NonNull J setAngleLabelOrientation(AgAxisLabelOrientation orientation) {
         this.angleLabelOrientation = orientation;
         return (J) this;
     }
 
-    public @org.jspecify.annotations.NonNull J setRadiusInnerRadiusRatio(Double radiusInnerRadiusRatio)
-    {
+    public @org.jspecify.annotations.NonNull J setRadiusInnerRadiusRatio(Double radiusInnerRadiusRatio) {
         this.radiusInnerRadiusRatio = radiusInnerRadiusRatio;
         return (J) this;
     }
 
-    public @org.jspecify.annotations.NonNull J setRadiusPositionAngle(Integer radiusPositionAngle)
-    {
+    public @org.jspecify.annotations.NonNull J setRadiusPositionAngle(Integer radiusPositionAngle) {
         this.radiusPositionAngle = radiusPositionAngle;
         return (J) this;
     }
 
-    public @org.jspecify.annotations.NonNull J setRadiusLabelRotation(Integer radiusLabelRotation)
-    {
+    public @org.jspecify.annotations.NonNull J setRadiusLabelRotation(Integer radiusLabelRotation) {
         this.radiusLabelRotation = radiusLabelRotation;
         return (J) this;
     }
 
     @Override
-    public Uni<AgChartOptions<?>> getInitialOptions(com.jwebmp.core.base.ajax.AjaxCall<?> call, com.jwebmp.core.base.ajax.AjaxResponse<?> response)
-    {
+    public Uni<AgChartOptions<?>> getInitialOptions(
+            com.jwebmp.core.base.ajax.AjaxCall<?> call, com.jwebmp.core.base.ajax.AjaxResponse<?> response) {
         return Uni.createFrom().item(() -> {
             // Build axes
             AgAngleCategoryAxisOptions<?> angleAxis = new AgAngleCategoryAxisOptions<>();
-            if (anglePaddingInner != null)
-            {
+            if (anglePaddingInner != null) {
                 angleAxis.setPaddingInner(anglePaddingInner);
             }
-            if (angleGroupPaddingInner != null)
-            {
+            if (angleGroupPaddingInner != null) {
                 angleAxis.setGroupPaddingInner(angleGroupPaddingInner);
             }
-            if (angleLabelOrientation != null)
-            {
+            if (angleLabelOrientation != null) {
                 AgPolarAxisLabelOptions<?> l = new AgPolarAxisLabelOptions<>().setOrientation(angleLabelOrientation);
                 angleAxis.setLabel(l);
             }
 
             AgRadiusNumberAxisOptions<?> radiusAxis = new AgRadiusNumberAxisOptions<>();
-            if (radiusInnerRadiusRatio != null)
-            {
+            if (radiusInnerRadiusRatio != null) {
                 radiusAxis.setInnerRadiusRatio(radiusInnerRadiusRatio);
             }
-            if (radiusPositionAngle != null)
-            {
+            if (radiusPositionAngle != null) {
                 radiusAxis.setPositionAngle(radiusPositionAngle);
             }
-            if (radiusLabelRotation != null)
-            {
+            if (radiusLabelRotation != null) {
                 // Reuse polar label options for rotation setting
                 AgPolarAxisLabelOptions<?> l = new AgPolarAxisLabelOptions<>().setRotation(radiusLabelRotation);
                 radiusAxis.setLabel(l);
@@ -262,92 +229,70 @@ public class AgRadialColumnChart<J extends AgRadialColumnChart<J>> extends AgCha
             axes.setRadius(radiusAxis);
 
             // Build series
-            AgRadialColumnSeriesOptions<?> series = new AgRadialColumnSeriesOptions<>()
-                    .setAngleKey(angleKey)
-                    .setRadiusKey(radiusKey);
-            if (angleName != null)
-            {
+            AgRadialColumnSeriesOptions<?> series =
+                    new AgRadialColumnSeriesOptions<>().setAngleKey(angleKey).setRadiusKey(radiusKey);
+            if (angleName != null) {
                 series.setAngleName(angleName);
             }
-            if (radiusName != null)
-            {
+            if (radiusName != null) {
                 series.setRadiusName(radiusName);
             }
-            if (legendItemName != null)
-            {
+            if (legendItemName != null) {
                 series.setLegendItemName(legendItemName);
             }
 
-            if (grouped != null)
-            {
+            if (grouped != null) {
                 series.setGrouped(grouped);
             }
-            if (stacked != null)
-            {
+            if (stacked != null) {
                 series.setStacked(stacked);
             }
-            if (stackGroup != null)
-            {
+            if (stackGroup != null) {
                 series.setStackGroup(stackGroup);
             }
-            if (normalizedTo != null)
-            {
+            if (normalizedTo != null) {
                 series.setNormalizedTo(normalizedTo);
             }
-            if (columnWidthRatio != null)
-            {
+            if (columnWidthRatio != null) {
                 series.setColumnWidthRatio(columnWidthRatio);
             }
-            if (maxColumnWidthRatio != null)
-            {
+            if (maxColumnWidthRatio != null) {
                 series.setMaxColumnWidthRatio(maxColumnWidthRatio);
             }
 
-            if (cornerRadius != null)
-            {
+            if (cornerRadius != null) {
                 series.setCornerRadius(cornerRadius);
             }
-            if (fillOpacity != null)
-            {
+            if (fillOpacity != null) {
                 series.setFillOpacity(fillOpacity);
             }
-            if (stroke != null)
-            {
+            if (stroke != null) {
                 series.setStroke(stroke);
             }
-            if (strokeWidth != null)
-            {
+            if (strokeWidth != null) {
                 series.setStrokeWidth(strokeWidth);
             }
-            if (strokeOpacity != null)
-            {
+            if (strokeOpacity != null) {
                 series.setStrokeOpacity(strokeOpacity);
             }
-            if (lineDash != null)
-            {
+            if (lineDash != null) {
                 series.setLineDash(lineDash);
             }
-            if (lineDashOffset != null)
-            {
+            if (lineDashOffset != null) {
                 series.setLineDashOffset(lineDashOffset);
             }
-            if (label != null)
-            {
+            if (label != null) {
                 series.setLabel(label);
             }
 
-            if (showInLegend != null)
-            {
+            if (showInLegend != null) {
                 series.setShowInLegend(showInLegend);
             }
-            if (data != null)
-            {
+            if (data != null) {
                 series.setData(data);
             }
 
-            return new AgChartOptions<>()
-                    .setAxes(axes)
-                    .setSeries(java.util.List.of(series));
+            return new AgChartOptions<>().setAxes(axes).setSeries(java.util.List.of(series));
         });
     }
 }

@@ -15,12 +15,10 @@ import java.util.Collections;
 
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-public class AgHeatmapSeriesTest
-{
+public class AgHeatmapSeriesTest {
 
     @Test
-    public void testHeatmapSeriesAndGradientLegendSerialization()
-    {
+    public void testHeatmapSeriesAndGradientLegendSerialization() {
         AgHeatmapSeriesOptions<?> series = new AgHeatmapSeriesOptions<>()
                 .setxKey("month")
                 .setyKey("year")
@@ -34,16 +32,15 @@ public class AgHeatmapSeriesTest
                 .setFormatter("function(p){ return p.datum[p.colorKey] + '°C'; }");
         series.setLabel(label);
 
-        AgChartOptions<?> options = new AgChartOptions<>()
-                .setSeries(Collections.singletonList((AgSeriesBaseOptions<?>) series));
+        AgChartOptions<?> options =
+                new AgChartOptions<>().setSeries(Collections.singletonList((AgSeriesBaseOptions<?>) series));
 
         AgGradientLegendOptions<?> gl = new AgGradientLegendOptions<>()
                 .setEnabled(true)
                 .setPosition("right")
                 .setReverseOrder(true)
-                .setGradient(new AgGradientLegendGradientOptions<>()
-                        .setThickness(50)
-                        .setPreferredLength(400))
+                .setGradient(
+                        new AgGradientLegendGradientOptions<>().setThickness(50).setPreferredLength(400))
                 .setScale(new AgGradientLegendScaleOptions<>());
         options.setGradientLegend(gl);
 
@@ -52,9 +49,12 @@ public class AgHeatmapSeriesTest
         assertTrue(json.contains("\"heatmap\""), "Expected series type 'heatmap' in JSON: " + json);
         assertTrue(json.contains("\"xKey\":\"month\"") || json.contains("\"x-key\":\"month\""), json);
         assertTrue(json.contains("\"yKey\":\"year\"") || json.contains("\"y-key\":\"year\""), json);
-        assertTrue(json.contains("\"colorKey\":\"temperature\"") || json.contains("\"color-key\":\"temperature\""), json);
-        assertTrue(json.contains("\"colorRange\":[\"#43a2ca\",\"#a8ddb5\",\"#f0f9e8\"]")
-                || json.contains("\"color-range\":[\"#43a2ca\",\"#a8ddb5\",\"#f0f9e8\"]"), json);
+        assertTrue(
+                json.contains("\"colorKey\":\"temperature\"") || json.contains("\"color-key\":\"temperature\""), json);
+        assertTrue(
+                json.contains("\"colorRange\":[\"#43a2ca\",\"#a8ddb5\",\"#f0f9e8\"]")
+                        || json.contains("\"color-range\":[\"#43a2ca\",\"#a8ddb5\",\"#f0f9e8\"]"),
+                json);
 
         // Gradient legend
         assertTrue(json.contains("\"gradientLegend\""), "Expected gradientLegend block in JSON: " + json);

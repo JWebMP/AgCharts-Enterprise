@@ -15,42 +15,42 @@ import java.util.List;
  * width controls, and standard styling/tooltip/highlight hooks.
  */
 @JsonInclude(JsonInclude.Include.NON_NULL)
-public class AgRadialColumnSeriesOptions<J extends AgRadialColumnSeriesOptions<J>> extends AgSeriesBaseOptions<J>
-{
+public class AgRadialColumnSeriesOptions<J extends AgRadialColumnSeriesOptions<J>> extends AgSeriesBaseOptions<J> {
     // --- Required keys ---
-    private String angleKey;   // DatumKey (category for polar angle)
-    private String radiusKey;  // DatumKey (numeric for radius)
+    private String angleKey; // DatumKey (category for polar angle)
+    private String radiusKey; // DatumKey (numeric for radius)
 
-    // --- Names for display ---contin 
+    // --- Names for display ---contin
     private String angleName;
     private String radiusName;
     private String legendItemName;
 
     // --- Identity/Data/Visibility ---
     @JsonProperty("id")
-    private String id;                 // seriesId exposed to callbacks
-    private List<?> data;              // TDatum[]
+    private String id; // seriesId exposed to callbacks
+
+    private List<?> data; // TDatum[]
     private Boolean visible;
 
     // --- Interaction/Legend/Listeners ---
-    private String cursor;             // CSS cursor
-    private Object context;            // user context passed to callbacks
-    private Object nodeClickRange;     // 'nearest' | 'exact' | number
+    private String cursor; // CSS cursor
+    private Object context; // user context passed to callbacks
+    private Object nodeClickRange; // 'nearest' | 'exact' | number
     private Boolean showInLegend;
     private AgSeriesListeners<?> listeners;
 
     // --- Grouping/Stacking/Normalisation ---
-    private Boolean grouped;           // adjacent grouping
-    private Boolean stacked;           // stacked columns
-    private String stackGroup;         // grouping id for stacks
-    private Number normalizedTo;       // normalise stacks to value
+    private Boolean grouped; // adjacent grouping
+    private Boolean stacked; // stacked columns
+    private String stackGroup; // grouping id for stacks
+    private Number normalizedTo; // normalise stacks to value
 
     // --- Geometry/Width ---
-    private Double columnWidthRatio;   // ratio
-    private Double maxColumnWidthRatio;// ratio relative to diameter
+    private Double columnWidthRatio; // ratio
+    private Double maxColumnWidthRatio; // ratio relative to diameter
 
     // --- Styling ---
-    private Integer cornerRadius;      // rounded corners
+    private Integer cornerRadius; // rounded corners
     private Double fillOpacity;
     private String stroke;
     private Integer strokeWidth;
@@ -61,13 +61,12 @@ public class AgRadialColumnSeriesOptions<J extends AgRadialColumnSeriesOptions<J
     // --- Labels ---
     private AgBarSeriesLabelOptions<?> label; // reuse bar label options for value labels
 
-    public AgRadialColumnSeriesOptions()
-    {
+    public AgRadialColumnSeriesOptions() {
         setType("radial-column");
     }
 
     // --- Getters/Setters ---
-    
+
     /**
      * Gets the angle key for mapping data to polar angles.
      * <p>
@@ -76,7 +75,9 @@ public class AgRadialColumnSeriesOptions<J extends AgRadialColumnSeriesOptions<J
      *
      * @return the angle key field name, or null if not set
      */
-    public String getAngleKey() {return angleKey;}
+    public String getAngleKey() {
+        return angleKey;
+    }
 
     /**
      * Sets the angle key for mapping data to polar angles.
@@ -88,8 +89,7 @@ public class AgRadialColumnSeriesOptions<J extends AgRadialColumnSeriesOptions<J
      * @param angleKey the field name in the data that contains angle categories
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setAngleKey(String angleKey)
-    {
+    public @org.jspecify.annotations.NonNull J setAngleKey(String angleKey) {
         this.angleKey = angleKey;
         return (J) this;
     }
@@ -102,7 +102,9 @@ public class AgRadialColumnSeriesOptions<J extends AgRadialColumnSeriesOptions<J
      *
      * @return the radius key field name, or null if not set
      */
-    public String getRadiusKey() {return radiusKey;}
+    public String getRadiusKey() {
+        return radiusKey;
+    }
 
     /**
      * Sets the radius key for mapping data to radial values.
@@ -114,8 +116,7 @@ public class AgRadialColumnSeriesOptions<J extends AgRadialColumnSeriesOptions<J
      * @param radiusKey the field name in the data that contains numeric values
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setRadiusKey(String radiusKey)
-    {
+    public @org.jspecify.annotations.NonNull J setRadiusKey(String radiusKey) {
         this.radiusKey = radiusKey;
         return (J) this;
     }
@@ -128,7 +129,9 @@ public class AgRadialColumnSeriesOptions<J extends AgRadialColumnSeriesOptions<J
      *
      * @return the angle axis display name, or null if not set
      */
-    public String getAngleName() {return angleName;}
+    public String getAngleName() {
+        return angleName;
+    }
 
     /**
      * Sets the display name for the angle axis.
@@ -140,8 +143,7 @@ public class AgRadialColumnSeriesOptions<J extends AgRadialColumnSeriesOptions<J
      * @param angleName the human-readable name for the angle axis
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setAngleName(String angleName)
-    {
+    public @org.jspecify.annotations.NonNull J setAngleName(String angleName) {
         this.angleName = angleName;
         return (J) this;
     }
@@ -154,7 +156,9 @@ public class AgRadialColumnSeriesOptions<J extends AgRadialColumnSeriesOptions<J
      *
      * @return the radius axis display name, or null if not set
      */
-    public String getRadiusName() {return radiusName;}
+    public String getRadiusName() {
+        return radiusName;
+    }
 
     /**
      * Sets the display name for the radius axis.
@@ -166,8 +170,7 @@ public class AgRadialColumnSeriesOptions<J extends AgRadialColumnSeriesOptions<J
      * @param radiusName the human-readable name for the radius axis
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setRadiusName(String radiusName)
-    {
+    public @org.jspecify.annotations.NonNull J setRadiusName(String radiusName) {
         this.radiusName = radiusName;
         return (J) this;
     }
@@ -180,7 +183,9 @@ public class AgRadialColumnSeriesOptions<J extends AgRadialColumnSeriesOptions<J
      *
      * @return the legend item name, or null if using default series name
      */
-    public String getLegendItemName() {return legendItemName;}
+    public String getLegendItemName() {
+        return legendItemName;
+    }
 
     /**
      * Sets the name to display for this series in the legend.
@@ -191,8 +196,7 @@ public class AgRadialColumnSeriesOptions<J extends AgRadialColumnSeriesOptions<J
      * @param legendItemName the custom name to show in the legend
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setLegendItemName(String legendItemName)
-    {
+    public @org.jspecify.annotations.NonNull J setLegendItemName(String legendItemName) {
         this.legendItemName = legendItemName;
         return (J) this;
     }
@@ -206,7 +210,9 @@ public class AgRadialColumnSeriesOptions<J extends AgRadialColumnSeriesOptions<J
      *
      * @return the series identifier, or null if not explicitly set
      */
-    public String getId() {return id;}
+    public String getId() {
+        return id;
+    }
 
     /**
      * Sets the unique identifier for this series.
@@ -218,8 +224,7 @@ public class AgRadialColumnSeriesOptions<J extends AgRadialColumnSeriesOptions<J
      * @param id the unique identifier for this series
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setId(String id)
-    {
+    public @org.jspecify.annotations.NonNull J setId(String id) {
         this.id = id;
         return (J) this;
     }
@@ -233,7 +238,9 @@ public class AgRadialColumnSeriesOptions<J extends AgRadialColumnSeriesOptions<J
      *
      * @return the array of data objects to be visualized, or null if no data is set
      */
-    public List<?> getData() {return data;}
+    public List<?> getData() {
+        return data;
+    }
 
     /**
      * Sets the data array for this radial column series.
@@ -245,8 +252,7 @@ public class AgRadialColumnSeriesOptions<J extends AgRadialColumnSeriesOptions<J
      * @param data the array of data objects where each object contains angle and radius properties
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setData(List<?> data)
-    {
+    public @org.jspecify.annotations.NonNull J setData(List<?> data) {
         this.data = data;
         return (J) this;
     }
@@ -260,7 +266,9 @@ public class AgRadialColumnSeriesOptions<J extends AgRadialColumnSeriesOptions<J
      *
      * @return true if the series is visible, false if hidden, or null for default (visible)
      */
-    public Boolean getVisible() {return visible;}
+    public Boolean getVisible() {
+        return visible;
+    }
 
     /**
      * Sets the visibility state of this series.
@@ -272,8 +280,7 @@ public class AgRadialColumnSeriesOptions<J extends AgRadialColumnSeriesOptions<J
      * @param visible true to show the series, false to hide it, null for default (visible)
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setVisible(Boolean visible)
-    {
+    public @org.jspecify.annotations.NonNull J setVisible(Boolean visible) {
         this.visible = visible;
         return (J) this;
     }
@@ -287,7 +294,9 @@ public class AgRadialColumnSeriesOptions<J extends AgRadialColumnSeriesOptions<J
      *
      * @return the CSS cursor name, or null for default cursor behavior
      */
-    public String getCursor() {return cursor;}
+    public String getCursor() {
+        return cursor;
+    }
 
     /**
      * Sets the cursor style when hovering over series elements.
@@ -299,8 +308,7 @@ public class AgRadialColumnSeriesOptions<J extends AgRadialColumnSeriesOptions<J
      * @param cursor the CSS cursor name (e.g., 'pointer', 'crosshair', 'grab')
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setCursor(String cursor)
-    {
+    public @org.jspecify.annotations.NonNull J setCursor(String cursor) {
         this.cursor = cursor;
         return (J) this;
     }
@@ -314,7 +322,9 @@ public class AgRadialColumnSeriesOptions<J extends AgRadialColumnSeriesOptions<J
      *
      * @return the context object, or null if no context is set
      */
-    public Object getContext() {return context;}
+    public Object getContext() {
+        return context;
+    }
 
     /**
      * Sets the additional context object for this series.
@@ -326,8 +336,7 @@ public class AgRadialColumnSeriesOptions<J extends AgRadialColumnSeriesOptions<J
      * @param context the context object to be passed to callbacks
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setContext(Object context)
-    {
+    public @org.jspecify.annotations.NonNull J setContext(Object context) {
         this.context = context;
         return (J) this;
     }
@@ -341,7 +350,9 @@ public class AgRadialColumnSeriesOptions<J extends AgRadialColumnSeriesOptions<J
      *
      * @return the click range as String or Integer, or null for default detection
      */
-    public Object getNodeClickRange() {return nodeClickRange;}
+    public Object getNodeClickRange() {
+        return nodeClickRange;
+    }
 
     /**
      * Sets the click detection range using a CSS distance value.
@@ -353,8 +364,7 @@ public class AgRadialColumnSeriesOptions<J extends AgRadialColumnSeriesOptions<J
      * @param range the click detection range as CSS distance (e.g., "5px", "10%")
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setNodeClickRange(String range)
-    {
+    public @org.jspecify.annotations.NonNull J setNodeClickRange(String range) {
         this.nodeClickRange = range;
         return (J) this;
     }
@@ -368,8 +378,7 @@ public class AgRadialColumnSeriesOptions<J extends AgRadialColumnSeriesOptions<J
      * @param pixels the click detection range in pixels
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setNodeClickRange(Integer pixels)
-    {
+    public @org.jspecify.annotations.NonNull J setNodeClickRange(Integer pixels) {
         this.nodeClickRange = pixels;
         return (J) this;
     }
@@ -383,130 +392,146 @@ public class AgRadialColumnSeriesOptions<J extends AgRadialColumnSeriesOptions<J
      *
      * @return true if series shows in legend, false if hidden, or null for default (true)
      */
-    public Boolean getShowInLegend() {return showInLegend;}
+    public Boolean getShowInLegend() {
+        return showInLegend;
+    }
 
-    public @org.jspecify.annotations.NonNull J setShowInLegend(Boolean showInLegend)
-    {
+    public @org.jspecify.annotations.NonNull J setShowInLegend(Boolean showInLegend) {
         this.showInLegend = showInLegend;
         return (J) this;
     }
 
-    public AgSeriesListeners<?> getListeners() {return listeners;}
+    public AgSeriesListeners<?> getListeners() {
+        return listeners;
+    }
 
-    public @org.jspecify.annotations.NonNull J setListeners(AgSeriesListeners<?> listeners)
-    {
+    public @org.jspecify.annotations.NonNull J setListeners(AgSeriesListeners<?> listeners) {
         this.listeners = listeners;
         return (J) this;
     }
 
-    public Boolean getGrouped() {return grouped;}
+    public Boolean getGrouped() {
+        return grouped;
+    }
 
-    public @org.jspecify.annotations.NonNull J setGrouped(Boolean grouped)
-    {
+    public @org.jspecify.annotations.NonNull J setGrouped(Boolean grouped) {
         this.grouped = grouped;
         return (J) this;
     }
 
-    public Boolean getStacked() {return stacked;}
+    public Boolean getStacked() {
+        return stacked;
+    }
 
-    public @org.jspecify.annotations.NonNull J setStacked(Boolean stacked)
-    {
+    public @org.jspecify.annotations.NonNull J setStacked(Boolean stacked) {
         this.stacked = stacked;
         return (J) this;
     }
 
-    public String getStackGroup() {return stackGroup;}
+    public String getStackGroup() {
+        return stackGroup;
+    }
 
-    public @org.jspecify.annotations.NonNull J setStackGroup(String stackGroup)
-    {
+    public @org.jspecify.annotations.NonNull J setStackGroup(String stackGroup) {
         this.stackGroup = stackGroup;
         return (J) this;
     }
 
-    public Number getNormalizedTo() {return normalizedTo;}
+    public Number getNormalizedTo() {
+        return normalizedTo;
+    }
 
-    public @org.jspecify.annotations.NonNull J setNormalizedTo(Number normalizedTo)
-    {
+    public @org.jspecify.annotations.NonNull J setNormalizedTo(Number normalizedTo) {
         this.normalizedTo = normalizedTo;
         return (J) this;
     }
 
-    public Double getColumnWidthRatio() {return columnWidthRatio;}
+    public Double getColumnWidthRatio() {
+        return columnWidthRatio;
+    }
 
-    public @org.jspecify.annotations.NonNull J setColumnWidthRatio(Double columnWidthRatio)
-    {
+    public @org.jspecify.annotations.NonNull J setColumnWidthRatio(Double columnWidthRatio) {
         this.columnWidthRatio = columnWidthRatio;
         return (J) this;
     }
 
-    public Double getMaxColumnWidthRatio() {return maxColumnWidthRatio;}
+    public Double getMaxColumnWidthRatio() {
+        return maxColumnWidthRatio;
+    }
 
-    public @org.jspecify.annotations.NonNull J setMaxColumnWidthRatio(Double maxColumnWidthRatio)
-    {
+    public @org.jspecify.annotations.NonNull J setMaxColumnWidthRatio(Double maxColumnWidthRatio) {
         this.maxColumnWidthRatio = maxColumnWidthRatio;
         return (J) this;
     }
 
-    public Integer getCornerRadius() {return cornerRadius;}
+    public Integer getCornerRadius() {
+        return cornerRadius;
+    }
 
-    public @org.jspecify.annotations.NonNull J setCornerRadius(Integer cornerRadius)
-    {
+    public @org.jspecify.annotations.NonNull J setCornerRadius(Integer cornerRadius) {
         this.cornerRadius = cornerRadius;
         return (J) this;
     }
 
-    public Double getFillOpacity() {return fillOpacity;}
+    public Double getFillOpacity() {
+        return fillOpacity;
+    }
 
-    public @org.jspecify.annotations.NonNull J setFillOpacity(Double fillOpacity)
-    {
+    public @org.jspecify.annotations.NonNull J setFillOpacity(Double fillOpacity) {
         this.fillOpacity = fillOpacity;
         return (J) this;
     }
 
-    public String getStroke() {return stroke;}
+    public String getStroke() {
+        return stroke;
+    }
 
-    public @org.jspecify.annotations.NonNull J setStroke(String stroke)
-    {
+    public @org.jspecify.annotations.NonNull J setStroke(String stroke) {
         this.stroke = stroke;
         return (J) this;
     }
 
-    public Integer getStrokeWidth() {return strokeWidth;}
+    public Integer getStrokeWidth() {
+        return strokeWidth;
+    }
 
-    public @org.jspecify.annotations.NonNull J setStrokeWidth(Integer strokeWidth)
-    {
+    public @org.jspecify.annotations.NonNull J setStrokeWidth(Integer strokeWidth) {
         this.strokeWidth = strokeWidth;
         return (J) this;
     }
 
-    public Double getStrokeOpacity() {return strokeOpacity;}
+    public Double getStrokeOpacity() {
+        return strokeOpacity;
+    }
 
-    public @org.jspecify.annotations.NonNull J setStrokeOpacity(Double strokeOpacity)
-    {
+    public @org.jspecify.annotations.NonNull J setStrokeOpacity(Double strokeOpacity) {
         this.strokeOpacity = strokeOpacity;
         return (J) this;
     }
 
-    public List<Integer> getLineDash() {return lineDash;}
+    public List<Integer> getLineDash() {
+        return lineDash;
+    }
 
-    public @org.jspecify.annotations.NonNull J setLineDash(List<Integer> lineDash)
-    {
+    public @org.jspecify.annotations.NonNull J setLineDash(List<Integer> lineDash) {
         this.lineDash = lineDash;
         return (J) this;
     }
 
-    public Integer getLineDashOffset() {return lineDashOffset;}
+    public Integer getLineDashOffset() {
+        return lineDashOffset;
+    }
 
-    public @org.jspecify.annotations.NonNull J setLineDashOffset(Integer lineDashOffset)
-    {
+    public @org.jspecify.annotations.NonNull J setLineDashOffset(Integer lineDashOffset) {
         this.lineDashOffset = lineDashOffset;
         return (J) this;
     }
 
-    public AgBarSeriesLabelOptions<?> getLabel() {return label;}
+    public AgBarSeriesLabelOptions<?> getLabel() {
+        return label;
+    }
 
-    public @org.jspecify.annotations.NonNull J setLabel(AgBarSeriesLabelOptions<?> label)
-    {
+    public @org.jspecify.annotations.NonNull J setLabel(AgBarSeriesLabelOptions<?> label) {
         this.label = label;
         return (J) this;
     }

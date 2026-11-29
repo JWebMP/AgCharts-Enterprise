@@ -31,12 +31,11 @@ import java.util.List;
  * @param <J> the CRTP parameter for fluent API chaining
  */
 @JsonInclude(JsonInclude.Include.NON_NULL)
-public class AgSankeySeriesOptions<J extends AgSankeySeriesOptions<J>> extends AgSeriesBaseOptions<J>
-{
+public class AgSankeySeriesOptions<J extends AgSankeySeriesOptions<J>> extends AgSeriesBaseOptions<J> {
     // --- Required keys ---
-    private String sourceKey;  // Source node property
-    private String targetKey;  // Target/destination node property
-    private String valueKey;   // Flow value/width property
+    private String sourceKey; // Source node property
+    private String targetKey; // Target/destination node property
+    private String valueKey; // Flow value/width property
 
     // --- Display names ---
     private String sourceName;
@@ -46,6 +45,7 @@ public class AgSankeySeriesOptions<J extends AgSankeySeriesOptions<J>> extends A
     // --- Identity & linkage ---
     @JsonProperty("id")
     private String id;
+
     private Object context;
 
     // --- Data/visibility/misc ---
@@ -59,6 +59,7 @@ public class AgSankeySeriesOptions<J extends AgSankeySeriesOptions<J>> extends A
 
     // --- Labels & Styling ---
     private AgSeriesLabelOptions<?> label;
+
     @JsonRawValue
     private String itemStyler;
 
@@ -79,8 +80,7 @@ public class AgSankeySeriesOptions<J extends AgSankeySeriesOptions<J>> extends A
     private Integer nodePaddingBottom;
     private Integer nodePaddingLeft;
 
-    public AgSankeySeriesOptions()
-    {
+    public AgSankeySeriesOptions() {
         setType("sankey");
     }
 
@@ -89,8 +89,7 @@ public class AgSankeySeriesOptions<J extends AgSankeySeriesOptions<J>> extends A
      *
      * @return the source key, or null if not set
      */
-    public String getSourceKey()
-    {
+    public String getSourceKey() {
         return sourceKey;
     }
 
@@ -100,8 +99,7 @@ public class AgSankeySeriesOptions<J extends AgSankeySeriesOptions<J>> extends A
      * @param sourceKey the property name
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setSourceKey(String sourceKey)
-    {
+    public @org.jspecify.annotations.NonNull J setSourceKey(String sourceKey) {
         this.sourceKey = sourceKey;
         return (J) this;
     }
@@ -111,8 +109,7 @@ public class AgSankeySeriesOptions<J extends AgSankeySeriesOptions<J>> extends A
      *
      * @return the target key, or null if not set
      */
-    public String getTargetKey()
-    {
+    public String getTargetKey() {
         return targetKey;
     }
 
@@ -122,8 +119,7 @@ public class AgSankeySeriesOptions<J extends AgSankeySeriesOptions<J>> extends A
      * @param targetKey the property name
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setTargetKey(String targetKey)
-    {
+    public @org.jspecify.annotations.NonNull J setTargetKey(String targetKey) {
         this.targetKey = targetKey;
         return (J) this;
     }
@@ -133,8 +129,7 @@ public class AgSankeySeriesOptions<J extends AgSankeySeriesOptions<J>> extends A
      *
      * @return the value key, or null if not set
      */
-    public String getValueKey()
-    {
+    public String getValueKey() {
         return valueKey;
     }
 
@@ -144,8 +139,7 @@ public class AgSankeySeriesOptions<J extends AgSankeySeriesOptions<J>> extends A
      * @param valueKey the property name
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setValueKey(String valueKey)
-    {
+    public @org.jspecify.annotations.NonNull J setValueKey(String valueKey) {
         this.valueKey = valueKey;
         return (J) this;
     }
@@ -155,8 +149,7 @@ public class AgSankeySeriesOptions<J extends AgSankeySeriesOptions<J>> extends A
      *
      * @return the source display name, or null for default
      */
-    public String getSourceName()
-    {
+    public String getSourceName() {
         return sourceName;
     }
 
@@ -166,8 +159,7 @@ public class AgSankeySeriesOptions<J extends AgSankeySeriesOptions<J>> extends A
      * @param sourceName the display name
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setSourceName(String sourceName)
-    {
+    public @org.jspecify.annotations.NonNull J setSourceName(String sourceName) {
         this.sourceName = sourceName;
         return (J) this;
     }
@@ -177,8 +169,7 @@ public class AgSankeySeriesOptions<J extends AgSankeySeriesOptions<J>> extends A
      *
      * @return the target display name, or null for default
      */
-    public String getTargetName()
-    {
+    public String getTargetName() {
         return targetName;
     }
 
@@ -188,8 +179,7 @@ public class AgSankeySeriesOptions<J extends AgSankeySeriesOptions<J>> extends A
      * @param targetName the display name
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setTargetName(String targetName)
-    {
+    public @org.jspecify.annotations.NonNull J setTargetName(String targetName) {
         this.targetName = targetName;
         return (J) this;
     }
@@ -199,8 +189,7 @@ public class AgSankeySeriesOptions<J extends AgSankeySeriesOptions<J>> extends A
      *
      * @return the value display name, or null for default
      */
-    public String getValueName()
-    {
+    public String getValueName() {
         return valueName;
     }
 
@@ -210,8 +199,7 @@ public class AgSankeySeriesOptions<J extends AgSankeySeriesOptions<J>> extends A
      * @param valueName the display name
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setValueName(String valueName)
-    {
+    public @org.jspecify.annotations.NonNull J setValueName(String valueName) {
         this.valueName = valueName;
         return (J) this;
     }
@@ -221,8 +209,7 @@ public class AgSankeySeriesOptions<J extends AgSankeySeriesOptions<J>> extends A
      *
      * @return the series id, or null if not set
      */
-    public String getId()
-    {
+    public String getId() {
         return id;
     }
 
@@ -232,8 +219,7 @@ public class AgSankeySeriesOptions<J extends AgSankeySeriesOptions<J>> extends A
      * @param id the unique identifier
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setId(String id)
-    {
+    public @org.jspecify.annotations.NonNull J setId(String id) {
         this.id = id;
         return (J) this;
     }
@@ -243,8 +229,7 @@ public class AgSankeySeriesOptions<J extends AgSankeySeriesOptions<J>> extends A
      *
      * @return the context object, or null if not set
      */
-    public Object getContext()
-    {
+    public Object getContext() {
         return context;
     }
 
@@ -254,8 +239,7 @@ public class AgSankeySeriesOptions<J extends AgSankeySeriesOptions<J>> extends A
      * @param context the context object passed to callbacks
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setContext(Object context)
-    {
+    public @org.jspecify.annotations.NonNull J setContext(Object context) {
         this.context = context;
         return (J) this;
     }
@@ -265,8 +249,7 @@ public class AgSankeySeriesOptions<J extends AgSankeySeriesOptions<J>> extends A
      *
      * @return the array of data objects, or null if not set
      */
-    public List<?> getData()
-    {
+    public List<?> getData() {
         return data;
     }
 
@@ -276,8 +259,7 @@ public class AgSankeySeriesOptions<J extends AgSankeySeriesOptions<J>> extends A
      * @param data the array of sankey flow objects
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setData(List<?> data)
-    {
+    public @org.jspecify.annotations.NonNull J setData(List<?> data) {
         this.data = data;
         return (J) this;
     }
@@ -287,8 +269,7 @@ public class AgSankeySeriesOptions<J extends AgSankeySeriesOptions<J>> extends A
      *
      * @return true if visible, false if hidden, or null for default (true)
      */
-    public Boolean getVisible()
-    {
+    public Boolean getVisible() {
         return visible;
     }
 
@@ -298,8 +279,7 @@ public class AgSankeySeriesOptions<J extends AgSankeySeriesOptions<J>> extends A
      * @param visible true to show, false to hide
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setVisible(Boolean visible)
-    {
+    public @org.jspecify.annotations.NonNull J setVisible(Boolean visible) {
         this.visible = visible;
         return (J) this;
     }
@@ -309,8 +289,7 @@ public class AgSankeySeriesOptions<J extends AgSankeySeriesOptions<J>> extends A
      *
      * @return the CSS cursor name, or null for default
      */
-    public String getCursor()
-    {
+    public String getCursor() {
         return cursor;
     }
 
@@ -320,8 +299,7 @@ public class AgSankeySeriesOptions<J extends AgSankeySeriesOptions<J>> extends A
      * @param cursor the CSS cursor name (e.g., "pointer")
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setCursor(String cursor)
-    {
+    public @org.jspecify.annotations.NonNull J setCursor(String cursor) {
         this.cursor = cursor;
         return (J) this;
     }
@@ -331,8 +309,7 @@ public class AgSankeySeriesOptions<J extends AgSankeySeriesOptions<J>> extends A
      *
      * @return the range as String or Integer, or null for default
      */
-    public Object getNodeClickRange()
-    {
+    public Object getNodeClickRange() {
         return nodeClickRange;
     }
 
@@ -342,8 +319,7 @@ public class AgSankeySeriesOptions<J extends AgSankeySeriesOptions<J>> extends A
      * @param range the CSS distance (e.g., "5px")
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setNodeClickRange(String range)
-    {
+    public @org.jspecify.annotations.NonNull J setNodeClickRange(String range) {
         this.nodeClickRange = range;
         return (J) this;
     }
@@ -354,8 +330,7 @@ public class AgSankeySeriesOptions<J extends AgSankeySeriesOptions<J>> extends A
      * @param pixels the distance in pixels
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setNodeClickRange(Integer pixels)
-    {
+    public @org.jspecify.annotations.NonNull J setNodeClickRange(Integer pixels) {
         this.nodeClickRange = pixels;
         return (J) this;
     }
@@ -365,8 +340,7 @@ public class AgSankeySeriesOptions<J extends AgSankeySeriesOptions<J>> extends A
      *
      * @return the listeners configuration, or null if not set
      */
-    public AgSeriesListeners<?> getListeners()
-    {
+    public AgSeriesListeners<?> getListeners() {
         return listeners;
     }
 
@@ -376,8 +350,7 @@ public class AgSankeySeriesOptions<J extends AgSankeySeriesOptions<J>> extends A
      * @param listeners the listeners configuration
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setListeners(AgSeriesListeners<?> listeners)
-    {
+    public @org.jspecify.annotations.NonNull J setListeners(AgSeriesListeners<?> listeners) {
         this.listeners = listeners;
         return (J) this;
     }
@@ -387,8 +360,7 @@ public class AgSankeySeriesOptions<J extends AgSankeySeriesOptions<J>> extends A
      *
      * @return true to show in mini chart, false to hide, or null for default
      */
-    public Boolean getShowInMiniChart()
-    {
+    public Boolean getShowInMiniChart() {
         return showInMiniChart;
     }
 
@@ -398,8 +370,7 @@ public class AgSankeySeriesOptions<J extends AgSankeySeriesOptions<J>> extends A
      * @param showInMiniChart true to include in mini chart, false to exclude
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setShowInMiniChart(Boolean showInMiniChart)
-    {
+    public @org.jspecify.annotations.NonNull J setShowInMiniChart(Boolean showInMiniChart) {
         this.showInMiniChart = showInMiniChart;
         return (J) this;
     }
@@ -409,8 +380,7 @@ public class AgSankeySeriesOptions<J extends AgSankeySeriesOptions<J>> extends A
      *
      * @return true to show in legend, false to hide, or null for default
      */
-    public Boolean getShowInLegend()
-    {
+    public Boolean getShowInLegend() {
         return showInLegend;
     }
 
@@ -420,8 +390,7 @@ public class AgSankeySeriesOptions<J extends AgSankeySeriesOptions<J>> extends A
      * @param showInLegend true to show in legend, false to hide
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setShowInLegend(Boolean showInLegend)
-    {
+    public @org.jspecify.annotations.NonNull J setShowInLegend(Boolean showInLegend) {
         this.showInLegend = showInLegend;
         return (J) this;
     }
@@ -431,8 +400,7 @@ public class AgSankeySeriesOptions<J extends AgSankeySeriesOptions<J>> extends A
      *
      * @return the label configuration, or null if not set
      */
-    public AgSeriesLabelOptions<?> getLabel()
-    {
+    public AgSeriesLabelOptions<?> getLabel() {
         return label;
     }
 
@@ -442,8 +410,7 @@ public class AgSankeySeriesOptions<J extends AgSankeySeriesOptions<J>> extends A
      * @param label the label configuration
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setLabel(AgSeriesLabelOptions<?> label)
-    {
+    public @org.jspecify.annotations.NonNull J setLabel(AgSeriesLabelOptions<?> label) {
         this.label = label;
         return (J) this;
     }
@@ -453,8 +420,7 @@ public class AgSankeySeriesOptions<J extends AgSankeySeriesOptions<J>> extends A
      *
      * @return the item styler function, or null if not set
      */
-    public String getItemStyler()
-    {
+    public String getItemStyler() {
         return itemStyler;
     }
 
@@ -464,8 +430,7 @@ public class AgSankeySeriesOptions<J extends AgSankeySeriesOptions<J>> extends A
      * @param itemStyler the item styler function
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setItemStyler(String itemStyler)
-    {
+    public @org.jspecify.annotations.NonNull J setItemStyler(String itemStyler) {
         this.itemStyler = itemStyler;
         return (J) this;
     }
@@ -475,8 +440,7 @@ public class AgSankeySeriesOptions<J extends AgSankeySeriesOptions<J>> extends A
      *
      * @return the hex color code or CSS color name, or null for default
      */
-    public String getFill()
-    {
+    public String getFill() {
         return fill;
     }
 
@@ -486,8 +450,7 @@ public class AgSankeySeriesOptions<J extends AgSankeySeriesOptions<J>> extends A
      * @param fill the hex color code or CSS color name
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setFill(String fill)
-    {
+    public @org.jspecify.annotations.NonNull J setFill(String fill) {
         this.fill = fill;
         return (J) this;
     }
@@ -497,8 +460,7 @@ public class AgSankeySeriesOptions<J extends AgSankeySeriesOptions<J>> extends A
      *
      * @return the opacity (0..1), or null for default (0.5)
      */
-    public Double getFillOpacity()
-    {
+    public Double getFillOpacity() {
         return fillOpacity;
     }
 
@@ -508,8 +470,7 @@ public class AgSankeySeriesOptions<J extends AgSankeySeriesOptions<J>> extends A
      * @param fillOpacity the opacity value (0..1)
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setFillOpacity(Double fillOpacity)
-    {
+    public @org.jspecify.annotations.NonNull J setFillOpacity(Double fillOpacity) {
         this.fillOpacity = fillOpacity;
         return (J) this;
     }
@@ -519,8 +480,7 @@ public class AgSankeySeriesOptions<J extends AgSankeySeriesOptions<J>> extends A
      *
      * @return the hex color code or CSS color name, or null for default
      */
-    public String getStroke()
-    {
+    public String getStroke() {
         return stroke;
     }
 
@@ -530,8 +490,7 @@ public class AgSankeySeriesOptions<J extends AgSankeySeriesOptions<J>> extends A
      * @param stroke the hex color code or CSS color name
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setStroke(String stroke)
-    {
+    public @org.jspecify.annotations.NonNull J setStroke(String stroke) {
         this.stroke = stroke;
         return (J) this;
     }
@@ -541,8 +500,7 @@ public class AgSankeySeriesOptions<J extends AgSankeySeriesOptions<J>> extends A
      *
      * @return the stroke width in pixels, or null for default (0)
      */
-    public Integer getStrokeWidth()
-    {
+    public Integer getStrokeWidth() {
         return strokeWidth;
     }
 
@@ -552,8 +510,7 @@ public class AgSankeySeriesOptions<J extends AgSankeySeriesOptions<J>> extends A
      * @param strokeWidth the width in pixels
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setStrokeWidth(Integer strokeWidth)
-    {
+    public @org.jspecify.annotations.NonNull J setStrokeWidth(Integer strokeWidth) {
         this.strokeWidth = strokeWidth;
         return (J) this;
     }
@@ -563,8 +520,7 @@ public class AgSankeySeriesOptions<J extends AgSankeySeriesOptions<J>> extends A
      *
      * @return the opacity (0..1), or null for default (1)
      */
-    public Double getStrokeOpacity()
-    {
+    public Double getStrokeOpacity() {
         return strokeOpacity;
     }
 
@@ -574,8 +530,7 @@ public class AgSankeySeriesOptions<J extends AgSankeySeriesOptions<J>> extends A
      * @param strokeOpacity the opacity value (0..1)
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setStrokeOpacity(Double strokeOpacity)
-    {
+    public @org.jspecify.annotations.NonNull J setStrokeOpacity(Double strokeOpacity) {
         this.strokeOpacity = strokeOpacity;
         return (J) this;
     }
@@ -585,8 +540,7 @@ public class AgSankeySeriesOptions<J extends AgSankeySeriesOptions<J>> extends A
      *
      * @return the hex color code or CSS color name, or null for default
      */
-    public String getNodeFill()
-    {
+    public String getNodeFill() {
         return nodeFill;
     }
 
@@ -596,8 +550,7 @@ public class AgSankeySeriesOptions<J extends AgSankeySeriesOptions<J>> extends A
      * @param nodeFill the hex color code or CSS color name
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setNodeFill(String nodeFill)
-    {
+    public @org.jspecify.annotations.NonNull J setNodeFill(String nodeFill) {
         this.nodeFill = nodeFill;
         return (J) this;
     }
@@ -607,8 +560,7 @@ public class AgSankeySeriesOptions<J extends AgSankeySeriesOptions<J>> extends A
      *
      * @return the hex color code or CSS color name, or null for default
      */
-    public String getNodeStroke()
-    {
+    public String getNodeStroke() {
         return nodeStroke;
     }
 
@@ -618,8 +570,7 @@ public class AgSankeySeriesOptions<J extends AgSankeySeriesOptions<J>> extends A
      * @param nodeStroke the hex color code or CSS color name
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setNodeStroke(String nodeStroke)
-    {
+    public @org.jspecify.annotations.NonNull J setNodeStroke(String nodeStroke) {
         this.nodeStroke = nodeStroke;
         return (J) this;
     }
@@ -629,8 +580,7 @@ public class AgSankeySeriesOptions<J extends AgSankeySeriesOptions<J>> extends A
      *
      * @return the stroke width in pixels, or null for default (1)
      */
-    public Integer getNodeStrokeWidth()
-    {
+    public Integer getNodeStrokeWidth() {
         return nodeStrokeWidth;
     }
 
@@ -640,8 +590,7 @@ public class AgSankeySeriesOptions<J extends AgSankeySeriesOptions<J>> extends A
      * @param nodeStrokeWidth the width in pixels
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setNodeStrokeWidth(Integer nodeStrokeWidth)
-    {
+    public @org.jspecify.annotations.NonNull J setNodeStrokeWidth(Integer nodeStrokeWidth) {
         this.nodeStrokeWidth = nodeStrokeWidth;
         return (J) this;
     }
@@ -651,8 +600,7 @@ public class AgSankeySeriesOptions<J extends AgSankeySeriesOptions<J>> extends A
      *
      * @return the opacity (0..1), or null for default (1)
      */
-    public Double getNodeOpacity()
-    {
+    public Double getNodeOpacity() {
         return nodeOpacity;
     }
 
@@ -662,8 +610,7 @@ public class AgSankeySeriesOptions<J extends AgSankeySeriesOptions<J>> extends A
      * @param nodeOpacity the opacity value (0..1)
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setNodeOpacity(Double nodeOpacity)
-    {
+    public @org.jspecify.annotations.NonNull J setNodeOpacity(Double nodeOpacity) {
         this.nodeOpacity = nodeOpacity;
         return (J) this;
     }
@@ -673,8 +620,7 @@ public class AgSankeySeriesOptions<J extends AgSankeySeriesOptions<J>> extends A
      *
      * @return the padding in pixels, or null for default
      */
-    public Integer getNodePaddingTop()
-    {
+    public Integer getNodePaddingTop() {
         return nodePaddingTop;
     }
 
@@ -684,8 +630,7 @@ public class AgSankeySeriesOptions<J extends AgSankeySeriesOptions<J>> extends A
      * @param nodePaddingTop the padding in pixels
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setNodePaddingTop(Integer nodePaddingTop)
-    {
+    public @org.jspecify.annotations.NonNull J setNodePaddingTop(Integer nodePaddingTop) {
         this.nodePaddingTop = nodePaddingTop;
         return (J) this;
     }
@@ -695,8 +640,7 @@ public class AgSankeySeriesOptions<J extends AgSankeySeriesOptions<J>> extends A
      *
      * @return the padding in pixels, or null for default
      */
-    public Integer getNodePaddingRight()
-    {
+    public Integer getNodePaddingRight() {
         return nodePaddingRight;
     }
 
@@ -706,8 +650,7 @@ public class AgSankeySeriesOptions<J extends AgSankeySeriesOptions<J>> extends A
      * @param nodePaddingRight the padding in pixels
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setNodePaddingRight(Integer nodePaddingRight)
-    {
+    public @org.jspecify.annotations.NonNull J setNodePaddingRight(Integer nodePaddingRight) {
         this.nodePaddingRight = nodePaddingRight;
         return (J) this;
     }
@@ -717,8 +660,7 @@ public class AgSankeySeriesOptions<J extends AgSankeySeriesOptions<J>> extends A
      *
      * @return the padding in pixels, or null for default
      */
-    public Integer getNodePaddingBottom()
-    {
+    public Integer getNodePaddingBottom() {
         return nodePaddingBottom;
     }
 
@@ -728,8 +670,7 @@ public class AgSankeySeriesOptions<J extends AgSankeySeriesOptions<J>> extends A
      * @param nodePaddingBottom the padding in pixels
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setNodePaddingBottom(Integer nodePaddingBottom)
-    {
+    public @org.jspecify.annotations.NonNull J setNodePaddingBottom(Integer nodePaddingBottom) {
         this.nodePaddingBottom = nodePaddingBottom;
         return (J) this;
     }
@@ -739,8 +680,7 @@ public class AgSankeySeriesOptions<J extends AgSankeySeriesOptions<J>> extends A
      *
      * @return the padding in pixels, or null for default
      */
-    public Integer getNodePaddingLeft()
-    {
+    public Integer getNodePaddingLeft() {
         return nodePaddingLeft;
     }
 
@@ -750,8 +690,7 @@ public class AgSankeySeriesOptions<J extends AgSankeySeriesOptions<J>> extends A
      * @param nodePaddingLeft the padding in pixels
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setNodePaddingLeft(Integer nodePaddingLeft)
-    {
+    public @org.jspecify.annotations.NonNull J setNodePaddingLeft(Integer nodePaddingLeft) {
         this.nodePaddingLeft = nodePaddingLeft;
         return (J) this;
     }

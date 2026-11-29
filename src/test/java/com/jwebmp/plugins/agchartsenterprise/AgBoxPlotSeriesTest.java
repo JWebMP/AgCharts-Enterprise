@@ -17,11 +17,9 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  * Verifies that box plot series serialize correctly to JSON with statistical
  * distribution data, including quartile and outlier styling.
  */
-public class AgBoxPlotSeriesTest
-{
+public class AgBoxPlotSeriesTest {
     @Test
-    public void testBoxPlotBasicConfiguration()
-    {
+    public void testBoxPlotBasicConfiguration() {
         AgBoxPlotSeriesOptions<?> series = new AgBoxPlotSeriesOptions<>()
                 .setxKey("group")
                 .setMinKey("min")
@@ -39,8 +37,7 @@ public class AgBoxPlotSeriesTest
     }
 
     @Test
-    public void testBoxPlotWithColors()
-    {
+    public void testBoxPlotWithColors() {
         AgBoxPlotSeriesOptions<?> series = new AgBoxPlotSeriesOptions<>()
                 .setxKey("group")
                 .setMinKey("min")
@@ -48,8 +45,8 @@ public class AgBoxPlotSeriesTest
                 .setMedianKey("median")
                 .setQ3Key("q3")
                 .setMaxKey("max")
-                .setFill("#4472C4")         // Box fill
-                .setStroke("#2E5090")       // Box outline
+                .setFill("#4472C4") // Box fill
+                .setStroke("#2E5090") // Box outline
                 .setOutlierFill("#FF0000") // Red for outliers
                 .setOutlierStroke("#CC0000");
 
@@ -61,8 +58,7 @@ public class AgBoxPlotSeriesTest
     }
 
     @Test
-    public void testBoxPlotWithData()
-    {
+    public void testBoxPlotWithData() {
         List<Map<String, Object>> data = new ArrayList<>();
         Map<String, Object> item1 = new HashMap<>();
         item1.put("group", "A");
@@ -90,8 +86,7 @@ public class AgBoxPlotSeriesTest
     }
 
     @Test
-    public void testBoxPlotWithDisplayNames()
-    {
+    public void testBoxPlotWithDisplayNames() {
         AgBoxPlotSeriesOptions<?> series = new AgBoxPlotSeriesOptions<>()
                 .setxKey("group")
                 .setMinKey("min")
@@ -111,12 +106,13 @@ public class AgBoxPlotSeriesTest
 
         assertTrue(json.contains("\"xName\":\"Test Group\"") || json.contains("\"x-name\":\"Test Group\""), json);
         assertTrue(json.contains("\"minName\":\"Minimum\"") || json.contains("\"min-name\":\"Minimum\""), json);
-        assertTrue(json.contains("\"medianName\":\"Median (50%)\"") || json.contains("\"median-name\":\"Median (50%)\""), json);
+        assertTrue(
+                json.contains("\"medianName\":\"Median (50%)\"") || json.contains("\"median-name\":\"Median (50%)\""),
+                json);
     }
 
     @Test
-    public void testBoxPlotWithStyling()
-    {
+    public void testBoxPlotWithStyling() {
         AgBoxPlotSeriesOptions<?> series = new AgBoxPlotSeriesOptions<>()
                 .setxKey("group")
                 .setMinKey("min")
@@ -141,8 +137,7 @@ public class AgBoxPlotSeriesTest
     }
 
     @Test
-    public void testBoxPlotNullExclusion()
-    {
+    public void testBoxPlotNullExclusion() {
         AgBoxPlotSeriesOptions<?> series = new AgBoxPlotSeriesOptions<>()
                 .setxKey("group")
                 .setMinKey("min")
@@ -157,8 +152,7 @@ public class AgBoxPlotSeriesTest
     }
 
     @Test
-    public void testBoxPlotCompleteConfiguration()
-    {
+    public void testBoxPlotCompleteConfiguration() {
         List<Map<String, Object>> data = new ArrayList<>();
         Map<String, Object> item = new HashMap<>();
         item.put("group", "A");
@@ -201,8 +195,7 @@ public class AgBoxPlotSeriesTest
     /**
      * Helper to verify that null values are properly excluded.
      */
-    private void assertNoNullFields(String json)
-    {
+    private void assertNoNullFields(String json) {
         assertTrue(!json.contains(":null"), "JSON should not contain null values: " + json);
         assertTrue(!json.contains("undefined"), "JSON should not contain undefined: " + json);
     }

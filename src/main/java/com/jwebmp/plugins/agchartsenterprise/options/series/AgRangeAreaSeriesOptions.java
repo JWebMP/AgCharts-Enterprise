@@ -31,12 +31,11 @@ import java.util.List;
  * @param <J> the CRTP parameter for fluent API chaining
  */
 @JsonInclude(JsonInclude.Include.NON_NULL)
-public class AgRangeAreaSeriesOptions<J extends AgRangeAreaSeriesOptions<J>> extends AgSeriesBaseOptions<J>
-{
+public class AgRangeAreaSeriesOptions<J extends AgRangeAreaSeriesOptions<J>> extends AgSeriesBaseOptions<J> {
     // --- Required keys ---
-    private String xKey;      // X-axis property name (typically date/time)
-    private String yLowKey;   // Lower bound property name
-    private String yHighKey;  // Upper bound property name
+    private String xKey; // X-axis property name (typically date/time)
+    private String yLowKey; // Lower bound property name
+    private String yHighKey; // Upper bound property name
 
     // --- Display names ---
     private String xName;
@@ -46,6 +45,7 @@ public class AgRangeAreaSeriesOptions<J extends AgRangeAreaSeriesOptions<J>> ext
     // --- Identity & linkage ---
     @JsonProperty("id")
     private String id;
+
     private Object context;
 
     // --- Data/visibility/misc ---
@@ -59,6 +59,7 @@ public class AgRangeAreaSeriesOptions<J extends AgRangeAreaSeriesOptions<J>> ext
 
     // --- Labels & Styling ---
     private AgSeriesLabelOptions<?> label;
+
     @JsonRawValue
     private String itemStyler;
 
@@ -71,8 +72,7 @@ public class AgRangeAreaSeriesOptions<J extends AgRangeAreaSeriesOptions<J>> ext
     private List<Integer> lineDash;
     private Integer lineDashOffset;
 
-    public AgRangeAreaSeriesOptions()
-    {
+    public AgRangeAreaSeriesOptions() {
         setType("range-area");
     }
 
@@ -81,8 +81,7 @@ public class AgRangeAreaSeriesOptions<J extends AgRangeAreaSeriesOptions<J>> ext
      *
      * @return the x key, or null if not set
      */
-    public String getxKey()
-    {
+    public String getxKey() {
         return xKey;
     }
 
@@ -92,8 +91,7 @@ public class AgRangeAreaSeriesOptions<J extends AgRangeAreaSeriesOptions<J>> ext
      * @param xKey the property name
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setxKey(String xKey)
-    {
+    public @org.jspecify.annotations.NonNull J setxKey(String xKey) {
         this.xKey = xKey;
         return (J) this;
     }
@@ -103,8 +101,7 @@ public class AgRangeAreaSeriesOptions<J extends AgRangeAreaSeriesOptions<J>> ext
      *
      * @return the yLow key, or null if not set
      */
-    public String getyLowKey()
-    {
+    public String getyLowKey() {
         return yLowKey;
     }
 
@@ -114,8 +111,7 @@ public class AgRangeAreaSeriesOptions<J extends AgRangeAreaSeriesOptions<J>> ext
      * @param yLowKey the property name
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setyLowKey(String yLowKey)
-    {
+    public @org.jspecify.annotations.NonNull J setyLowKey(String yLowKey) {
         this.yLowKey = yLowKey;
         return (J) this;
     }
@@ -125,8 +121,7 @@ public class AgRangeAreaSeriesOptions<J extends AgRangeAreaSeriesOptions<J>> ext
      *
      * @return the yHigh key, or null if not set
      */
-    public String getyHighKey()
-    {
+    public String getyHighKey() {
         return yHighKey;
     }
 
@@ -136,8 +131,7 @@ public class AgRangeAreaSeriesOptions<J extends AgRangeAreaSeriesOptions<J>> ext
      * @param yHighKey the property name
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setyHighKey(String yHighKey)
-    {
+    public @org.jspecify.annotations.NonNull J setyHighKey(String yHighKey) {
         this.yHighKey = yHighKey;
         return (J) this;
     }
@@ -147,8 +141,7 @@ public class AgRangeAreaSeriesOptions<J extends AgRangeAreaSeriesOptions<J>> ext
      *
      * @return the x display name, or null for default
      */
-    public String getxName()
-    {
+    public String getxName() {
         return xName;
     }
 
@@ -158,8 +151,7 @@ public class AgRangeAreaSeriesOptions<J extends AgRangeAreaSeriesOptions<J>> ext
      * @param xName the display name
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setxName(String xName)
-    {
+    public @org.jspecify.annotations.NonNull J setxName(String xName) {
         this.xName = xName;
         return (J) this;
     }
@@ -169,8 +161,7 @@ public class AgRangeAreaSeriesOptions<J extends AgRangeAreaSeriesOptions<J>> ext
      *
      * @return the yLow display name, or null for default
      */
-    public String getyLowName()
-    {
+    public String getyLowName() {
         return yLowName;
     }
 
@@ -180,8 +171,7 @@ public class AgRangeAreaSeriesOptions<J extends AgRangeAreaSeriesOptions<J>> ext
      * @param yLowName the display name
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setyLowName(String yLowName)
-    {
+    public @org.jspecify.annotations.NonNull J setyLowName(String yLowName) {
         this.yLowName = yLowName;
         return (J) this;
     }
@@ -191,8 +181,7 @@ public class AgRangeAreaSeriesOptions<J extends AgRangeAreaSeriesOptions<J>> ext
      *
      * @return the yHigh display name, or null for default
      */
-    public String getyHighName()
-    {
+    public String getyHighName() {
         return yHighName;
     }
 
@@ -202,8 +191,7 @@ public class AgRangeAreaSeriesOptions<J extends AgRangeAreaSeriesOptions<J>> ext
      * @param yHighName the display name
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setyHighName(String yHighName)
-    {
+    public @org.jspecify.annotations.NonNull J setyHighName(String yHighName) {
         this.yHighName = yHighName;
         return (J) this;
     }
@@ -213,8 +201,7 @@ public class AgRangeAreaSeriesOptions<J extends AgRangeAreaSeriesOptions<J>> ext
      *
      * @return the series id, or null if not set
      */
-    public String getId()
-    {
+    public String getId() {
         return id;
     }
 
@@ -224,8 +211,7 @@ public class AgRangeAreaSeriesOptions<J extends AgRangeAreaSeriesOptions<J>> ext
      * @param id the unique identifier
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setId(String id)
-    {
+    public @org.jspecify.annotations.NonNull J setId(String id) {
         this.id = id;
         return (J) this;
     }
@@ -235,8 +221,7 @@ public class AgRangeAreaSeriesOptions<J extends AgRangeAreaSeriesOptions<J>> ext
      *
      * @return the context object, or null if not set
      */
-    public Object getContext()
-    {
+    public Object getContext() {
         return context;
     }
 
@@ -246,8 +231,7 @@ public class AgRangeAreaSeriesOptions<J extends AgRangeAreaSeriesOptions<J>> ext
      * @param context the context object passed to callbacks
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setContext(Object context)
-    {
+    public @org.jspecify.annotations.NonNull J setContext(Object context) {
         this.context = context;
         return (J) this;
     }
@@ -257,8 +241,7 @@ public class AgRangeAreaSeriesOptions<J extends AgRangeAreaSeriesOptions<J>> ext
      *
      * @return the array of data objects, or null if not set
      */
-    public List<?> getData()
-    {
+    public List<?> getData() {
         return data;
     }
 
@@ -268,8 +251,7 @@ public class AgRangeAreaSeriesOptions<J extends AgRangeAreaSeriesOptions<J>> ext
      * @param data the array of data objects with range properties
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setData(List<?> data)
-    {
+    public @org.jspecify.annotations.NonNull J setData(List<?> data) {
         this.data = data;
         return (J) this;
     }
@@ -279,8 +261,7 @@ public class AgRangeAreaSeriesOptions<J extends AgRangeAreaSeriesOptions<J>> ext
      *
      * @return true if visible, false if hidden, or null for default (true)
      */
-    public Boolean getVisible()
-    {
+    public Boolean getVisible() {
         return visible;
     }
 
@@ -290,8 +271,7 @@ public class AgRangeAreaSeriesOptions<J extends AgRangeAreaSeriesOptions<J>> ext
      * @param visible true to show, false to hide
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setVisible(Boolean visible)
-    {
+    public @org.jspecify.annotations.NonNull J setVisible(Boolean visible) {
         this.visible = visible;
         return (J) this;
     }
@@ -301,8 +281,7 @@ public class AgRangeAreaSeriesOptions<J extends AgRangeAreaSeriesOptions<J>> ext
      *
      * @return the CSS cursor name, or null for default
      */
-    public String getCursor()
-    {
+    public String getCursor() {
         return cursor;
     }
 
@@ -312,8 +291,7 @@ public class AgRangeAreaSeriesOptions<J extends AgRangeAreaSeriesOptions<J>> ext
      * @param cursor the CSS cursor name (e.g., "pointer")
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setCursor(String cursor)
-    {
+    public @org.jspecify.annotations.NonNull J setCursor(String cursor) {
         this.cursor = cursor;
         return (J) this;
     }
@@ -323,8 +301,7 @@ public class AgRangeAreaSeriesOptions<J extends AgRangeAreaSeriesOptions<J>> ext
      *
      * @return the range as String or Integer, or null for default
      */
-    public Object getNodeClickRange()
-    {
+    public Object getNodeClickRange() {
         return nodeClickRange;
     }
 
@@ -334,8 +311,7 @@ public class AgRangeAreaSeriesOptions<J extends AgRangeAreaSeriesOptions<J>> ext
      * @param range the CSS distance (e.g., "5px")
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setNodeClickRange(String range)
-    {
+    public @org.jspecify.annotations.NonNull J setNodeClickRange(String range) {
         this.nodeClickRange = range;
         return (J) this;
     }
@@ -346,8 +322,7 @@ public class AgRangeAreaSeriesOptions<J extends AgRangeAreaSeriesOptions<J>> ext
      * @param pixels the distance in pixels
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setNodeClickRange(Integer pixels)
-    {
+    public @org.jspecify.annotations.NonNull J setNodeClickRange(Integer pixels) {
         this.nodeClickRange = pixels;
         return (J) this;
     }
@@ -357,8 +332,7 @@ public class AgRangeAreaSeriesOptions<J extends AgRangeAreaSeriesOptions<J>> ext
      *
      * @return the listeners configuration, or null if not set
      */
-    public AgSeriesListeners<?> getListeners()
-    {
+    public AgSeriesListeners<?> getListeners() {
         return listeners;
     }
 
@@ -368,8 +342,7 @@ public class AgRangeAreaSeriesOptions<J extends AgRangeAreaSeriesOptions<J>> ext
      * @param listeners the listeners configuration
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setListeners(AgSeriesListeners<?> listeners)
-    {
+    public @org.jspecify.annotations.NonNull J setListeners(AgSeriesListeners<?> listeners) {
         this.listeners = listeners;
         return (J) this;
     }
@@ -379,8 +352,7 @@ public class AgRangeAreaSeriesOptions<J extends AgRangeAreaSeriesOptions<J>> ext
      *
      * @return true to show in mini chart, false to hide, or null for default
      */
-    public Boolean getShowInMiniChart()
-    {
+    public Boolean getShowInMiniChart() {
         return showInMiniChart;
     }
 
@@ -390,8 +362,7 @@ public class AgRangeAreaSeriesOptions<J extends AgRangeAreaSeriesOptions<J>> ext
      * @param showInMiniChart true to include in mini chart, false to exclude
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setShowInMiniChart(Boolean showInMiniChart)
-    {
+    public @org.jspecify.annotations.NonNull J setShowInMiniChart(Boolean showInMiniChart) {
         this.showInMiniChart = showInMiniChart;
         return (J) this;
     }
@@ -401,8 +372,7 @@ public class AgRangeAreaSeriesOptions<J extends AgRangeAreaSeriesOptions<J>> ext
      *
      * @return true to show in legend, false to hide, or null for default
      */
-    public Boolean getShowInLegend()
-    {
+    public Boolean getShowInLegend() {
         return showInLegend;
     }
 
@@ -412,8 +382,7 @@ public class AgRangeAreaSeriesOptions<J extends AgRangeAreaSeriesOptions<J>> ext
      * @param showInLegend true to show in legend, false to hide
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setShowInLegend(Boolean showInLegend)
-    {
+    public @org.jspecify.annotations.NonNull J setShowInLegend(Boolean showInLegend) {
         this.showInLegend = showInLegend;
         return (J) this;
     }
@@ -423,8 +392,7 @@ public class AgRangeAreaSeriesOptions<J extends AgRangeAreaSeriesOptions<J>> ext
      *
      * @return the label configuration, or null if not set
      */
-    public AgSeriesLabelOptions<?> getLabel()
-    {
+    public AgSeriesLabelOptions<?> getLabel() {
         return label;
     }
 
@@ -434,8 +402,7 @@ public class AgRangeAreaSeriesOptions<J extends AgRangeAreaSeriesOptions<J>> ext
      * @param label the label configuration
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setLabel(AgSeriesLabelOptions<?> label)
-    {
+    public @org.jspecify.annotations.NonNull J setLabel(AgSeriesLabelOptions<?> label) {
         this.label = label;
         return (J) this;
     }
@@ -445,8 +412,7 @@ public class AgRangeAreaSeriesOptions<J extends AgRangeAreaSeriesOptions<J>> ext
      *
      * @return the item styler function, or null if not set
      */
-    public String getItemStyler()
-    {
+    public String getItemStyler() {
         return itemStyler;
     }
 
@@ -456,8 +422,7 @@ public class AgRangeAreaSeriesOptions<J extends AgRangeAreaSeriesOptions<J>> ext
      * @param itemStyler the item styler function
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setItemStyler(String itemStyler)
-    {
+    public @org.jspecify.annotations.NonNull J setItemStyler(String itemStyler) {
         this.itemStyler = itemStyler;
         return (J) this;
     }
@@ -467,8 +432,7 @@ public class AgRangeAreaSeriesOptions<J extends AgRangeAreaSeriesOptions<J>> ext
      *
      * @return the hex color code or CSS color name, or null for default
      */
-    public String getFill()
-    {
+    public String getFill() {
         return fill;
     }
 
@@ -478,8 +442,7 @@ public class AgRangeAreaSeriesOptions<J extends AgRangeAreaSeriesOptions<J>> ext
      * @param fill the hex color code or CSS color name
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setFill(String fill)
-    {
+    public @org.jspecify.annotations.NonNull J setFill(String fill) {
         this.fill = fill;
         return (J) this;
     }
@@ -489,8 +452,7 @@ public class AgRangeAreaSeriesOptions<J extends AgRangeAreaSeriesOptions<J>> ext
      *
      * @return the opacity (0..1), or null for default (1)
      */
-    public Double getFillOpacity()
-    {
+    public Double getFillOpacity() {
         return fillOpacity;
     }
 
@@ -500,8 +462,7 @@ public class AgRangeAreaSeriesOptions<J extends AgRangeAreaSeriesOptions<J>> ext
      * @param fillOpacity the opacity value (0..1)
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setFillOpacity(Double fillOpacity)
-    {
+    public @org.jspecify.annotations.NonNull J setFillOpacity(Double fillOpacity) {
         this.fillOpacity = fillOpacity;
         return (J) this;
     }
@@ -511,8 +472,7 @@ public class AgRangeAreaSeriesOptions<J extends AgRangeAreaSeriesOptions<J>> ext
      *
      * @return the hex color code or CSS color name, or null for default
      */
-    public String getStroke()
-    {
+    public String getStroke() {
         return stroke;
     }
 
@@ -522,8 +482,7 @@ public class AgRangeAreaSeriesOptions<J extends AgRangeAreaSeriesOptions<J>> ext
      * @param stroke the hex color code or CSS color name
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setStroke(String stroke)
-    {
+    public @org.jspecify.annotations.NonNull J setStroke(String stroke) {
         this.stroke = stroke;
         return (J) this;
     }
@@ -533,8 +492,7 @@ public class AgRangeAreaSeriesOptions<J extends AgRangeAreaSeriesOptions<J>> ext
      *
      * @return the stroke width in pixels, or null for default (1)
      */
-    public Integer getStrokeWidth()
-    {
+    public Integer getStrokeWidth() {
         return strokeWidth;
     }
 
@@ -544,8 +502,7 @@ public class AgRangeAreaSeriesOptions<J extends AgRangeAreaSeriesOptions<J>> ext
      * @param strokeWidth the width in pixels
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setStrokeWidth(Integer strokeWidth)
-    {
+    public @org.jspecify.annotations.NonNull J setStrokeWidth(Integer strokeWidth) {
         this.strokeWidth = strokeWidth;
         return (J) this;
     }
@@ -555,8 +512,7 @@ public class AgRangeAreaSeriesOptions<J extends AgRangeAreaSeriesOptions<J>> ext
      *
      * @return the opacity (0..1), or null for default (1)
      */
-    public Double getStrokeOpacity()
-    {
+    public Double getStrokeOpacity() {
         return strokeOpacity;
     }
 
@@ -566,8 +522,7 @@ public class AgRangeAreaSeriesOptions<J extends AgRangeAreaSeriesOptions<J>> ext
      * @param strokeOpacity the opacity value (0..1)
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setStrokeOpacity(Double strokeOpacity)
-    {
+    public @org.jspecify.annotations.NonNull J setStrokeOpacity(Double strokeOpacity) {
         this.strokeOpacity = strokeOpacity;
         return (J) this;
     }
@@ -577,8 +532,7 @@ public class AgRangeAreaSeriesOptions<J extends AgRangeAreaSeriesOptions<J>> ext
      *
      * @return the line dash pattern, or null for solid line
      */
-    public List<Integer> getLineDash()
-    {
+    public List<Integer> getLineDash() {
         return lineDash;
     }
 
@@ -588,8 +542,7 @@ public class AgRangeAreaSeriesOptions<J extends AgRangeAreaSeriesOptions<J>> ext
      * @param lineDash the dash pattern (e.g., [5, 5] for alternating dashes)
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setLineDash(List<Integer> lineDash)
-    {
+    public @org.jspecify.annotations.NonNull J setLineDash(List<Integer> lineDash) {
         this.lineDash = lineDash;
         return (J) this;
     }
@@ -599,8 +552,7 @@ public class AgRangeAreaSeriesOptions<J extends AgRangeAreaSeriesOptions<J>> ext
      *
      * @return the dash offset in pixels, or null for default (0)
      */
-    public Integer getLineDashOffset()
-    {
+    public Integer getLineDashOffset() {
         return lineDashOffset;
     }
 
@@ -610,8 +562,7 @@ public class AgRangeAreaSeriesOptions<J extends AgRangeAreaSeriesOptions<J>> ext
      * @param lineDashOffset the offset in pixels
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setLineDashOffset(Integer lineDashOffset)
-    {
+    public @org.jspecify.annotations.NonNull J setLineDashOffset(Integer lineDashOffset) {
         this.lineDashOffset = lineDashOffset;
         return (J) this;
     }

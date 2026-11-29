@@ -9,15 +9,12 @@ import java.util.List;
 import static org.junit.jupiter.api.Assertions.*;
 
 @DisplayName("Nightingale Series Tests")
-class AgNightingaleSeriesTest
-{
+class AgNightingaleSeriesTest {
     @Test
     @DisplayName("Should create nightingale series with basic configuration")
-    void testBasicConfiguration()
-    {
-        AgNightingaleSeriesOptions<?> series = new AgNightingaleSeriesOptions<>()
-                .setAngleKey("category")
-                .setRadiusKey("value");
+    void testBasicConfiguration() {
+        AgNightingaleSeriesOptions<?> series =
+                new AgNightingaleSeriesOptions<>().setAngleKey("category").setRadiusKey("value");
 
         assertEquals("nightingale", series.getType());
         assertEquals("category", series.getAngleKey());
@@ -26,8 +23,7 @@ class AgNightingaleSeriesTest
 
     @Test
     @DisplayName("Should configure nightingale series with display names")
-    void testDisplayNames()
-    {
+    void testDisplayNames() {
         AgNightingaleSeriesOptions<?> series = new AgNightingaleSeriesOptions<>()
                 .setAngleKey("category")
                 .setRadiusKey("value")
@@ -40,12 +36,16 @@ class AgNightingaleSeriesTest
 
     @Test
     @DisplayName("Should configure nightingale series with data")
-    void testDataConfiguration()
-    {
+    void testDataConfiguration() {
         List<?> testData = List.of(
-                new Object() { public String category = "A"; public double value = 10; },
-                new Object() { public String category = "B"; public double value = 20; }
-        );
+                new Object() {
+                    public String category = "A";
+                    public double value = 10;
+                },
+                new Object() {
+                    public String category = "B";
+                    public double value = 20;
+                });
 
         AgNightingaleSeriesOptions<?> series = new AgNightingaleSeriesOptions<>()
                 .setAngleKey("category")
@@ -58,8 +58,7 @@ class AgNightingaleSeriesTest
 
     @Test
     @DisplayName("Should configure nightingale series with fill styling")
-    void testFillStyleConfiguration()
-    {
+    void testFillStyleConfiguration() {
         AgNightingaleSeriesOptions<?> series = new AgNightingaleSeriesOptions<>()
                 .setAngleKey("category")
                 .setRadiusKey("value")
@@ -72,8 +71,7 @@ class AgNightingaleSeriesTest
 
     @Test
     @DisplayName("Should configure nightingale series with outline styling")
-    void testOutlineStyleConfiguration()
-    {
+    void testOutlineStyleConfiguration() {
         AgNightingaleSeriesOptions<?> series = new AgNightingaleSeriesOptions<>()
                 .setAngleKey("category")
                 .setRadiusKey("value")
@@ -92,8 +90,7 @@ class AgNightingaleSeriesTest
 
     @Test
     @DisplayName("Should configure nightingale series with corner radius")
-    void testCornerRadiusConfiguration()
-    {
+    void testCornerRadiusConfiguration() {
         AgNightingaleSeriesOptions<?> series = new AgNightingaleSeriesOptions<>()
                 .setAngleKey("category")
                 .setRadiusKey("value")
@@ -104,8 +101,7 @@ class AgNightingaleSeriesTest
 
     @Test
     @DisplayName("Should configure nightingale series visibility and display options")
-    void testVisibilityConfiguration()
-    {
+    void testVisibilityConfiguration() {
         AgNightingaleSeriesOptions<?> series = new AgNightingaleSeriesOptions<>()
                 .setAngleKey("category")
                 .setRadiusKey("value")
@@ -120,8 +116,7 @@ class AgNightingaleSeriesTest
 
     @Test
     @DisplayName("Should handle null values in nightingale series configuration")
-    void testNullExclusion()
-    {
+    void testNullExclusion() {
         AgNightingaleSeriesOptions<?> series = new AgNightingaleSeriesOptions<>()
                 .setAngleKey("category")
                 .setRadiusKey("value")
@@ -136,8 +131,7 @@ class AgNightingaleSeriesTest
 
     @Test
     @DisplayName("Should support complete nightingale series configuration with all properties")
-    void testCompleteConfiguration()
-    {
+    void testCompleteConfiguration() {
         List<?> testData = List.of(new Object());
 
         AgNightingaleSeriesOptions<?> series = new AgNightingaleSeriesOptions<>()

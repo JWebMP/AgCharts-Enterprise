@@ -10,7 +10,7 @@ import com.jwebmp.plugins.agcharts.options.axes.AgAxisBaseOptions;
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public class AgAngleNumberAxisOptions<J extends AgAngleNumberAxisOptions<J>> extends AgAxisBaseOptions<J> {
     private Integer startAngle; // degrees
-    private Integer endAngle;   // degrees
+    private Integer endAngle; // degrees
 
     public AgAngleNumberAxisOptions() {
         setType("angle-number");

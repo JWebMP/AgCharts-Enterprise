@@ -17,11 +17,9 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  * Verifies that OHLC series serialize correctly to JSON with OHLC data,
  * including up/down color configuration and line styling options.
  */
-public class AgOhlcSeriesTest
-{
+public class AgOhlcSeriesTest {
     @Test
-    public void testOhlcBasicConfiguration()
-    {
+    public void testOhlcBasicConfiguration() {
         AgOhlcSeriesOptions<?> series = new AgOhlcSeriesOptions<>()
                 .setDateKey("date")
                 .setOpenKey("open")
@@ -37,15 +35,14 @@ public class AgOhlcSeriesTest
     }
 
     @Test
-    public void testOhlcWithColors()
-    {
+    public void testOhlcWithColors() {
         AgOhlcSeriesOptions<?> series = new AgOhlcSeriesOptions<>()
                 .setDateKey("date")
                 .setOpenKey("open")
                 .setCloseKey("close")
                 .setHighKey("high")
                 .setLowKey("low")
-                .setUpColor("#2196F3")    // Blue for bullish
+                .setUpColor("#2196F3") // Blue for bullish
                 .setDownColor("#F44336"); // Red for bearish
 
         String json = new JavaScriptPart<>().objectAsString(series);
@@ -55,8 +52,7 @@ public class AgOhlcSeriesTest
     }
 
     @Test
-    public void testOhlcWithData()
-    {
+    public void testOhlcWithData() {
         List<Map<String, Object>> data = new ArrayList<>();
         Map<String, Object> point = new HashMap<>();
         point.put("date", "2025-01-01");
@@ -82,8 +78,7 @@ public class AgOhlcSeriesTest
     }
 
     @Test
-    public void testOhlcWithLineStying()
-    {
+    public void testOhlcWithLineStying() {
         AgOhlcSeriesOptions<?> series = new AgOhlcSeriesOptions<>()
                 .setDateKey("date")
                 .setOpenKey("open")
@@ -102,8 +97,7 @@ public class AgOhlcSeriesTest
     }
 
     @Test
-    public void testOhlcWithDisplayNames()
-    {
+    public void testOhlcWithDisplayNames() {
         AgOhlcSeriesOptions<?> series = new AgOhlcSeriesOptions<>()
                 .setDateKey("date")
                 .setOpenKey("open")
@@ -123,8 +117,7 @@ public class AgOhlcSeriesTest
     }
 
     @Test
-    public void testOhlcNullExclusion()
-    {
+    public void testOhlcNullExclusion() {
         // Test that null values are not serialized (JsonInclude.NON_NULL)
         AgOhlcSeriesOptions<?> series = new AgOhlcSeriesOptions<>()
                 .setDateKey("date")
@@ -141,8 +134,7 @@ public class AgOhlcSeriesTest
     }
 
     @Test
-    public void testOhlcVisibility()
-    {
+    public void testOhlcVisibility() {
         AgOhlcSeriesOptions<?> series = new AgOhlcSeriesOptions<>()
                 .setDateKey("date")
                 .setOpenKey("open")
@@ -159,11 +151,9 @@ public class AgOhlcSeriesTest
     }
 
     @Test
-    public void testOhlcCompleteConfiguration()
-    {
+    public void testOhlcCompleteConfiguration() {
         List<Map<String, Object>> data = new ArrayList<>();
-        for (int i = 0; i < 3; i++)
-        {
+        for (int i = 0; i < 3; i++) {
             Map<String, Object> point = new HashMap<>();
             point.put("date", "2025-01-0" + (i + 1));
             point.put("open", 100.0 + i);
@@ -207,8 +197,7 @@ public class AgOhlcSeriesTest
     /**
      * Helper to verify that null values are properly excluded from JSON serialization.
      */
-    private void assertNoNullFields(String json)
-    {
+    private void assertNoNullFields(String json) {
         assertTrue(!json.contains(":null"), "JSON should not contain null values: " + json);
         assertTrue(!json.contains("undefined"), "JSON should not contain undefined: " + json);
     }

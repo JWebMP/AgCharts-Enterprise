@@ -12,8 +12,7 @@ import com.jwebmp.plugins.agcharts.options.axes.AgBaseCartesianAxisLabelOptions;
  * @param <J> the self type for CRTP fluent API pattern
  */
 @JsonInclude(JsonInclude.Include.NON_NULL)
-public class AgPolarAxisLabelOptions<J extends AgPolarAxisLabelOptions<J>> extends AgBaseCartesianAxisLabelOptions<J>
-{
+public class AgPolarAxisLabelOptions<J extends AgPolarAxisLabelOptions<J>> extends AgBaseCartesianAxisLabelOptions<J> {
     /**
      * Label orientation for polar axes.
      * - fixed: Labels maintain their angle (default horizontal)
@@ -33,8 +32,7 @@ public class AgPolarAxisLabelOptions<J extends AgPolarAxisLabelOptions<J>> exten
      *
      * @return the label orientation (fixed, parallel, or perpendicular), or null for default
      */
-    public AgAxisLabelOrientation getOrientation()
-    {
+    public AgAxisLabelOrientation getOrientation() {
         return orientation;
     }
 
@@ -44,8 +42,7 @@ public class AgPolarAxisLabelOptions<J extends AgPolarAxisLabelOptions<J>> exten
      * @param orientation the desired label orientation
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setOrientation(AgAxisLabelOrientation orientation)
-    {
+    public @org.jspecify.annotations.NonNull J setOrientation(AgAxisLabelOrientation orientation) {
         this.orientation = orientation;
         return (J) this;
     }
@@ -55,8 +52,7 @@ public class AgPolarAxisLabelOptions<J extends AgPolarAxisLabelOptions<J>> exten
      *
      * @return the rotation angle in degrees, or null for default
      */
-    public Integer getRotation()
-    {
+    public Integer getRotation() {
         return rotation;
     }
 
@@ -66,8 +62,7 @@ public class AgPolarAxisLabelOptions<J extends AgPolarAxisLabelOptions<J>> exten
      * @param rotation the angle in degrees to rotate labels
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setRotation(Integer rotation)
-    {
+    public @org.jspecify.annotations.NonNull J setRotation(Integer rotation) {
         this.rotation = rotation;
         return (J) this;
     }

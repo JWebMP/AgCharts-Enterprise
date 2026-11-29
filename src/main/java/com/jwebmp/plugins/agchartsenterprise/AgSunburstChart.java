@@ -12,8 +12,7 @@ import java.util.List;
  *
  * @param <J> the CRTP parameter for fluent API chaining
  */
-public class AgSunburstChart<J extends AgSunburstChart<J>> extends AgChart<J>
-{
+public class AgSunburstChart<J extends AgSunburstChart<J>> extends AgChart<J> {
     private String labelKey;
     private String valueKey;
     private String colorKey;
@@ -32,120 +31,101 @@ public class AgSunburstChart<J extends AgSunburstChart<J>> extends AgChart<J>
     private String colorScale;
     private Object colorDomain;
 
-    public AgSunburstChart(String id)
-    {
+    public AgSunburstChart(String id) {
         super(id);
     }
 
-    public @org.jspecify.annotations.NonNull J setLabelKey(String labelKey)
-    {
+    public @org.jspecify.annotations.NonNull J setLabelKey(String labelKey) {
         this.labelKey = labelKey;
         return (J) this;
     }
 
-    public @org.jspecify.annotations.NonNull J setValueKey(String valueKey)
-    {
+    public @org.jspecify.annotations.NonNull J setValueKey(String valueKey) {
         this.valueKey = valueKey;
         return (J) this;
     }
 
-    public @org.jspecify.annotations.NonNull J setColorKey(String colorKey)
-    {
+    public @org.jspecify.annotations.NonNull J setColorKey(String colorKey) {
         this.colorKey = colorKey;
         return (J) this;
     }
 
-    public @org.jspecify.annotations.NonNull J setLabelName(String labelName)
-    {
+    public @org.jspecify.annotations.NonNull J setLabelName(String labelName) {
         this.labelName = labelName;
         return (J) this;
     }
 
-    public @org.jspecify.annotations.NonNull J setValueName(String valueName)
-    {
+    public @org.jspecify.annotations.NonNull J setValueName(String valueName) {
         this.valueName = valueName;
         return (J) this;
     }
 
-    public @org.jspecify.annotations.NonNull J setColorName(String colorName)
-    {
+    public @org.jspecify.annotations.NonNull J setColorName(String colorName) {
         this.colorName = colorName;
         return (J) this;
     }
 
-    public @org.jspecify.annotations.NonNull J setData(List<?> data)
-    {
+    public @org.jspecify.annotations.NonNull J setData(List<?> data) {
         this.data = data;
         return (J) this;
     }
 
-    public @org.jspecify.annotations.NonNull J setVisible(Boolean visible)
-    {
+    public @org.jspecify.annotations.NonNull J setVisible(Boolean visible) {
         this.visible = visible;
         return (J) this;
     }
 
-    public @org.jspecify.annotations.NonNull J setShowInLegend(Boolean showInLegend)
-    {
+    public @org.jspecify.annotations.NonNull J setShowInLegend(Boolean showInLegend) {
         this.showInLegend = showInLegend;
         return (J) this;
     }
 
-    public @org.jspecify.annotations.NonNull J setShowInMiniChart(Boolean showInMiniChart)
-    {
+    public @org.jspecify.annotations.NonNull J setShowInMiniChart(Boolean showInMiniChart) {
         this.showInMiniChart = showInMiniChart;
         return (J) this;
     }
 
-    public @org.jspecify.annotations.NonNull J setFill(String fill)
-    {
+    public @org.jspecify.annotations.NonNull J setFill(String fill) {
         this.fill = fill;
         return (J) this;
     }
 
-    public @org.jspecify.annotations.NonNull J setFillOpacity(Double fillOpacity)
-    {
+    public @org.jspecify.annotations.NonNull J setFillOpacity(Double fillOpacity) {
         this.fillOpacity = fillOpacity;
         return (J) this;
     }
 
-    public @org.jspecify.annotations.NonNull J setStroke(String stroke)
-    {
+    public @org.jspecify.annotations.NonNull J setStroke(String stroke) {
         this.stroke = stroke;
         return (J) this;
     }
 
-    public @org.jspecify.annotations.NonNull J setStrokeWidth(Integer strokeWidth)
-    {
+    public @org.jspecify.annotations.NonNull J setStrokeWidth(Integer strokeWidth) {
         this.strokeWidth = strokeWidth;
         return (J) this;
     }
 
-    public @org.jspecify.annotations.NonNull J setCornerRadius(Integer cornerRadius)
-    {
+    public @org.jspecify.annotations.NonNull J setCornerRadius(Integer cornerRadius) {
         this.cornerRadius = cornerRadius;
         return (J) this;
     }
 
-    public @org.jspecify.annotations.NonNull J setColorScale(String colorScale)
-    {
+    public @org.jspecify.annotations.NonNull J setColorScale(String colorScale) {
         this.colorScale = colorScale;
         return (J) this;
     }
 
-    public @org.jspecify.annotations.NonNull J setColorDomain(Object colorDomain)
-    {
+    public @org.jspecify.annotations.NonNull J setColorDomain(Object colorDomain) {
         this.colorDomain = colorDomain;
         return (J) this;
     }
 
     @Override
-    public Uni<AgChartOptions<?>> getInitialOptions(com.jwebmp.core.base.ajax.AjaxCall<?> call, com.jwebmp.core.base.ajax.AjaxResponse<?> response)
-    {
+    public Uni<AgChartOptions<?>> getInitialOptions(
+            com.jwebmp.core.base.ajax.AjaxCall<?> call, com.jwebmp.core.base.ajax.AjaxResponse<?> response) {
         return Uni.createFrom().item(() -> {
-            AgSunburstSeriesOptions<?> series = new AgSunburstSeriesOptions<>()
-                    .setLabelKey(labelKey)
-                    .setValueKey(valueKey);
+            AgSunburstSeriesOptions<?> series =
+                    new AgSunburstSeriesOptions<>().setLabelKey(labelKey).setValueKey(valueKey);
 
             if (colorKey != null) series.setColorKey(colorKey);
             if (labelName != null) series.setLabelName(labelName);

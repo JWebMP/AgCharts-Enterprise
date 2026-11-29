@@ -5,28 +5,24 @@ import com.fasterxml.jackson.annotation.JsonValue;
 /**
  * Orientation options for polar axis labels.
  */
-public enum AgPolarAxisLabelOrientation
-{
+public enum AgPolarAxisLabelOrientation {
     FIXED("fixed"),
     PARALLEL("parallel"),
     PERPENDICULAR("perpendicular");
 
     private final String value;
 
-    AgPolarAxisLabelOrientation(String value)
-    {
+    AgPolarAxisLabelOrientation(String value) {
         this.value = value;
     }
 
     @JsonValue
-    public String getValue()
-    {
+    public String getValue() {
         return value;
     }
 
     @Override
-    public String toString()
-    {
+    public String toString() {
         return value;
     }
 }

@@ -32,8 +32,7 @@ import java.util.List;
  *
  * @param <J> the CRTP parameter for fluent API chaining
  */
-public class AgOhlcChart<J extends AgOhlcChart<J>> extends AgChart<J>
-{
+public class AgOhlcChart<J extends AgOhlcChart<J>> extends AgChart<J> {
     // --- Required keys ---
     private String dateKey;
     private String openKey;
@@ -68,8 +67,7 @@ public class AgOhlcChart<J extends AgOhlcChart<J>> extends AgChart<J>
      *
      * @param id the unique chart identifier
      */
-    public AgOhlcChart(String id)
-    {
+    public AgOhlcChart(String id) {
         super(id);
     }
 
@@ -79,8 +77,7 @@ public class AgOhlcChart<J extends AgOhlcChart<J>> extends AgChart<J>
      * @param dateKey the property name
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setDateKey(String dateKey)
-    {
+    public @org.jspecify.annotations.NonNull J setDateKey(String dateKey) {
         this.dateKey = dateKey;
         return (J) this;
     }
@@ -91,8 +88,7 @@ public class AgOhlcChart<J extends AgOhlcChart<J>> extends AgChart<J>
      * @param openKey the property name
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setOpenKey(String openKey)
-    {
+    public @org.jspecify.annotations.NonNull J setOpenKey(String openKey) {
         this.openKey = openKey;
         return (J) this;
     }
@@ -103,8 +99,7 @@ public class AgOhlcChart<J extends AgOhlcChart<J>> extends AgChart<J>
      * @param closeKey the property name
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setCloseKey(String closeKey)
-    {
+    public @org.jspecify.annotations.NonNull J setCloseKey(String closeKey) {
         this.closeKey = closeKey;
         return (J) this;
     }
@@ -115,8 +110,7 @@ public class AgOhlcChart<J extends AgOhlcChart<J>> extends AgChart<J>
      * @param highKey the property name
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setHighKey(String highKey)
-    {
+    public @org.jspecify.annotations.NonNull J setHighKey(String highKey) {
         this.highKey = highKey;
         return (J) this;
     }
@@ -127,8 +121,7 @@ public class AgOhlcChart<J extends AgOhlcChart<J>> extends AgChart<J>
      * @param lowKey the property name
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setLowKey(String lowKey)
-    {
+    public @org.jspecify.annotations.NonNull J setLowKey(String lowKey) {
         this.lowKey = lowKey;
         return (J) this;
     }
@@ -139,8 +132,7 @@ public class AgOhlcChart<J extends AgOhlcChart<J>> extends AgChart<J>
      * @param dateName the display name
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setDateName(String dateName)
-    {
+    public @org.jspecify.annotations.NonNull J setDateName(String dateName) {
         this.dateName = dateName;
         return (J) this;
     }
@@ -151,8 +143,7 @@ public class AgOhlcChart<J extends AgOhlcChart<J>> extends AgChart<J>
      * @param openName the display name
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setOpenName(String openName)
-    {
+    public @org.jspecify.annotations.NonNull J setOpenName(String openName) {
         this.openName = openName;
         return (J) this;
     }
@@ -163,8 +154,7 @@ public class AgOhlcChart<J extends AgOhlcChart<J>> extends AgChart<J>
      * @param closeName the display name
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setCloseName(String closeName)
-    {
+    public @org.jspecify.annotations.NonNull J setCloseName(String closeName) {
         this.closeName = closeName;
         return (J) this;
     }
@@ -175,8 +165,7 @@ public class AgOhlcChart<J extends AgOhlcChart<J>> extends AgChart<J>
      * @param highName the display name
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setHighName(String highName)
-    {
+    public @org.jspecify.annotations.NonNull J setHighName(String highName) {
         this.highName = highName;
         return (J) this;
     }
@@ -187,8 +176,7 @@ public class AgOhlcChart<J extends AgOhlcChart<J>> extends AgChart<J>
      * @param lowName the display name
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setLowName(String lowName)
-    {
+    public @org.jspecify.annotations.NonNull J setLowName(String lowName) {
         this.lowName = lowName;
         return (J) this;
     }
@@ -199,8 +187,7 @@ public class AgOhlcChart<J extends AgOhlcChart<J>> extends AgChart<J>
      * @param upColor the hex color code or CSS color name
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setUpColor(String upColor)
-    {
+    public @org.jspecify.annotations.NonNull J setUpColor(String upColor) {
         this.upColor = upColor;
         return (J) this;
     }
@@ -211,8 +198,7 @@ public class AgOhlcChart<J extends AgOhlcChart<J>> extends AgChart<J>
      * @param downColor the hex color code or CSS color name
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setDownColor(String downColor)
-    {
+    public @org.jspecify.annotations.NonNull J setDownColor(String downColor) {
         this.downColor = downColor;
         return (J) this;
     }
@@ -223,8 +209,7 @@ public class AgOhlcChart<J extends AgOhlcChart<J>> extends AgChart<J>
      * @param data the array of data objects with OHLC properties
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setData(List<?> data)
-    {
+    public @org.jspecify.annotations.NonNull J setData(List<?> data) {
         this.data = data;
         return (J) this;
     }
@@ -235,8 +220,7 @@ public class AgOhlcChart<J extends AgOhlcChart<J>> extends AgChart<J>
      * @param visible true to show, false to hide
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setVisible(Boolean visible)
-    {
+    public @org.jspecify.annotations.NonNull J setVisible(Boolean visible) {
         this.visible = visible;
         return (J) this;
     }
@@ -247,8 +231,7 @@ public class AgOhlcChart<J extends AgOhlcChart<J>> extends AgChart<J>
      * @param showInLegend true to show in legend, false to hide
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setShowInLegend(Boolean showInLegend)
-    {
+    public @org.jspecify.annotations.NonNull J setShowInLegend(Boolean showInLegend) {
         this.showInLegend = showInLegend;
         return (J) this;
     }
@@ -259,8 +242,7 @@ public class AgOhlcChart<J extends AgOhlcChart<J>> extends AgChart<J>
      * @param showInMiniChart true to show in mini chart, false to hide
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setShowInMiniChart(Boolean showInMiniChart)
-    {
+    public @org.jspecify.annotations.NonNull J setShowInMiniChart(Boolean showInMiniChart) {
         this.showInMiniChart = showInMiniChart;
         return (J) this;
     }
@@ -271,8 +253,7 @@ public class AgOhlcChart<J extends AgOhlcChart<J>> extends AgChart<J>
      * @param strokeWidth the width in pixels
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setStrokeWidth(Integer strokeWidth)
-    {
+    public @org.jspecify.annotations.NonNull J setStrokeWidth(Integer strokeWidth) {
         this.strokeWidth = strokeWidth;
         return (J) this;
     }
@@ -283,8 +264,7 @@ public class AgOhlcChart<J extends AgOhlcChart<J>> extends AgChart<J>
      * @param strokeOpacity the opacity (0..1)
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setStrokeOpacity(Double strokeOpacity)
-    {
+    public @org.jspecify.annotations.NonNull J setStrokeOpacity(Double strokeOpacity) {
         this.strokeOpacity = strokeOpacity;
         return (J) this;
     }
@@ -295,15 +275,14 @@ public class AgOhlcChart<J extends AgOhlcChart<J>> extends AgChart<J>
      * @param fillOpacity the opacity (0..1)
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setFillOpacity(Double fillOpacity)
-    {
+    public @org.jspecify.annotations.NonNull J setFillOpacity(Double fillOpacity) {
         this.fillOpacity = fillOpacity;
         return (J) this;
     }
 
     @Override
-    public Uni<AgChartOptions<?>> getInitialOptions(com.jwebmp.core.base.ajax.AjaxCall<?> call, com.jwebmp.core.base.ajax.AjaxResponse<?> response)
-    {
+    public Uni<AgChartOptions<?>> getInitialOptions(
+            com.jwebmp.core.base.ajax.AjaxCall<?> call, com.jwebmp.core.base.ajax.AjaxResponse<?> response) {
         return Uni.createFrom().item(() -> {
             // Build OHLC series with configured properties
             AgOhlcSeriesOptions<?> series = new AgOhlcSeriesOptions<>()
@@ -335,8 +314,7 @@ public class AgOhlcChart<J extends AgOhlcChart<J>> extends AgChart<J>
             if (strokeOpacity != null) series.setStrokeOpacity(strokeOpacity);
             if (fillOpacity != null) series.setFillOpacity(fillOpacity);
 
-            return new AgChartOptions<>()
-                    .setSeries(List.of(series));
+            return new AgChartOptions<>().setSeries(List.of(series));
         });
     }
 }

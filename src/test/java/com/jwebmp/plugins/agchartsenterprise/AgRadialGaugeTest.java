@@ -17,11 +17,9 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  * Verifies that all Radial Gauge properties serialize correctly to JSON,
  * including scale configuration, styling, targets, and interaction options.
  */
-public class AgRadialGaugeTest
-{
+public class AgRadialGaugeTest {
     @Test
-    public void testRadialGaugeBasicConfiguration()
-    {
+    public void testRadialGaugeBasicConfiguration() {
         AgRadialGaugeOptions<?> gauge = new AgRadialGaugeOptions<>()
                 .setValue(75)
                 .setWidth(400)
@@ -40,15 +38,11 @@ public class AgRadialGaugeTest
     }
 
     @Test
-    public void testRadialGaugeWithScale()
-    {
-        AgRadialGaugeScale<?> scale = new AgRadialGaugeScale<>()
-                .setMin(0)
-                .setMax(100);
+    public void testRadialGaugeWithScale() {
+        AgRadialGaugeScale<?> scale = new AgRadialGaugeScale<>().setMin(0).setMax(100);
 
-        AgRadialGaugeOptions<?> gauge = new AgRadialGaugeOptions<>()
-                .setValue(65)
-                .setScale(scale);
+        AgRadialGaugeOptions<?> gauge =
+                new AgRadialGaugeOptions<>().setValue(65).setScale(scale);
 
         String json = new JavaScriptPart<>().objectAsString(gauge);
 
@@ -58,15 +52,12 @@ public class AgRadialGaugeTest
     }
 
     @Test
-    public void testRadialGaugeWithBar()
-    {
-        AgRadialGaugeBarStyle<?> bar = new AgRadialGaugeBarStyle<>()
-                .setEnabled(true)
-                .setFill("#4cd137");
+    public void testRadialGaugeWithBar() {
+        AgRadialGaugeBarStyle<?> bar =
+                new AgRadialGaugeBarStyle<>().setEnabled(true).setFill("#4cd137");
 
-        AgRadialGaugeOptions<?> gauge = new AgRadialGaugeOptions<>()
-                .setValue(50)
-                .setBar(bar);
+        AgRadialGaugeOptions<?> gauge =
+                new AgRadialGaugeOptions<>().setValue(50).setBar(bar);
 
         String json = new JavaScriptPart<>().objectAsString(gauge);
 
@@ -76,19 +67,15 @@ public class AgRadialGaugeTest
     }
 
     @Test
-    public void testRadialGaugeWithTargets()
-    {
-        AgRadialGaugeTarget<?> target1 = new AgRadialGaugeTarget<>()
-                .setValue(70)
-                .setText("Average");
+    public void testRadialGaugeWithTargets() {
+        AgRadialGaugeTarget<?> target1 =
+                new AgRadialGaugeTarget<>().setValue(70).setText("Average");
 
-        AgRadialGaugeTarget<?> target2 = new AgRadialGaugeTarget<>()
-                .setValue(90)
-                .setText("Maximum");
+        AgRadialGaugeTarget<?> target2 =
+                new AgRadialGaugeTarget<>().setValue(90).setText("Maximum");
 
-        AgRadialGaugeOptions<?> gauge = new AgRadialGaugeOptions<>()
-                .setValue(65)
-                .setTargets(Arrays.asList(target1, target2));
+        AgRadialGaugeOptions<?> gauge =
+                new AgRadialGaugeOptions<>().setValue(65).setTargets(Arrays.asList(target1, target2));
 
         String json = new JavaScriptPart<>().objectAsString(gauge);
 
@@ -100,8 +87,7 @@ public class AgRadialGaugeTest
     }
 
     @Test
-    public void testRadialGaugeRadiusConfiguration()
-    {
+    public void testRadialGaugeRadiusConfiguration() {
         AgRadialGaugeOptions<?> gauge = new AgRadialGaugeOptions<>()
                 .setValue(80)
                 .setOuterRadius(150)
@@ -118,19 +104,13 @@ public class AgRadialGaugeTest
     }
 
     @Test
-    public void testRadialGaugeCompleteConfiguration()
-    {
-        AgRadialGaugeScale<?> scale = new AgRadialGaugeScale<>()
-                .setMin(0)
-                .setMax(100);
+    public void testRadialGaugeCompleteConfiguration() {
+        AgRadialGaugeScale<?> scale = new AgRadialGaugeScale<>().setMin(0).setMax(100);
 
-        AgRadialGaugeBarStyle<?> bar = new AgRadialGaugeBarStyle<>()
-                .setEnabled(true)
-                .setFill("#2b5c95");
+        AgRadialGaugeBarStyle<?> bar =
+                new AgRadialGaugeBarStyle<>().setEnabled(true).setFill("#2b5c95");
 
-        AgRadialGaugeTarget<?> target = new AgRadialGaugeTarget<>()
-                .setValue(75)
-                .setText("Target");
+        AgRadialGaugeTarget<?> target = new AgRadialGaugeTarget<>().setValue(75).setText("Target");
 
         AgRadialGaugeOptions<?> gauge = new AgRadialGaugeOptions<>()
                 .setValue(65)
@@ -159,11 +139,9 @@ public class AgRadialGaugeTest
     }
 
     @Test
-    public void testRadialGaugeNullExclusion()
-    {
+    public void testRadialGaugeNullExclusion() {
         // Test that null values are not serialized (JsonInclude.NON_NULL)
-        AgRadialGaugeOptions<?> gauge = new AgRadialGaugeOptions<>()
-                .setValue(50);
+        AgRadialGaugeOptions<?> gauge = new AgRadialGaugeOptions<>().setValue(50);
         // Don't set optional fields
 
         String json = new JavaScriptPart<>().objectAsString(gauge);
@@ -173,12 +151,9 @@ public class AgRadialGaugeTest
     }
 
     @Test
-    public void testRadialGaugeMinMaxDimensions()
-    {
-        AgRadialGaugeOptions<?> gauge = new AgRadialGaugeOptions<>()
-                .setValue(50)
-                .setMinWidth(200)
-                .setMinHeight(200);
+    public void testRadialGaugeMinMaxDimensions() {
+        AgRadialGaugeOptions<?> gauge =
+                new AgRadialGaugeOptions<>().setValue(50).setMinWidth(200).setMinHeight(200);
 
         String json = new JavaScriptPart<>().objectAsString(gauge);
 
@@ -190,8 +165,7 @@ public class AgRadialGaugeTest
      * Helper to verify that null values are properly excluded from JSON serialization.
      * This ensures JsonInclude.NON_NULL is working correctly.
      */
-    private void assertNoNullFields(String json)
-    {
+    private void assertNoNullFields(String json) {
         // Check common patterns that should NOT appear
         assertTrue(!json.contains(":null"), "JSON should not contain null values: " + json);
         assertTrue(!json.contains("undefined"), "JSON should not contain undefined: " + json);

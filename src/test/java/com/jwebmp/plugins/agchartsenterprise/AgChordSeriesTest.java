@@ -11,29 +11,23 @@ import static org.junit.jupiter.api.Assertions.*;
 /**
  * Test class for AgChordSeriesOptions.
  */
-class AgChordSeriesTest
-{
+class AgChordSeriesTest {
     private AgChordSeriesOptions<?> options;
 
     @BeforeEach
-    void setUp()
-    {
+    void setUp() {
         options = new AgChordSeriesOptions<>();
     }
 
     @Test
-    void testBasicConfiguration()
-    {
+    void testBasicConfiguration() {
         assertNotNull(options);
         assertEquals("chord", options.getType());
     }
 
     @Test
-    void testSourceTargetValueProperties()
-    {
-        options.setSourceKey("source")
-               .setTargetKey("target")
-               .setValueKey("value");
+    void testSourceTargetValueProperties() {
+        options.setSourceKey("source").setTargetKey("target").setValueKey("value");
 
         assertEquals("source", options.getSourceKey());
         assertEquals("target", options.getTargetKey());
@@ -41,11 +35,8 @@ class AgChordSeriesTest
     }
 
     @Test
-    void testDisplayNames()
-    {
-        options.setSourceName("From")
-               .setTargetName("To")
-               .setValueName("Weight");
+    void testDisplayNames() {
+        options.setSourceName("From").setTargetName("To").setValueName("Weight");
 
         assertEquals("From", options.getSourceName());
         assertEquals("To", options.getTargetName());
@@ -53,21 +44,19 @@ class AgChordSeriesTest
     }
 
     @Test
-    void testDataBinding()
-    {
+    void testDataBinding() {
         List<?> mockData = List.of();
         options.setData(mockData);
         assertEquals(mockData, options.getData());
     }
 
     @Test
-    void testRibbonStyling()
-    {
+    void testRibbonStyling() {
         options.setFill("#17becf")
-               .setFillOpacity(0.7)
-               .setStroke("#000000")
-               .setStrokeWidth(1)
-               .setStrokeOpacity(0.5);
+                .setFillOpacity(0.7)
+                .setStroke("#000000")
+                .setStrokeWidth(1)
+                .setStrokeOpacity(0.5);
 
         assertEquals("#17becf", options.getFill());
         assertEquals(0.7, options.getFillOpacity());
@@ -77,12 +66,11 @@ class AgChordSeriesTest
     }
 
     @Test
-    void testNodeStyling()
-    {
+    void testNodeStyling() {
         options.setNodeFill("#bcbd22")
-               .setNodeStroke("#ff7f0e")
-               .setNodeStrokeWidth(2)
-               .setNodeOpacity(0.95);
+                .setNodeStroke("#ff7f0e")
+                .setNodeStrokeWidth(2)
+                .setNodeOpacity(0.95);
 
         assertEquals("#bcbd22", options.getNodeFill());
         assertEquals("#ff7f0e", options.getNodeStroke());
@@ -91,36 +79,34 @@ class AgChordSeriesTest
     }
 
     @Test
-    void testNodePaddingAngle()
-    {
+    void testNodePaddingAngle() {
         options.setNodePaddingAngle(5);
 
         assertEquals(5, options.getNodePaddingAngle());
     }
 
     @Test
-    void testCompleteConfiguration()
-    {
+    void testCompleteConfiguration() {
         options.setType("chord")
-               .setSourceKey("from")
-               .setTargetKey("to")
-               .setValueKey("amount")
-               .setSourceName("Source")
-               .setTargetName("Target")
-               .setValueName("Amount")
-               .setVisible(true)
-               .setShowInLegend(true)
-               .setShowInMiniChart(false)
-               .setFill("#1f77b4")
-               .setFillOpacity(0.8)
-               .setStroke("#333333")
-               .setStrokeWidth(1)
-               .setStrokeOpacity(0.6)
-               .setNodeFill("#2ca02c")
-               .setNodeStroke("#d62728")
-               .setNodeStrokeWidth(2)
-               .setNodeOpacity(1.0)
-               .setNodePaddingAngle(3);
+                .setSourceKey("from")
+                .setTargetKey("to")
+                .setValueKey("amount")
+                .setSourceName("Source")
+                .setTargetName("Target")
+                .setValueName("Amount")
+                .setVisible(true)
+                .setShowInLegend(true)
+                .setShowInMiniChart(false)
+                .setFill("#1f77b4")
+                .setFillOpacity(0.8)
+                .setStroke("#333333")
+                .setStrokeWidth(1)
+                .setStrokeOpacity(0.6)
+                .setNodeFill("#2ca02c")
+                .setNodeStroke("#d62728")
+                .setNodeStrokeWidth(2)
+                .setNodeOpacity(1.0)
+                .setNodePaddingAngle(3);
 
         assertEquals("chord", options.getType());
         assertEquals("from", options.getSourceKey());

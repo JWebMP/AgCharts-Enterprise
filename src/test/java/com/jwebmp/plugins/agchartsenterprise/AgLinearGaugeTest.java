@@ -22,9 +22,7 @@ public class AgLinearGaugeTest {
     public void testSimpleLinearGauge() {
         AgLinearGaugeOptions<?> gauge = new AgLinearGaugeOptions<>()
                 .setValue(80)
-                .setScale(new AgLinearGaugeScale<>()
-                        .setMin(0)
-                        .setMax(100));
+                .setScale(new AgLinearGaugeScale<>().setMin(0).setMax(100));
 
         String json = new JavaScriptPart<>().objectAsString(gauge);
 
@@ -39,8 +37,7 @@ public class AgLinearGaugeTest {
         AgLinearGaugeOptions<?> gauge = new AgLinearGaugeOptions<>()
                 .setDirection("horizontal")
                 .setThickness(100)
-                .setBar(new AgLinearGaugeBarStyle<>()
-                        .setThickness(50))
+                .setBar(new AgLinearGaugeBarStyle<>().setThickness(50))
                 .setLabel(new AgLinearGaugeLabelOptions<>()
                         .setEnabled(true)
                         .setPlacement("inside-start")
@@ -51,8 +48,7 @@ public class AgLinearGaugeTest {
                         .setFills(Arrays.asList(
                                 new AgGaugeColorStop<>().setColor("#00a8ff"),
                                 new AgGaugeColorStop<>().setColor("#9c88ff"),
-                                new AgGaugeColorStop<>().setColor("#e84118")
-                        ))
+                                new AgGaugeColorStop<>().setColor("#e84118")))
                         .setFillMode(AgGaugeFillMode.DISCRETE))
                 .setSegmentation(new AgGaugeSegmentation<>()
                         .setEnabled(true)
@@ -61,10 +57,7 @@ public class AgLinearGaugeTest {
                 .setCornerRadius(99)
                 .setCornerMode(AgGaugeCornerMode.CONTAINER)
                 .setTargets(Collections.singletonList(
-                        new AgLinearGaugeTarget<>()
-                                .setValue(70)
-                                .setText("Average")
-                ));
+                        new AgLinearGaugeTarget<>().setValue(70).setText("Average")));
 
         String json = new JavaScriptPart<>().objectAsString(gauge);
 

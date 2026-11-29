@@ -15,8 +15,7 @@ import java.util.List;
  * Enterprise: Linear Gauge root options.
  */
 @JsonInclude(JsonInclude.Include.NON_NULL)
-public class AgLinearGaugeOptions<J extends AgLinearGaugeOptions<J>> extends JavaScriptPart<J>
-{
+public class AgLinearGaugeOptions<J extends AgLinearGaugeOptions<J>> extends JavaScriptPart<J> {
     private final String type = "linear-gauge";
 
     // Core
@@ -30,8 +29,8 @@ public class AgLinearGaugeOptions<J extends AgLinearGaugeOptions<J>> extends Jav
     private Integer width;
     private Integer height;
     private Integer minHeight; // default 300 at runtime
-    private Integer minWidth;  // default 300 at runtime
-    private Object padding;    // number | {top,right,bottom,left}
+    private Integer minWidth; // default 300 at runtime
+    private Object padding; // number | {top,right,bottom,left}
     private AgChartBackground<?> background;
 
     private AgChartCaptionOptions<?> title;
@@ -63,349 +62,286 @@ public class AgLinearGaugeOptions<J extends AgLinearGaugeOptions<J>> extends Jav
     private Object highlight; // reuse general highlight model if needed
     private Object nodeClickRange; // InteractionRange
 
-    public String getType()
-    {
+    public String getType() {
         return type;
     }
 
-    public Number getValue()
-    {
+    public Number getValue() {
         return value;
     }
 
-    public @org.jspecify.annotations.NonNull J setValue(Number value)
-    {
+    public @org.jspecify.annotations.NonNull J setValue(Number value) {
         this.value = value;
         return (J) this;
     }
 
-    public Object getTheme()
-    {
+    public Object getTheme() {
         return theme;
     }
 
-    public @org.jspecify.annotations.NonNull J setTheme(AgChartTheme<?> theme)
-    {
+    public @org.jspecify.annotations.NonNull J setTheme(AgChartTheme<?> theme) {
         this.theme = theme;
         return (J) this;
     }
 
-    public @org.jspecify.annotations.NonNull J setTheme(String themeName)
-    {
+    public @org.jspecify.annotations.NonNull J setTheme(String themeName) {
         this.theme = themeName;
         return (J) this;
     }
 
-    public @org.jspecify.annotations.NonNull J setTheme(AgChartThemeName themeName)
-    {
+    public @org.jspecify.annotations.NonNull J setTheme(AgChartThemeName themeName) {
         this.theme = themeName != null ? themeName.toString() : null;
         return (J) this;
     }
 
-    public Object getContainer()
-    {
+    public Object getContainer() {
         return container;
     }
 
-    public @org.jspecify.annotations.NonNull J setContainer(Object container)
-    {
+    public @org.jspecify.annotations.NonNull J setContainer(Object container) {
         this.container = container;
         return (J) this;
     }
 
-    public Integer getWidth()
-    {
+    public Integer getWidth() {
         return width;
     }
 
-    public @org.jspecify.annotations.NonNull J setWidth(Integer width)
-    {
+    public @org.jspecify.annotations.NonNull J setWidth(Integer width) {
         this.width = width;
         return (J) this;
     }
 
-    public Integer getHeight()
-    {
+    public Integer getHeight() {
         return height;
     }
 
-    public @org.jspecify.annotations.NonNull J setHeight(Integer height)
-    {
+    public @org.jspecify.annotations.NonNull J setHeight(Integer height) {
         this.height = height;
         return (J) this;
     }
 
-    public Integer getMinHeight()
-    {
+    public Integer getMinHeight() {
         return minHeight;
     }
 
-    public @org.jspecify.annotations.NonNull J setMinHeight(Integer minHeight)
-    {
+    public @org.jspecify.annotations.NonNull J setMinHeight(Integer minHeight) {
         this.minHeight = minHeight;
         return (J) this;
     }
 
-    public Integer getMinWidth()
-    {
+    public Integer getMinWidth() {
         return minWidth;
     }
 
-    public @org.jspecify.annotations.NonNull J setMinWidth(Integer minWidth)
-    {
+    public @org.jspecify.annotations.NonNull J setMinWidth(Integer minWidth) {
         this.minWidth = minWidth;
         return (J) this;
     }
 
-    public Object getPadding()
-    {
+    public Object getPadding() {
         return padding;
     }
 
-    public @org.jspecify.annotations.NonNull J setPadding(Object padding)
-    {
+    public @org.jspecify.annotations.NonNull J setPadding(Object padding) {
         this.padding = padding;
         return (J) this;
     }
 
-    public AgChartBackground<?> getBackground()
-    {
+    public AgChartBackground<?> getBackground() {
         return background;
     }
 
-    public @org.jspecify.annotations.NonNull J setBackground(AgChartBackground<?> background)
-    {
+    public @org.jspecify.annotations.NonNull J setBackground(AgChartBackground<?> background) {
         this.background = background;
         return (J) this;
     }
 
-    public AgChartCaptionOptions<?> getTitle()
-    {
+    public AgChartCaptionOptions<?> getTitle() {
         return title;
     }
 
-    public @org.jspecify.annotations.NonNull J setTitle(AgChartCaptionOptions<?> title)
-    {
+    public @org.jspecify.annotations.NonNull J setTitle(AgChartCaptionOptions<?> title) {
         this.title = title;
         return (J) this;
     }
 
-    public AgChartCaptionOptions<?> getSubtitle()
-    {
+    public AgChartCaptionOptions<?> getSubtitle() {
         return subtitle;
     }
 
-    public @org.jspecify.annotations.NonNull J setSubtitle(AgChartCaptionOptions<?> subtitle)
-    {
+    public @org.jspecify.annotations.NonNull J setSubtitle(AgChartCaptionOptions<?> subtitle) {
         this.subtitle = subtitle;
         return (J) this;
     }
 
-    public AgChartCaptionOptions<?> getFootnote()
-    {
+    public AgChartCaptionOptions<?> getFootnote() {
         return footnote;
     }
 
-    public @org.jspecify.annotations.NonNull J setFootnote(AgChartCaptionOptions<?> footnote)
-    {
+    public @org.jspecify.annotations.NonNull J setFootnote(AgChartCaptionOptions<?> footnote) {
         this.footnote = footnote;
         return (J) this;
     }
 
-    public AgChartTooltipOptions<?> getTooltip()
-    {
+    public AgChartTooltipOptions<?> getTooltip() {
         return tooltip;
     }
 
-    public @org.jspecify.annotations.NonNull J setTooltip(AgChartTooltipOptions<?> tooltip)
-    {
+    public @org.jspecify.annotations.NonNull J setTooltip(AgChartTooltipOptions<?> tooltip) {
         this.tooltip = tooltip;
         return (J) this;
     }
 
-    public Object getAnimation()
-    {
+    public Object getAnimation() {
         return animation;
     }
 
-    public @org.jspecify.annotations.NonNull J setAnimation(Object animation)
-    {
+    public @org.jspecify.annotations.NonNull J setAnimation(Object animation) {
         this.animation = animation;
         return (J) this;
     }
 
-    public Object getContextMenu()
-    {
+    public Object getContextMenu() {
         return contextMenu;
     }
 
-    public @org.jspecify.annotations.NonNull J setContextMenu(Object contextMenu)
-    {
+    public @org.jspecify.annotations.NonNull J setContextMenu(Object contextMenu) {
         this.contextMenu = contextMenu;
         return (J) this;
     }
 
-    public Object getContext()
-    {
+    public Object getContext() {
         return context;
     }
 
-    public @org.jspecify.annotations.NonNull J setContext(Object context)
-    {
+    public @org.jspecify.annotations.NonNull J setContext(Object context) {
         this.context = context;
         return (J) this;
     }
 
-    public AgLocaleOptions<?> getLocale()
-    {
+    public AgLocaleOptions<?> getLocale() {
         return locale;
     }
 
-    public @org.jspecify.annotations.NonNull J setLocale(AgLocaleOptions<?> locale)
-    {
+    public @org.jspecify.annotations.NonNull J setLocale(AgLocaleOptions<?> locale) {
         this.locale = locale;
         return (J) this;
     }
 
-    public Object getListeners()
-    {
+    public Object getListeners() {
         return listeners;
     }
 
-    public @org.jspecify.annotations.NonNull J setListeners(Object listeners)
-    {
+    public @org.jspecify.annotations.NonNull J setListeners(Object listeners) {
         this.listeners = listeners;
         return (J) this;
     }
 
-    public String getDirection()
-    {
+    public String getDirection() {
         return direction;
     }
 
-    public @org.jspecify.annotations.NonNull J setDirection(String direction)
-    {
+    public @org.jspecify.annotations.NonNull J setDirection(String direction) {
         this.direction = direction;
         return (J) this;
     }
 
-    public Integer getThickness()
-    {
+    public Integer getThickness() {
         return thickness;
     }
 
-    public @org.jspecify.annotations.NonNull J setThickness(Integer thickness)
-    {
+    public @org.jspecify.annotations.NonNull J setThickness(Integer thickness) {
         this.thickness = thickness;
         return (J) this;
     }
 
-    public AgGaugeSegmentation<?> getSegmentation()
-    {
+    public AgGaugeSegmentation<?> getSegmentation() {
         return segmentation;
     }
 
-    public @org.jspecify.annotations.NonNull J setSegmentation(AgGaugeSegmentation<?> segmentation)
-    {
+    public @org.jspecify.annotations.NonNull J setSegmentation(AgGaugeSegmentation<?> segmentation) {
         this.segmentation = segmentation;
         return (J) this;
     }
 
-    public Integer getCornerRadius()
-    {
+    public Integer getCornerRadius() {
         return cornerRadius;
     }
 
-    public @org.jspecify.annotations.NonNull J setCornerRadius(Integer cornerRadius)
-    {
+    public @org.jspecify.annotations.NonNull J setCornerRadius(Integer cornerRadius) {
         this.cornerRadius = cornerRadius;
         return (J) this;
     }
 
-    public AgGaugeCornerMode getCornerMode()
-    {
+    public AgGaugeCornerMode getCornerMode() {
         return cornerMode;
     }
 
-    public @org.jspecify.annotations.NonNull J setCornerMode(AgGaugeCornerMode cornerMode)
-    {
+    public @org.jspecify.annotations.NonNull J setCornerMode(AgGaugeCornerMode cornerMode) {
         this.cornerMode = cornerMode;
         return (J) this;
     }
 
-    public AgLinearGaugeScale<?> getScale()
-    {
+    public AgLinearGaugeScale<?> getScale() {
         return scale;
     }
 
-    public @org.jspecify.annotations.NonNull J setScale(AgLinearGaugeScale<?> scale)
-    {
+    public @org.jspecify.annotations.NonNull J setScale(AgLinearGaugeScale<?> scale) {
         this.scale = scale;
         return (J) this;
     }
 
-    public AgLinearGaugeBarStyle<?> getBar()
-    {
+    public AgLinearGaugeBarStyle<?> getBar() {
         return bar;
     }
 
-    public @org.jspecify.annotations.NonNull J setBar(AgLinearGaugeBarStyle<?> bar)
-    {
+    public @org.jspecify.annotations.NonNull J setBar(AgLinearGaugeBarStyle<?> bar) {
         this.bar = bar;
         return (J) this;
     }
 
-    public AgLinearGaugeLabelOptions<?> getLabel()
-    {
+    public AgLinearGaugeLabelOptions<?> getLabel() {
         return label;
     }
 
-    public @org.jspecify.annotations.NonNull J setLabel(AgLinearGaugeLabelOptions<?> label)
-    {
+    public @org.jspecify.annotations.NonNull J setLabel(AgLinearGaugeLabelOptions<?> label) {
         this.label = label;
         return (J) this;
     }
 
-    public List<AgLinearGaugeTarget<?>> getTargets()
-    {
+    public List<AgLinearGaugeTarget<?>> getTargets() {
         return targets;
     }
 
-    public @org.jspecify.annotations.NonNull J setTargets(List<AgLinearGaugeTarget<?>> targets)
-    {
+    public @org.jspecify.annotations.NonNull J setTargets(List<AgLinearGaugeTarget<?>> targets) {
         this.targets = targets;
         return (J) this;
     }
 
-    public String getCursor()
-    {
+    public String getCursor() {
         return cursor;
     }
 
-    public @org.jspecify.annotations.NonNull J setCursor(String cursor)
-    {
+    public @org.jspecify.annotations.NonNull J setCursor(String cursor) {
         this.cursor = cursor;
         return (J) this;
     }
 
-    public Object getHighlight()
-    {
+    public Object getHighlight() {
         return highlight;
     }
 
-    public @org.jspecify.annotations.NonNull J setHighlight(Object highlight)
-    {
+    public @org.jspecify.annotations.NonNull J setHighlight(Object highlight) {
         this.highlight = highlight;
         return (J) this;
     }
 
-    public Object getNodeClickRange()
-    {
+    public Object getNodeClickRange() {
         return nodeClickRange;
     }
 
-    public @org.jspecify.annotations.NonNull J setNodeClickRange(Object nodeClickRange)
-    {
+    public @org.jspecify.annotations.NonNull J setNodeClickRange(Object nodeClickRange) {
         this.nodeClickRange = nodeClickRange;
         return (J) this;
     }

@@ -35,14 +35,13 @@ import java.util.List;
  * @param <J> the CRTP parameter for fluent API chaining
  */
 @JsonInclude(JsonInclude.Include.NON_NULL)
-public class AgCandlestickSeriesOptions<J extends AgCandlestickSeriesOptions<J>> extends AgSeriesBaseOptions<J>
-{
+public class AgCandlestickSeriesOptions<J extends AgCandlestickSeriesOptions<J>> extends AgSeriesBaseOptions<J> {
     // --- Required keys ---
-    private String dateKey;   // Date/time property name
-    private String openKey;   // Open price property name
-    private String closeKey;  // Close price property name
-    private String highKey;   // High price property name (wick top)
-    private String lowKey;    // Low price property name (wick bottom)
+    private String dateKey; // Date/time property name
+    private String openKey; // Open price property name
+    private String closeKey; // Close price property name
+    private String highKey; // High price property name (wick top)
+    private String lowKey; // Low price property name (wick bottom)
 
     // --- Display names ---
     private String dateName;
@@ -52,12 +51,13 @@ public class AgCandlestickSeriesOptions<J extends AgCandlestickSeriesOptions<J>>
     private String lowName;
 
     // --- Colors ---
-    private String upColor;    // Bullish candle color (close >= open)
-    private String downColor;  // Bearish candle color (close < open)
+    private String upColor; // Bullish candle color (close >= open)
+    private String downColor; // Bearish candle color (close < open)
 
     // --- Identity & linkage ---
     @JsonProperty("id")
     private String id;
+
     private Object context;
 
     // --- Data/visibility/misc ---
@@ -70,6 +70,7 @@ public class AgCandlestickSeriesOptions<J extends AgCandlestickSeriesOptions<J>>
 
     // --- Labels & Styling ---
     private AgSeriesLabelOptions<?> label;
+
     @JsonRawValue
     private String itemStyler;
 
@@ -80,8 +81,7 @@ public class AgCandlestickSeriesOptions<J extends AgCandlestickSeriesOptions<J>>
     private Integer strokeWidth;
     private Double strokeOpacity;
 
-    public AgCandlestickSeriesOptions()
-    {
+    public AgCandlestickSeriesOptions() {
         setType("candlestick");
     }
 
@@ -90,8 +90,7 @@ public class AgCandlestickSeriesOptions<J extends AgCandlestickSeriesOptions<J>>
      *
      * @return the date key property name, or null if not set
      */
-    public String getDateKey()
-    {
+    public String getDateKey() {
         return dateKey;
     }
 
@@ -104,8 +103,7 @@ public class AgCandlestickSeriesOptions<J extends AgCandlestickSeriesOptions<J>>
      * @param dateKey the property name for date/time values
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setDateKey(String dateKey)
-    {
+    public @org.jspecify.annotations.NonNull J setDateKey(String dateKey) {
         this.dateKey = dateKey;
         return (J) this;
     }
@@ -115,8 +113,7 @@ public class AgCandlestickSeriesOptions<J extends AgCandlestickSeriesOptions<J>>
      *
      * @return the open key property name, or null if not set
      */
-    public String getOpenKey()
-    {
+    public String getOpenKey() {
         return openKey;
     }
 
@@ -126,8 +123,7 @@ public class AgCandlestickSeriesOptions<J extends AgCandlestickSeriesOptions<J>>
      * @param openKey the property name for opening price values
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setOpenKey(String openKey)
-    {
+    public @org.jspecify.annotations.NonNull J setOpenKey(String openKey) {
         this.openKey = openKey;
         return (J) this;
     }
@@ -137,8 +133,7 @@ public class AgCandlestickSeriesOptions<J extends AgCandlestickSeriesOptions<J>>
      *
      * @return the close key property name, or null if not set
      */
-    public String getCloseKey()
-    {
+    public String getCloseKey() {
         return closeKey;
     }
 
@@ -148,8 +143,7 @@ public class AgCandlestickSeriesOptions<J extends AgCandlestickSeriesOptions<J>>
      * @param closeKey the property name for closing price values
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setCloseKey(String closeKey)
-    {
+    public @org.jspecify.annotations.NonNull J setCloseKey(String closeKey) {
         this.closeKey = closeKey;
         return (J) this;
     }
@@ -159,8 +153,7 @@ public class AgCandlestickSeriesOptions<J extends AgCandlestickSeriesOptions<J>>
      *
      * @return the high key property name, or null if not set
      */
-    public String getHighKey()
-    {
+    public String getHighKey() {
         return highKey;
     }
 
@@ -172,8 +165,7 @@ public class AgCandlestickSeriesOptions<J extends AgCandlestickSeriesOptions<J>>
      * @param highKey the property name for high price values
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setHighKey(String highKey)
-    {
+    public @org.jspecify.annotations.NonNull J setHighKey(String highKey) {
         this.highKey = highKey;
         return (J) this;
     }
@@ -183,8 +175,7 @@ public class AgCandlestickSeriesOptions<J extends AgCandlestickSeriesOptions<J>>
      *
      * @return the low key property name, or null if not set
      */
-    public String getLowKey()
-    {
+    public String getLowKey() {
         return lowKey;
     }
 
@@ -196,8 +187,7 @@ public class AgCandlestickSeriesOptions<J extends AgCandlestickSeriesOptions<J>>
      * @param lowKey the property name for low price values
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setLowKey(String lowKey)
-    {
+    public @org.jspecify.annotations.NonNull J setLowKey(String lowKey) {
         this.lowKey = lowKey;
         return (J) this;
     }
@@ -207,8 +197,7 @@ public class AgCandlestickSeriesOptions<J extends AgCandlestickSeriesOptions<J>>
      *
      * @return the date display name, or null for default
      */
-    public String getDateName()
-    {
+    public String getDateName() {
         return dateName;
     }
 
@@ -218,8 +207,7 @@ public class AgCandlestickSeriesOptions<J extends AgCandlestickSeriesOptions<J>>
      * @param dateName the name to display in tooltips and legend
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setDateName(String dateName)
-    {
+    public @org.jspecify.annotations.NonNull J setDateName(String dateName) {
         this.dateName = dateName;
         return (J) this;
     }
@@ -229,8 +217,7 @@ public class AgCandlestickSeriesOptions<J extends AgCandlestickSeriesOptions<J>>
      *
      * @return the open name, or null for default
      */
-    public String getOpenName()
-    {
+    public String getOpenName() {
         return openName;
     }
 
@@ -240,8 +227,7 @@ public class AgCandlestickSeriesOptions<J extends AgCandlestickSeriesOptions<J>>
      * @param openName the name to display in tooltips
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setOpenName(String openName)
-    {
+    public @org.jspecify.annotations.NonNull J setOpenName(String openName) {
         this.openName = openName;
         return (J) this;
     }
@@ -251,8 +237,7 @@ public class AgCandlestickSeriesOptions<J extends AgCandlestickSeriesOptions<J>>
      *
      * @return the close name, or null for default
      */
-    public String getCloseName()
-    {
+    public String getCloseName() {
         return closeName;
     }
 
@@ -262,8 +247,7 @@ public class AgCandlestickSeriesOptions<J extends AgCandlestickSeriesOptions<J>>
      * @param closeName the name to display in tooltips
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setCloseName(String closeName)
-    {
+    public @org.jspecify.annotations.NonNull J setCloseName(String closeName) {
         this.closeName = closeName;
         return (J) this;
     }
@@ -273,8 +257,7 @@ public class AgCandlestickSeriesOptions<J extends AgCandlestickSeriesOptions<J>>
      *
      * @return the high name, or null for default
      */
-    public String getHighName()
-    {
+    public String getHighName() {
         return highName;
     }
 
@@ -284,8 +267,7 @@ public class AgCandlestickSeriesOptions<J extends AgCandlestickSeriesOptions<J>>
      * @param highName the name to display in tooltips
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setHighName(String highName)
-    {
+    public @org.jspecify.annotations.NonNull J setHighName(String highName) {
         this.highName = highName;
         return (J) this;
     }
@@ -295,8 +277,7 @@ public class AgCandlestickSeriesOptions<J extends AgCandlestickSeriesOptions<J>>
      *
      * @return the low name, or null for default
      */
-    public String getLowName()
-    {
+    public String getLowName() {
         return lowName;
     }
 
@@ -306,8 +287,7 @@ public class AgCandlestickSeriesOptions<J extends AgCandlestickSeriesOptions<J>>
      * @param lowName the name to display in tooltips
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setLowName(String lowName)
-    {
+    public @org.jspecify.annotations.NonNull J setLowName(String lowName) {
         this.lowName = lowName;
         return (J) this;
     }
@@ -317,8 +297,7 @@ public class AgCandlestickSeriesOptions<J extends AgCandlestickSeriesOptions<J>>
      *
      * @return the hex color code or CSS color name, or null for default
      */
-    public String getUpColor()
-    {
+    public String getUpColor() {
         return upColor;
     }
 
@@ -331,8 +310,7 @@ public class AgCandlestickSeriesOptions<J extends AgCandlestickSeriesOptions<J>>
      * @param upColor the hex color code (e.g., "#00AA00") or CSS color name
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setUpColor(String upColor)
-    {
+    public @org.jspecify.annotations.NonNull J setUpColor(String upColor) {
         this.upColor = upColor;
         return (J) this;
     }
@@ -342,8 +320,7 @@ public class AgCandlestickSeriesOptions<J extends AgCandlestickSeriesOptions<J>>
      *
      * @return the hex color code or CSS color name, or null for default
      */
-    public String getDownColor()
-    {
+    public String getDownColor() {
         return downColor;
     }
 
@@ -356,8 +333,7 @@ public class AgCandlestickSeriesOptions<J extends AgCandlestickSeriesOptions<J>>
      * @param downColor the hex color code (e.g., "#CC0000") or CSS color name
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setDownColor(String downColor)
-    {
+    public @org.jspecify.annotations.NonNull J setDownColor(String downColor) {
         this.downColor = downColor;
         return (J) this;
     }
@@ -367,8 +343,7 @@ public class AgCandlestickSeriesOptions<J extends AgCandlestickSeriesOptions<J>>
      *
      * @return the series id, or null if not set
      */
-    public String getId()
-    {
+    public String getId() {
         return id;
     }
 
@@ -378,8 +353,7 @@ public class AgCandlestickSeriesOptions<J extends AgCandlestickSeriesOptions<J>>
      * @param id the unique identifier
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setId(String id)
-    {
+    public @org.jspecify.annotations.NonNull J setId(String id) {
         this.id = id;
         return (J) this;
     }
@@ -389,8 +363,7 @@ public class AgCandlestickSeriesOptions<J extends AgCandlestickSeriesOptions<J>>
      *
      * @return the context object, or null if not set
      */
-    public Object getContext()
-    {
+    public Object getContext() {
         return context;
     }
 
@@ -400,8 +373,7 @@ public class AgCandlestickSeriesOptions<J extends AgCandlestickSeriesOptions<J>>
      * @param context the context object passed to callbacks
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setContext(Object context)
-    {
+    public @org.jspecify.annotations.NonNull J setContext(Object context) {
         this.context = context;
         return (J) this;
     }
@@ -411,8 +383,7 @@ public class AgCandlestickSeriesOptions<J extends AgCandlestickSeriesOptions<J>>
      *
      * @return the array of data objects, or null if not set
      */
-    public List<?> getData()
-    {
+    public List<?> getData() {
         return data;
     }
 
@@ -422,8 +393,7 @@ public class AgCandlestickSeriesOptions<J extends AgCandlestickSeriesOptions<J>>
      * @param data the array of data objects with OHLC properties
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setData(List<?> data)
-    {
+    public @org.jspecify.annotations.NonNull J setData(List<?> data) {
         this.data = data;
         return (J) this;
     }
@@ -433,8 +403,7 @@ public class AgCandlestickSeriesOptions<J extends AgCandlestickSeriesOptions<J>>
      *
      * @return true if visible, false if hidden, or null for default (true)
      */
-    public Boolean getVisible()
-    {
+    public Boolean getVisible() {
         return visible;
     }
 
@@ -444,8 +413,7 @@ public class AgCandlestickSeriesOptions<J extends AgCandlestickSeriesOptions<J>>
      * @param visible true to show, false to hide
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setVisible(Boolean visible)
-    {
+    public @org.jspecify.annotations.NonNull J setVisible(Boolean visible) {
         this.visible = visible;
         return (J) this;
     }
@@ -455,8 +423,7 @@ public class AgCandlestickSeriesOptions<J extends AgCandlestickSeriesOptions<J>>
      *
      * @return the CSS cursor name, or null for default
      */
-    public String getCursor()
-    {
+    public String getCursor() {
         return cursor;
     }
 
@@ -466,8 +433,7 @@ public class AgCandlestickSeriesOptions<J extends AgCandlestickSeriesOptions<J>>
      * @param cursor the CSS cursor name (e.g., "pointer")
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setCursor(String cursor)
-    {
+    public @org.jspecify.annotations.NonNull J setCursor(String cursor) {
         this.cursor = cursor;
         return (J) this;
     }
@@ -477,8 +443,7 @@ public class AgCandlestickSeriesOptions<J extends AgCandlestickSeriesOptions<J>>
      *
      * @return the range as String or Integer, or null for default
      */
-    public Object getNodeClickRange()
-    {
+    public Object getNodeClickRange() {
         return nodeClickRange;
     }
 
@@ -488,8 +453,7 @@ public class AgCandlestickSeriesOptions<J extends AgCandlestickSeriesOptions<J>>
      * @param range the CSS distance (e.g., "5px")
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setNodeClickRange(String range)
-    {
+    public @org.jspecify.annotations.NonNull J setNodeClickRange(String range) {
         this.nodeClickRange = range;
         return (J) this;
     }
@@ -500,8 +464,7 @@ public class AgCandlestickSeriesOptions<J extends AgCandlestickSeriesOptions<J>>
      * @param pixels the distance in pixels
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setNodeClickRange(Integer pixels)
-    {
+    public @org.jspecify.annotations.NonNull J setNodeClickRange(Integer pixels) {
         this.nodeClickRange = pixels;
         return (J) this;
     }
@@ -511,8 +474,7 @@ public class AgCandlestickSeriesOptions<J extends AgCandlestickSeriesOptions<J>>
      *
      * @return the listeners configuration, or null if not set
      */
-    public AgSeriesListeners<?> getListeners()
-    {
+    public AgSeriesListeners<?> getListeners() {
         return listeners;
     }
 
@@ -522,8 +484,7 @@ public class AgCandlestickSeriesOptions<J extends AgCandlestickSeriesOptions<J>>
      * @param listeners the listeners configuration
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setListeners(AgSeriesListeners<?> listeners)
-    {
+    public @org.jspecify.annotations.NonNull J setListeners(AgSeriesListeners<?> listeners) {
         this.listeners = listeners;
         return (J) this;
     }
@@ -533,8 +494,7 @@ public class AgCandlestickSeriesOptions<J extends AgCandlestickSeriesOptions<J>>
      *
      * @return true to show in legend, false to hide, or null for default
      */
-    public Boolean getShowInLegend()
-    {
+    public Boolean getShowInLegend() {
         return showInMiniChart;
     }
 
@@ -544,8 +504,7 @@ public class AgCandlestickSeriesOptions<J extends AgCandlestickSeriesOptions<J>>
      * @param showInLegend true to show in legend, false to hide
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setShowInLegend(Boolean showInLegend)
-    {
+    public @org.jspecify.annotations.NonNull J setShowInLegend(Boolean showInLegend) {
         // Set through parent class if needed; for now store via our field
         return (J) this;
     }
@@ -555,8 +514,7 @@ public class AgCandlestickSeriesOptions<J extends AgCandlestickSeriesOptions<J>>
      *
      * @return true to show in mini chart, false to hide, or null for default
      */
-    public Boolean getShowInMiniChart()
-    {
+    public Boolean getShowInMiniChart() {
         return showInMiniChart;
     }
 
@@ -566,8 +524,7 @@ public class AgCandlestickSeriesOptions<J extends AgCandlestickSeriesOptions<J>>
      * @param showInMiniChart true to include in mini chart, false to exclude
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setShowInMiniChart(Boolean showInMiniChart)
-    {
+    public @org.jspecify.annotations.NonNull J setShowInMiniChart(Boolean showInMiniChart) {
         this.showInMiniChart = showInMiniChart;
         return (J) this;
     }
@@ -577,8 +534,7 @@ public class AgCandlestickSeriesOptions<J extends AgCandlestickSeriesOptions<J>>
      *
      * @return the label configuration, or null if not set
      */
-    public AgSeriesLabelOptions<?> getLabel()
-    {
+    public AgSeriesLabelOptions<?> getLabel() {
         return label;
     }
 
@@ -588,8 +544,7 @@ public class AgCandlestickSeriesOptions<J extends AgCandlestickSeriesOptions<J>>
      * @param label the label configuration
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setLabel(AgSeriesLabelOptions<?> label)
-    {
+    public @org.jspecify.annotations.NonNull J setLabel(AgSeriesLabelOptions<?> label) {
         this.label = label;
         return (J) this;
     }
@@ -599,8 +554,7 @@ public class AgCandlestickSeriesOptions<J extends AgCandlestickSeriesOptions<J>>
      *
      * @return the item styler function, or null if not set
      */
-    public String getItemStyler()
-    {
+    public String getItemStyler() {
         return itemStyler;
     }
 
@@ -612,8 +566,7 @@ public class AgCandlestickSeriesOptions<J extends AgCandlestickSeriesOptions<J>>
      * @param itemStyler the item styler function
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setItemStyler(String itemStyler)
-    {
+    public @org.jspecify.annotations.NonNull J setItemStyler(String itemStyler) {
         this.itemStyler = itemStyler;
         return (J) this;
     }
@@ -623,8 +576,7 @@ public class AgCandlestickSeriesOptions<J extends AgCandlestickSeriesOptions<J>>
      *
      * @return the corner radius in pixels, or null for default
      */
-    public Integer getCornerRadius()
-    {
+    public Integer getCornerRadius() {
         return cornerRadius;
     }
 
@@ -634,8 +586,7 @@ public class AgCandlestickSeriesOptions<J extends AgCandlestickSeriesOptions<J>>
      * @param cornerRadius the radius in pixels
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setCornerRadius(Integer cornerRadius)
-    {
+    public @org.jspecify.annotations.NonNull J setCornerRadius(Integer cornerRadius) {
         this.cornerRadius = cornerRadius;
         return (J) this;
     }
@@ -645,8 +596,7 @@ public class AgCandlestickSeriesOptions<J extends AgCandlestickSeriesOptions<J>>
      *
      * @return the opacity (0..1), or null for default (1)
      */
-    public Double getFillOpacity()
-    {
+    public Double getFillOpacity() {
         return fillOpacity;
     }
 
@@ -656,8 +606,7 @@ public class AgCandlestickSeriesOptions<J extends AgCandlestickSeriesOptions<J>>
      * @param fillOpacity the opacity value (0..1)
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setFillOpacity(Double fillOpacity)
-    {
+    public @org.jspecify.annotations.NonNull J setFillOpacity(Double fillOpacity) {
         this.fillOpacity = fillOpacity;
         return (J) this;
     }
@@ -667,8 +616,7 @@ public class AgCandlestickSeriesOptions<J extends AgCandlestickSeriesOptions<J>>
      *
      * @return the hex color code or CSS color name, or null for default
      */
-    public String getStroke()
-    {
+    public String getStroke() {
         return stroke;
     }
 
@@ -678,8 +626,7 @@ public class AgCandlestickSeriesOptions<J extends AgCandlestickSeriesOptions<J>>
      * @param stroke the hex color code or CSS color name
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setStroke(String stroke)
-    {
+    public @org.jspecify.annotations.NonNull J setStroke(String stroke) {
         this.stroke = stroke;
         return (J) this;
     }
@@ -689,8 +636,7 @@ public class AgCandlestickSeriesOptions<J extends AgCandlestickSeriesOptions<J>>
      *
      * @return the stroke width in pixels, or null for default (1)
      */
-    public Integer getStrokeWidth()
-    {
+    public Integer getStrokeWidth() {
         return strokeWidth;
     }
 
@@ -700,8 +646,7 @@ public class AgCandlestickSeriesOptions<J extends AgCandlestickSeriesOptions<J>>
      * @param strokeWidth the width in pixels
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setStrokeWidth(Integer strokeWidth)
-    {
+    public @org.jspecify.annotations.NonNull J setStrokeWidth(Integer strokeWidth) {
         this.strokeWidth = strokeWidth;
         return (J) this;
     }
@@ -711,8 +656,7 @@ public class AgCandlestickSeriesOptions<J extends AgCandlestickSeriesOptions<J>>
      *
      * @return the opacity (0..1), or null for default (1)
      */
-    public Double getStrokeOpacity()
-    {
+    public Double getStrokeOpacity() {
         return strokeOpacity;
     }
 
@@ -722,8 +666,7 @@ public class AgCandlestickSeriesOptions<J extends AgCandlestickSeriesOptions<J>>
      * @param strokeOpacity the opacity value (0..1)
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setStrokeOpacity(Double strokeOpacity)
-    {
+    public @org.jspecify.annotations.NonNull J setStrokeOpacity(Double strokeOpacity) {
         this.strokeOpacity = strokeOpacity;
         return (J) this;
     }

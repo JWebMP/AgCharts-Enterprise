@@ -12,8 +12,7 @@ import java.util.List;
  *
  * @param <J> the CRTP parameter for fluent API chaining
  */
-public class AgFunnelChart<J extends AgFunnelChart<J>> extends AgChart<J>
-{
+public class AgFunnelChart<J extends AgFunnelChart<J>> extends AgChart<J> {
     private String labelKey;
     private String valueKey;
     private String labelName;
@@ -29,102 +28,86 @@ public class AgFunnelChart<J extends AgFunnelChart<J>> extends AgChart<J>
     private Integer cornerRadius;
     private String orientation;
 
-    public AgFunnelChart(String id)
-    {
+    public AgFunnelChart(String id) {
         super(id);
     }
 
-    public @org.jspecify.annotations.NonNull J setLabelKey(String labelKey)
-    {
+    public @org.jspecify.annotations.NonNull J setLabelKey(String labelKey) {
         this.labelKey = labelKey;
         return (J) this;
     }
 
-    public @org.jspecify.annotations.NonNull J setValueKey(String valueKey)
-    {
+    public @org.jspecify.annotations.NonNull J setValueKey(String valueKey) {
         this.valueKey = valueKey;
         return (J) this;
     }
 
-    public @org.jspecify.annotations.NonNull J setLabelName(String labelName)
-    {
+    public @org.jspecify.annotations.NonNull J setLabelName(String labelName) {
         this.labelName = labelName;
         return (J) this;
     }
 
-    public @org.jspecify.annotations.NonNull J setValueName(String valueName)
-    {
+    public @org.jspecify.annotations.NonNull J setValueName(String valueName) {
         this.valueName = valueName;
         return (J) this;
     }
 
-    public @org.jspecify.annotations.NonNull J setData(List<?> data)
-    {
+    public @org.jspecify.annotations.NonNull J setData(List<?> data) {
         this.data = data;
         return (J) this;
     }
 
-    public @org.jspecify.annotations.NonNull J setVisible(Boolean visible)
-    {
+    public @org.jspecify.annotations.NonNull J setVisible(Boolean visible) {
         this.visible = visible;
         return (J) this;
     }
 
-    public @org.jspecify.annotations.NonNull J setShowInLegend(Boolean showInLegend)
-    {
+    public @org.jspecify.annotations.NonNull J setShowInLegend(Boolean showInLegend) {
         this.showInLegend = showInLegend;
         return (J) this;
     }
 
-    public @org.jspecify.annotations.NonNull J setShowInMiniChart(Boolean showInMiniChart)
-    {
+    public @org.jspecify.annotations.NonNull J setShowInMiniChart(Boolean showInMiniChart) {
         this.showInMiniChart = showInMiniChart;
         return (J) this;
     }
 
-    public @org.jspecify.annotations.NonNull J setFill(String fill)
-    {
+    public @org.jspecify.annotations.NonNull J setFill(String fill) {
         this.fill = fill;
         return (J) this;
     }
 
-    public @org.jspecify.annotations.NonNull J setFillOpacity(Double fillOpacity)
-    {
+    public @org.jspecify.annotations.NonNull J setFillOpacity(Double fillOpacity) {
         this.fillOpacity = fillOpacity;
         return (J) this;
     }
 
-    public @org.jspecify.annotations.NonNull J setStroke(String stroke)
-    {
+    public @org.jspecify.annotations.NonNull J setStroke(String stroke) {
         this.stroke = stroke;
         return (J) this;
     }
 
-    public @org.jspecify.annotations.NonNull J setStrokeWidth(Integer strokeWidth)
-    {
+    public @org.jspecify.annotations.NonNull J setStrokeWidth(Integer strokeWidth) {
         this.strokeWidth = strokeWidth;
         return (J) this;
     }
 
-    public @org.jspecify.annotations.NonNull J setCornerRadius(Integer cornerRadius)
-    {
+    public @org.jspecify.annotations.NonNull J setCornerRadius(Integer cornerRadius) {
         this.cornerRadius = cornerRadius;
         return (J) this;
     }
 
-    public @org.jspecify.annotations.NonNull J setOrientation(String orientation)
-    {
+    public @org.jspecify.annotations.NonNull J setOrientation(String orientation) {
         this.orientation = orientation;
         return (J) this;
     }
 
     @Override
-    public Uni<AgChartOptions<?>> getInitialOptions(com.jwebmp.core.base.ajax.AjaxCall<?> call, com.jwebmp.core.base.ajax.AjaxResponse<?> response)
-    {
+    public Uni<AgChartOptions<?>> getInitialOptions(
+            com.jwebmp.core.base.ajax.AjaxCall<?> call, com.jwebmp.core.base.ajax.AjaxResponse<?> response) {
         return Uni.createFrom().item(() -> {
-            AgFunnelSeriesOptions<?> series = new AgFunnelSeriesOptions<>()
-                    .setLabelKey(labelKey)
-                    .setValueKey(valueKey);
+            AgFunnelSeriesOptions<?> series =
+                    new AgFunnelSeriesOptions<>().setLabelKey(labelKey).setValueKey(valueKey);
 
             if (labelName != null) series.setLabelName(labelName);
             if (valueName != null) series.setValueName(valueName);

@@ -27,13 +27,11 @@ import io.smallrye.mutiny.Uni;
  * </pre>
  * </p>
  */
-public class AgHistogramChart extends AgChart<AgHistogramChart>
-{
+public class AgHistogramChart extends AgChart<AgHistogramChart> {
     private AgHistogramSeriesOptions<?> series;
     private AgFinancialChartOptions<?> options;
 
-    public AgHistogramChart()
-    {
+    public AgHistogramChart() {
         super();
     }
 
@@ -43,8 +41,7 @@ public class AgHistogramChart extends AgChart<AgHistogramChart>
      * @param series the histogram series options
      * @return this instance for method chaining
      */
-    public AgHistogramChart setSeries(AgHistogramSeriesOptions<?> series)
-    {
+    public AgHistogramChart setSeries(AgHistogramSeriesOptions<?> series) {
         this.series = series;
         return this;
     }
@@ -54,8 +51,7 @@ public class AgHistogramChart extends AgChart<AgHistogramChart>
      *
      * @return the series options, or null if not set
      */
-    public AgHistogramSeriesOptions<?> getSeries()
-    {
+    public AgHistogramSeriesOptions<?> getSeries() {
         return series;
     }
 
@@ -65,8 +61,7 @@ public class AgHistogramChart extends AgChart<AgHistogramChart>
      * @param options the chart options
      * @return this instance for method chaining
      */
-    public AgHistogramChart setOptions(AgFinancialChartOptions<?> options)
-    {
+    public AgHistogramChart setOptions(AgFinancialChartOptions<?> options) {
         this.options = options;
         return this;
     }
@@ -76,8 +71,7 @@ public class AgHistogramChart extends AgChart<AgHistogramChart>
      *
      * @return the chart options, or null if not set
      */
-    public AgFinancialChartOptions<?> getOptions()
-    {
+    public AgFinancialChartOptions<?> getOptions() {
         return options;
     }
 
@@ -87,14 +81,14 @@ public class AgHistogramChart extends AgChart<AgHistogramChart>
      * @return a Uni emitting the configured AgChartOptions for this histogram chart
      */
     @Override
-    public Uni<AgChartOptions<?>> getInitialOptions(com.jwebmp.core.base.ajax.AjaxCall<?> call, com.jwebmp.core.base.ajax.AjaxResponse<?> response)
-    {
+    public Uni<AgChartOptions<?>> getInitialOptions(
+            com.jwebmp.core.base.ajax.AjaxCall<?> call, com.jwebmp.core.base.ajax.AjaxResponse<?> response) {
         return Uni.createFrom().item(() -> {
             AgChartOptions<?> opts = new AgChartOptions<>();
 
             if (series != null) {
-                java.util.List<com.jwebmp.plugins.agcharts.options.series.AgSeriesBaseOptions<?>> seriesList = 
-                    new java.util.ArrayList<>();
+                java.util.List<com.jwebmp.plugins.agcharts.options.series.AgSeriesBaseOptions<?>> seriesList =
+                        new java.util.ArrayList<>();
                 seriesList.add(series);
                 opts.setSeries(seriesList);
             }

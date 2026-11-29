@@ -9,15 +9,12 @@ import java.util.List;
 import static org.junit.jupiter.api.Assertions.*;
 
 @DisplayName("Radar Area Series Tests")
-class AgRadarAreaSeriesTest
-{
+class AgRadarAreaSeriesTest {
     @Test
     @DisplayName("Should create radar area series with basic configuration")
-    void testBasicConfiguration()
-    {
-        AgRadarAreaSeriesOptions<?> series = new AgRadarAreaSeriesOptions<>()
-                .setAngleKey("category")
-                .setRadiusKey("value");
+    void testBasicConfiguration() {
+        AgRadarAreaSeriesOptions<?> series =
+                new AgRadarAreaSeriesOptions<>().setAngleKey("category").setRadiusKey("value");
 
         assertEquals("radar-area", series.getType());
         assertEquals("category", series.getAngleKey());
@@ -26,8 +23,7 @@ class AgRadarAreaSeriesTest
 
     @Test
     @DisplayName("Should configure radar area series with display names")
-    void testDisplayNames()
-    {
+    void testDisplayNames() {
         AgRadarAreaSeriesOptions<?> series = new AgRadarAreaSeriesOptions<>()
                 .setAngleKey("category")
                 .setRadiusKey("value")
@@ -40,12 +36,16 @@ class AgRadarAreaSeriesTest
 
     @Test
     @DisplayName("Should configure radar area series with data")
-    void testDataConfiguration()
-    {
+    void testDataConfiguration() {
         List<?> testData = List.of(
-                new Object() { public String category = "A"; public double value = 10; },
-                new Object() { public String category = "B"; public double value = 20; }
-        );
+                new Object() {
+                    public String category = "A";
+                    public double value = 10;
+                },
+                new Object() {
+                    public String category = "B";
+                    public double value = 20;
+                });
 
         AgRadarAreaSeriesOptions<?> series = new AgRadarAreaSeriesOptions<>()
                 .setAngleKey("category")
@@ -58,8 +58,7 @@ class AgRadarAreaSeriesTest
 
     @Test
     @DisplayName("Should configure radar area series with fill styling")
-    void testFillStyleConfiguration()
-    {
+    void testFillStyleConfiguration() {
         AgRadarAreaSeriesOptions<?> series = new AgRadarAreaSeriesOptions<>()
                 .setAngleKey("category")
                 .setRadiusKey("value")
@@ -72,8 +71,7 @@ class AgRadarAreaSeriesTest
 
     @Test
     @DisplayName("Should configure radar area series with outline styling")
-    void testOutlineStyleConfiguration()
-    {
+    void testOutlineStyleConfiguration() {
         AgRadarAreaSeriesOptions<?> series = new AgRadarAreaSeriesOptions<>()
                 .setAngleKey("category")
                 .setRadiusKey("value")
@@ -92,8 +90,7 @@ class AgRadarAreaSeriesTest
 
     @Test
     @DisplayName("Should configure radar area series with marker styling")
-    void testMarkerStyleConfiguration()
-    {
+    void testMarkerStyleConfiguration() {
         AgRadarAreaSeriesOptions<?> series = new AgRadarAreaSeriesOptions<>()
                 .setAngleKey("category")
                 .setRadiusKey("value")
@@ -108,8 +105,7 @@ class AgRadarAreaSeriesTest
 
     @Test
     @DisplayName("Should configure radar area series visibility and display options")
-    void testVisibilityConfiguration()
-    {
+    void testVisibilityConfiguration() {
         AgRadarAreaSeriesOptions<?> series = new AgRadarAreaSeriesOptions<>()
                 .setAngleKey("category")
                 .setRadiusKey("value")
@@ -124,8 +120,7 @@ class AgRadarAreaSeriesTest
 
     @Test
     @DisplayName("Should handle null values in radar area series configuration")
-    void testNullExclusion()
-    {
+    void testNullExclusion() {
         AgRadarAreaSeriesOptions<?> series = new AgRadarAreaSeriesOptions<>()
                 .setAngleKey("category")
                 .setRadiusKey("value")
@@ -140,8 +135,7 @@ class AgRadarAreaSeriesTest
 
     @Test
     @DisplayName("Should support complete radar area series configuration with all properties")
-    void testCompleteConfiguration()
-    {
+    void testCompleteConfiguration() {
         List<?> testData = List.of(new Object());
 
         AgRadarAreaSeriesOptions<?> series = new AgRadarAreaSeriesOptions<>()

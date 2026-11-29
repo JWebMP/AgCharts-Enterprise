@@ -13,21 +13,19 @@ import com.fasterxml.jackson.annotation.JsonInclude;
  * @param <J> the CRTP parameter for fluent API chaining
  */
 @JsonInclude(JsonInclude.Include.NON_NULL)
-public class AgCandlestickSeriesItem<J extends AgCandlestickSeriesItem<J>>
-{
-    private String fill;           // Candlestick body fill color
-    private Double fillOpacity;    // Fill transparency (0..1)
-    private String stroke;         // Wick and border stroke color
-    private Integer strokeWidth;   // Wick/border stroke width (px)
-    private Double strokeOpacity;  // Stroke transparency (0..1)
+public class AgCandlestickSeriesItem<J extends AgCandlestickSeriesItem<J>> {
+    private String fill; // Candlestick body fill color
+    private Double fillOpacity; // Fill transparency (0..1)
+    private String stroke; // Wick and border stroke color
+    private Integer strokeWidth; // Wick/border stroke width (px)
+    private Double strokeOpacity; // Stroke transparency (0..1)
 
     /**
      * Gets the fill color for the candlestick body.
      *
      * @return the hex color code or CSS color name, or null for default
      */
-    public String getFill()
-    {
+    public String getFill() {
         return fill;
     }
 
@@ -37,8 +35,7 @@ public class AgCandlestickSeriesItem<J extends AgCandlestickSeriesItem<J>>
      * @param fill the hex color code (e.g., "#FF5733") or CSS color name
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setFill(String fill)
-    {
+    public @org.jspecify.annotations.NonNull J setFill(String fill) {
         this.fill = fill;
         return (J) this;
     }
@@ -48,8 +45,7 @@ public class AgCandlestickSeriesItem<J extends AgCandlestickSeriesItem<J>>
      *
      * @return the opacity value between 0 (fully transparent) and 1 (fully opaque), or null for default (1)
      */
-    public Double getFillOpacity()
-    {
+    public Double getFillOpacity() {
         return fillOpacity;
     }
 
@@ -59,8 +55,7 @@ public class AgCandlestickSeriesItem<J extends AgCandlestickSeriesItem<J>>
      * @param fillOpacity the opacity value between 0 (fully transparent) and 1 (fully opaque)
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setFillOpacity(Double fillOpacity)
-    {
+    public @org.jspecify.annotations.NonNull J setFillOpacity(Double fillOpacity) {
         this.fillOpacity = fillOpacity;
         return (J) this;
     }
@@ -70,8 +65,7 @@ public class AgCandlestickSeriesItem<J extends AgCandlestickSeriesItem<J>>
      *
      * @return the hex color code or CSS color name, or null for default
      */
-    public String getStroke()
-    {
+    public String getStroke() {
         return stroke;
     }
 
@@ -81,8 +75,7 @@ public class AgCandlestickSeriesItem<J extends AgCandlestickSeriesItem<J>>
      * @param stroke the hex color code (e.g., "#333333") or CSS color name
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setStroke(String stroke)
-    {
+    public @org.jspecify.annotations.NonNull J setStroke(String stroke) {
         this.stroke = stroke;
         return (J) this;
     }
@@ -92,8 +85,7 @@ public class AgCandlestickSeriesItem<J extends AgCandlestickSeriesItem<J>>
      *
      * @return the stroke width in pixels, or null for default (1)
      */
-    public Integer getStrokeWidth()
-    {
+    public Integer getStrokeWidth() {
         return strokeWidth;
     }
 
@@ -103,8 +95,7 @@ public class AgCandlestickSeriesItem<J extends AgCandlestickSeriesItem<J>>
      * @param strokeWidth the stroke width in pixels
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setStrokeWidth(Integer strokeWidth)
-    {
+    public @org.jspecify.annotations.NonNull J setStrokeWidth(Integer strokeWidth) {
         this.strokeWidth = strokeWidth;
         return (J) this;
     }
@@ -114,8 +105,7 @@ public class AgCandlestickSeriesItem<J extends AgCandlestickSeriesItem<J>>
      *
      * @return the opacity value between 0 (fully transparent) and 1 (fully opaque), or null for default (1)
      */
-    public Double getStrokeOpacity()
-    {
+    public Double getStrokeOpacity() {
         return strokeOpacity;
     }
 
@@ -125,8 +115,7 @@ public class AgCandlestickSeriesItem<J extends AgCandlestickSeriesItem<J>>
      * @param strokeOpacity the opacity value between 0 (fully transparent) and 1 (fully opaque)
      * @return this instance for method chaining
      */
-    public @org.jspecify.annotations.NonNull J setStrokeOpacity(Double strokeOpacity)
-    {
+    public @org.jspecify.annotations.NonNull J setStrokeOpacity(Double strokeOpacity) {
         this.strokeOpacity = strokeOpacity;
         return (J) this;
     }

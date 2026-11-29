@@ -17,11 +17,9 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  * Verifies that range area series serialize correctly to JSON with min-max range data,
  * including opacity and styling customizations for area visualization.
  */
-public class AgRangeAreaSeriesTest
-{
+public class AgRangeAreaSeriesTest {
     @Test
-    public void testRangeAreaBasicConfiguration()
-    {
+    public void testRangeAreaBasicConfiguration() {
         AgRangeAreaSeriesOptions<?> series = new AgRangeAreaSeriesOptions<>()
                 .setxKey("date")
                 .setyLowKey("low")
@@ -36,13 +34,12 @@ public class AgRangeAreaSeriesTest
     }
 
     @Test
-    public void testRangeAreaWithColors()
-    {
+    public void testRangeAreaWithColors() {
         AgRangeAreaSeriesOptions<?> series = new AgRangeAreaSeriesOptions<>()
                 .setxKey("date")
                 .setyLowKey("low")
                 .setyHighKey("high")
-                .setFill("#FF6B6B")     // Red fill for confidence band
+                .setFill("#FF6B6B") // Red fill for confidence band
                 .setStroke("#CC0000"); // Dark red outline
 
         String json = new JavaScriptPart<>().objectAsString(series);
@@ -52,8 +49,7 @@ public class AgRangeAreaSeriesTest
     }
 
     @Test
-    public void testRangeAreaWithData()
-    {
+    public void testRangeAreaWithData() {
         List<Map<String, Object>> data = new ArrayList<>();
         Map<String, Object> point1 = new HashMap<>();
         point1.put("date", "2025-01-01");
@@ -82,8 +78,7 @@ public class AgRangeAreaSeriesTest
     }
 
     @Test
-    public void testRangeAreaWithDisplayNames()
-    {
+    public void testRangeAreaWithDisplayNames() {
         AgRangeAreaSeriesOptions<?> series = new AgRangeAreaSeriesOptions<>()
                 .setxKey("date")
                 .setyLowKey("low")
@@ -95,18 +90,20 @@ public class AgRangeAreaSeriesTest
         String json = new JavaScriptPart<>().objectAsString(series);
 
         assertTrue(json.contains("\"xName\":\"Date\"") || json.contains("\"x-name\":\"Date\""), json);
-        assertTrue(json.contains("\"yLowName\":\"Lower Bound\"") || json.contains("\"y-low-name\":\"Lower Bound\""), json);
-        assertTrue(json.contains("\"yHighName\":\"Upper Bound\"") || json.contains("\"y-high-name\":\"Upper Bound\""), json);
+        assertTrue(
+                json.contains("\"yLowName\":\"Lower Bound\"") || json.contains("\"y-low-name\":\"Lower Bound\""), json);
+        assertTrue(
+                json.contains("\"yHighName\":\"Upper Bound\"") || json.contains("\"y-high-name\":\"Upper Bound\""),
+                json);
     }
 
     @Test
-    public void testRangeAreaWithStyling()
-    {
+    public void testRangeAreaWithStyling() {
         AgRangeAreaSeriesOptions<?> series = new AgRangeAreaSeriesOptions<>()
                 .setxKey("date")
                 .setyLowKey("low")
                 .setyHighKey("high")
-                .setFillOpacity(0.3)  // Transparent area for confidence band
+                .setFillOpacity(0.3) // Transparent area for confidence band
                 .setStroke("#CC0000")
                 .setStrokeWidth(2)
                 .setStrokeOpacity(1.0);
@@ -120,8 +117,7 @@ public class AgRangeAreaSeriesTest
     }
 
     @Test
-    public void testRangeAreaNullExclusion()
-    {
+    public void testRangeAreaNullExclusion() {
         // Test that null values are not serialized (JsonInclude.NON_NULL)
         AgRangeAreaSeriesOptions<?> series = new AgRangeAreaSeriesOptions<>()
                 .setxKey("date")
@@ -136,8 +132,7 @@ public class AgRangeAreaSeriesTest
     }
 
     @Test
-    public void testRangeAreaCompleteConfiguration()
-    {
+    public void testRangeAreaCompleteConfiguration() {
         List<Map<String, Object>> data = new ArrayList<>();
         Map<String, Object> point = new HashMap<>();
         point.put("date", "2025-01-01");
@@ -178,8 +173,7 @@ public class AgRangeAreaSeriesTest
     /**
      * Helper to verify that null values are properly excluded from JSON serialization.
      */
-    private void assertNoNullFields(String json)
-    {
+    private void assertNoNullFields(String json) {
         assertTrue(!json.contains(":null"), "JSON should not contain null values: " + json);
         assertTrue(!json.contains("undefined"), "JSON should not contain undefined: " + json);
     }
