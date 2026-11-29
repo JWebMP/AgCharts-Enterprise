@@ -20,14 +20,14 @@ graph TD
 
     subgraph External
         AGChartsNpm[ag-charts-enterprise package]
-        GuicedEE[GuicedEE injection and WebSocket stack]
+        Guiced[Guiced injection and WebSocket stack]
     end
 
     Developer[App developer] --> ServerModule
     ServerModule --> ClientRuntime
     ClientRuntime --> AGChartsNpm
     ClientRuntime -->|WebSocket options| ServerModule
-    ServerModule --> GuicedEE
+    ServerModule --> Guiced
 ```
 
 Notes

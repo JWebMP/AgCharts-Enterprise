@@ -5,7 +5,7 @@ Grounded in `src/main/java/module-info.java` and service registrations under `sr
 ```mermaid
 graph TD
     Developer[App Developer] --> HostApp[JWebMP app with AgCharts Enterprise]
-    HostApp --> GuicedEE[GuicedEE injection runtime]
+    HostApp --> Guiced[Guiced injection runtime]
     HostApp --> JWebMP[JWebMP Core and Angular bridge]
     HostApp --> AGChartsJS[ag-charts-enterprise NPM runtime]
     Browser[Browser with Angular client] --> HostApp
