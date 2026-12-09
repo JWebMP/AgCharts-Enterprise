@@ -5,6 +5,7 @@ import com.jwebmp.plugins.agchartsenterprise.implementations.AgChartsEnterpriseM
 
 module com.jwebmp.plugins.agchartsenterprise {
     exports com.jwebmp.plugins.agchartsenterprise;
+    exports com.jwebmp.plugins.agchartsenterprise.options;
     exports com.jwebmp.plugins.agchartsenterprise.options.gauge;
     exports com.jwebmp.plugins.agchartsenterprise.options.axes;
     exports com.jwebmp.plugins.agchartsenterprise.options.series;
@@ -23,6 +24,10 @@ module com.jwebmp.plugins.agchartsenterprise {
             AgChartsEnterpriseModuleScanInclusion;
 
     opens com.jwebmp.plugins.agchartsenterprise to
+            com.google.guice,
+            tools.jackson.databind,
+            com.jwebmp.core;
+    opens com.jwebmp.plugins.agchartsenterprise.options to
             com.google.guice,
             tools.jackson.databind,
             com.jwebmp.core;

@@ -27,13 +27,28 @@ import io.smallrye.mutiny.Uni;
  *   .setData(waterfallData);
  * </pre>
  * </p>
+ *
+ * @param <J> the self-referencing generic type
  */
-public class AgWaterfallChart extends AgChart<AgWaterfallChart> {
+public class AgWaterfallChart<J extends AgWaterfallChart<J>> extends AgChart<J> {
     private AgWaterfallSeriesOptions<?> series;
     private AgFinancialChartOptions<?> options;
 
+    /**
+     * Creates the chart with the default component id <code>agWaterfallChart</code>.
+     */
     public AgWaterfallChart() {
-        super();
+        this("agWaterfallChart");
+    }
+
+    /**
+     * Creates the chart with an explicit component id. The id names the websocket listeners that deliver the
+     * options to the rendered <code>ag-charts</code> element, so it must be unique per chart on a page.
+     *
+     * @param id the component id
+     */
+    public AgWaterfallChart(String id) {
+        super(id);
     }
 
     /**
@@ -42,9 +57,9 @@ public class AgWaterfallChart extends AgChart<AgWaterfallChart> {
      * @param series the waterfall series options
      * @return this instance for method chaining
      */
-    public AgWaterfallChart setSeries(AgWaterfallSeriesOptions<?> series) {
+    public @org.jspecify.annotations.NonNull J setSeries(AgWaterfallSeriesOptions<?> series) {
         this.series = series;
-        return this;
+        return (J) this;
     }
 
     /**
@@ -62,9 +77,9 @@ public class AgWaterfallChart extends AgChart<AgWaterfallChart> {
      * @param options the chart options
      * @return this instance for method chaining
      */
-    public AgWaterfallChart setOptions(AgFinancialChartOptions<?> options) {
+    public @org.jspecify.annotations.NonNull J setOptions(AgFinancialChartOptions<?> options) {
         this.options = options;
-        return this;
+        return (J) this;
     }
 
     /**

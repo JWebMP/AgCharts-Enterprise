@@ -9,15 +9,15 @@
 ![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript)
 
 <!-- Tech icons row -->
-![AG Charts Enterprise](https://img.shields.io/badge/AG_Charts_Enterprise-13.1.0-0084FF)
+![AG Charts Enterprise](https://img.shields.io/badge/AG_Charts_Enterprise-14.3.0-0084FF)
 ![JWebMP](https://img.shields.io/badge/JWebMP-2.0-0A7)
 ![License Required](https://img.shields.io/badge/License-Required-red)
 
 Enterprise charting extension for JWebMP adding advanced chart types, specialized visualizations, and financial charts. Extends the community AG Charts plugin with gauges, heatmaps, polar charts, hierarchical visualizations, and financial instruments.
 
-Built on [AG Charts Enterprise 13.1.0](https://charts.ag-grid.com/javascript/license/) · [Angular 21](https://angular.dev/) · [JWebMP AG Charts](../agcharts/) · JPMS module `com.jwebmp.plugins.agchartsenterprise` · Java 25+
+Built on [AG Charts Enterprise 14.3.0](https://charts.ag-grid.com/javascript/license/) · [Angular 22](https://angular.dev/) · [JWebMP AG Charts](../agcharts/) · JPMS module `com.jwebmp.plugins.agchartsenterprise` · Java 25+
 
-**Version: 13.1.0** — Enterprise-only chart types with CRTP fluent API and Angular 21 integration.
+**Version: 14.3.0** — Enterprise-only chart types with CRTP fluent API and Angular 22 integration.
 
 ## 📦 Installation
 
@@ -59,7 +59,7 @@ The plugin automatically includes AG Charts Enterprise dependencies:
 ```json
 {
   "dependencies": {
-    "ag-charts-enterprise": "^13.1.0"
+    "ag-charts-enterprise": "^14.3.0"
   }
 }
 ```
@@ -78,7 +78,7 @@ The plugin automatically includes AG Charts Enterprise dependencies:
 ### Core Features
 
 - **CRTP Fluent Builders** — Type-safe, self-referencing fluent API for all enterprise options
-- **Angular 21 Integration** — Seamless integration via JWebMP component annotations
+- **Angular 22 Integration** — Seamless integration via JWebMP component annotations
 - **TypeScript Generation** — Automatic type generation from Java models
 - **Reactive Data Binding** — Real-time chart updates with Angular observables
 - **Server-Side Configuration** — Define charts in Java with client-side rendering
@@ -252,4 +252,4 @@ com.jwebmp.plugins.agchartsenterprise
 
 **JWebMP AG Charts Enterprise** — Advanced charting for enterprise Java applications.
 
-Built with ❤️ using Java 25+, AG Charts Enterprise 13.1.0, Angular 21, and JPMS.
+Built with ❤️ using Java 25+, AG Charts Enterprise 14.3.0, Angular 22, and JPMS.

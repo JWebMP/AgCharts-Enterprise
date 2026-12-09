@@ -12,7 +12,7 @@ import lombok.Setter;
         pluginName = "AG Charts Enterprise",
         pluginUniqueName = "ag-charts-enterprise",
         pluginDescription = "AG Charts Enterprise extension for JWebMP providing advanced chart types and features.",
-        pluginVersion = "13.0.0",
+        pluginVersion = "14.3.0",
         pluginCategories = "charts, graphing, data-viz, enterprise",
         pluginSubtitle = "Enterprise features for AG Charts",
         pluginSourceUrl = "https://www.ag-grid.com/charts/",
@@ -25,9 +25,9 @@ import lombok.Setter;
         pluginGroupId = "com.jwebmp.plugins",
         pluginArtifactId = "agcharts-enterprise",
         pluginModuleName = "com.jwebmp.plugins.agchartsenterprise",
-        pluginLastUpdatedDate = "2025-09-23",
+        pluginLastUpdatedDate = "2026-12-09",
         pluginStatus = PluginStatus.Released)
-@TsDependency(value = "ag-charts-enterprise", version = "^13.0.0")
+@TsDependency(value = "ag-charts-enterprise", version = "^14.3.0")
 @com.jwebmp.core.base.angular.client.annotations.boot.NgBootImportReference(
         value = "AgChartsEnterpriseModule",
         reference = "ag-charts-enterprise")

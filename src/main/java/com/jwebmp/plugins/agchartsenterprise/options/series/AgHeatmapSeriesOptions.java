@@ -1,5 +1,6 @@
 package com.jwebmp.plugins.agchartsenterprise.options.series;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.jwebmp.plugins.agcharts.options.series.AgSeriesBaseOptions;
@@ -10,7 +11,9 @@ import java.util.List;
 /**
  * Heatmap Series options for AG Charts Enterprise.
  * <p>
- * Maps the Heatmap API: xKey, yKey, colorKey, colorRange and related label/legend options.
+ * Maps the Heatmap API: xKey, yKey, colorKey, colorScale and related label/legend options. AG Charts 14 replaced
+ * the <code>colorRange</code> array with <code>colorScale</code>; {@link #setColorRange(List)} remains as a
+ * convenience that fills the colour scale.
  */
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public class AgHeatmapSeriesOptions<J extends AgHeatmapSeriesOptions<J>> extends AgSeriesBaseOptions<J> {
@@ -25,7 +28,10 @@ public class AgHeatmapSeriesOptions<J extends AgHeatmapSeriesOptions<J>> extends
     private String colorName;
 
     // Colours
-    private List<String> colorRange; // >= 2 colours
+    @JsonIgnore
+    private List<String> colorRange; // legacy convenience, folded into colorScale.fills
+
+    private AgColorScale<?> colorScale;
 
     // Identity & linkage
     @JsonProperty("id")
@@ -113,12 +119,61 @@ public class AgHeatmapSeriesOptions<J extends AgHeatmapSeriesOptions<J>> extends
         return (J) this;
     }
 
+    /**
+     * Returns the colours last given to {@link #setColorRange(List)}.
+     *
+     * @return the legacy colour list, or null
+     * @deprecated <code>colorRange</code> was removed in AG Charts 14; use {@link #getColorScale()}
+     */
+    @Deprecated
     public List<String> getColorRange() {
         return colorRange;
     }
 
+    /**
+     * Sets the heatmap colours by populating <code>colorScale.fills</code> (AG Charts 14 removed
+     * <code>colorRange</code>); the colours are distributed automatically across the data domain. Passing
+     * null or an empty list clears the fills.
+     *
+     * @param colorRange two or more CSS colours
+     * @return this object
+     * @deprecated use {@link #setColorScale(AgColorScale)}
+     */
+    @Deprecated
     public @org.jspecify.annotations.NonNull J setColorRange(List<String> colorRange) {
         this.colorRange = colorRange;
+        if (colorRange == null || colorRange.isEmpty()) {
+            if (colorScale != null) {
+                colorScale.setFills(null);
+            }
+        } else {
+            if (colorScale == null) {
+                colorScale = new AgColorScale<>();
+            }
+            colorScale.setFills(null);
+            colorRange.forEach(colorScale::addFill);
+        }
+        return (J) this;
+    }
+
+    /**
+     * Returns the colour scale configuration.
+     *
+     * @return the colour scale, or null when unset
+     */
+    public AgColorScale<?> getColorScale() {
+        return colorScale;
+    }
+
+    /**
+     * Sets the colour scale (fills, domain, mode and missing-data fill) used to colour cells by
+     * <code>colorKey</code>.
+     *
+     * @param colorScale the colour scale
+     * @return this object
+     */
+    public @org.jspecify.annotations.NonNull J setColorScale(AgColorScale<?> colorScale) {
+        this.colorScale = colorScale;
         return (J) this;
     }
 

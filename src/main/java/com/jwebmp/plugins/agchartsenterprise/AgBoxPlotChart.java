@@ -29,13 +29,28 @@ import io.smallrye.mutiny.Uni;
  *   .setData(distributionData);
  * </pre>
  * </p>
+ *
+ * @param <J> the self-referencing generic type
  */
-public class AgBoxPlotChart extends AgChart<AgBoxPlotChart> {
+public class AgBoxPlotChart<J extends AgBoxPlotChart<J>> extends AgChart<J> {
     private AgBoxPlotSeriesOptions<?> series;
     private AgFinancialChartOptions<?> options;
 
+    /**
+     * Creates the chart with the default component id <code>agBoxPlotChart</code>.
+     */
     public AgBoxPlotChart() {
-        super();
+        this("agBoxPlotChart");
+    }
+
+    /**
+     * Creates the chart with an explicit component id. The id names the websocket listeners that deliver the
+     * options to the rendered <code>ag-charts</code> element, so it must be unique per chart on a page.
+     *
+     * @param id the component id
+     */
+    public AgBoxPlotChart(String id) {
+        super(id);
     }
 
     /**
@@ -44,9 +59,9 @@ public class AgBoxPlotChart extends AgChart<AgBoxPlotChart> {
      * @param series the box plot series options
      * @return this instance for method chaining
      */
-    public AgBoxPlotChart setSeries(AgBoxPlotSeriesOptions<?> series) {
+    public @org.jspecify.annotations.NonNull J setSeries(AgBoxPlotSeriesOptions<?> series) {
         this.series = series;
-        return this;
+        return (J) this;
     }
 
     /**
@@ -64,9 +79,9 @@ public class AgBoxPlotChart extends AgChart<AgBoxPlotChart> {
      * @param options the chart options
      * @return this instance for method chaining
      */
-    public AgBoxPlotChart setOptions(AgFinancialChartOptions<?> options) {
+    public @org.jspecify.annotations.NonNull J setOptions(AgFinancialChartOptions<?> options) {
         this.options = options;
-        return this;
+        return (J) this;
     }
 
     /**

@@ -26,13 +26,28 @@ import io.smallrye.mutiny.Uni;
  *   .setData(rangeData);
  * </pre>
  * </p>
+ *
+ * @param <J> the self-referencing generic type
  */
-public class AgRangeAreaChart extends AgChart<AgRangeAreaChart> {
+public class AgRangeAreaChart<J extends AgRangeAreaChart<J>> extends AgChart<J> {
     private AgRangeAreaSeriesOptions<?> series;
     private AgFinancialChartOptions<?> options;
 
+    /**
+     * Creates the chart with the default component id <code>agRangeAreaChart</code>.
+     */
     public AgRangeAreaChart() {
-        super();
+        this("agRangeAreaChart");
+    }
+
+    /**
+     * Creates the chart with an explicit component id. The id names the websocket listeners that deliver the
+     * options to the rendered <code>ag-charts</code> element, so it must be unique per chart on a page.
+     *
+     * @param id the component id
+     */
+    public AgRangeAreaChart(String id) {
+        super(id);
     }
 
     /**
@@ -41,9 +56,9 @@ public class AgRangeAreaChart extends AgChart<AgRangeAreaChart> {
      * @param series the range area series options
      * @return this instance for method chaining
      */
-    public AgRangeAreaChart setSeries(AgRangeAreaSeriesOptions<?> series) {
+    public @org.jspecify.annotations.NonNull J setSeries(AgRangeAreaSeriesOptions<?> series) {
         this.series = series;
-        return this;
+        return (J) this;
     }
 
     /**
@@ -61,9 +76,9 @@ public class AgRangeAreaChart extends AgChart<AgRangeAreaChart> {
      * @param options the chart options
      * @return this instance for method chaining
      */
-    public AgRangeAreaChart setOptions(AgFinancialChartOptions<?> options) {
+    public @org.jspecify.annotations.NonNull J setOptions(AgFinancialChartOptions<?> options) {
         this.options = options;
-        return this;
+        return (J) this;
     }
 
     /**

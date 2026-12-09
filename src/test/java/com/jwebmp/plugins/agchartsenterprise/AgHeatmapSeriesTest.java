@@ -13,6 +13,7 @@ import org.junit.jupiter.api.Test;
 import java.util.Arrays;
 import java.util.Collections;
 
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 public class AgHeatmapSeriesTest {
@@ -51,10 +52,9 @@ public class AgHeatmapSeriesTest {
         assertTrue(json.contains("\"yKey\":\"year\"") || json.contains("\"y-key\":\"year\""), json);
         assertTrue(
                 json.contains("\"colorKey\":\"temperature\"") || json.contains("\"color-key\":\"temperature\""), json);
-        assertTrue(
-                json.contains("\"colorRange\":[\"#43a2ca\",\"#a8ddb5\",\"#f0f9e8\"]")
-                        || json.contains("\"color-range\":[\"#43a2ca\",\"#a8ddb5\",\"#f0f9e8\"]"),
-                json);
+        // AG Charts 14 removed colorRange: the legacy setter must emit colorScale.fills instead
+        assertFalse(json.contains("colorRange"), json);
+        assertTrue(json.contains("\"colorScale\":{\"fills\":[{\"color\":\"#43a2ca\"},{\"color\":\"#a8ddb5\"},{\"color\":\"#f0f9e8\"}]}"), json);
 
         // Gradient legend
         assertTrue(json.contains("\"gradientLegend\""), "Expected gradientLegend block in JSON: " + json);
