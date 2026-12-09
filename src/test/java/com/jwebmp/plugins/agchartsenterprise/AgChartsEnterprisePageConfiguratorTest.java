@@ -51,6 +51,12 @@ class AgChartsEnterprisePageConfiguratorTest {
         Arrays.stream(refs).forEach(r -> byName.put(r.value(), r.reference()));
         assertEquals("ag-charts-enterprise", byName.get("AgChartsEnterpriseModule"));
         assertEquals("ag-charts-angular", byName.get("AgChartsModule"));
+        // AG Charts 11+ refuses to create a chart until a module bundle is registered (found by the browser check on the community plugin)
+        assertEquals("ag-charts-enterprise", byName.get("AllEnterpriseModule"));
+        assertEquals("ag-charts-enterprise", byName.get("ModuleRegistry"));
+        com.jwebmp.core.base.angular.client.annotations.boot.NgBootConstructorBody body = AgChartsEnterprisePageConfigurator.class
+                .getAnnotation(com.jwebmp.core.base.angular.client.annotations.boot.NgBootConstructorBody.class);
+        assertEquals("ModuleRegistry.registerModules([AllEnterpriseModule]);", body.value());
     }
 
     @Test
