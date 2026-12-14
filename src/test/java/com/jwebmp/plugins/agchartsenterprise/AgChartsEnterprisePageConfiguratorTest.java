@@ -44,6 +44,19 @@ class AgChartsEnterprisePageConfiguratorTest {
     }
 
     @Test
+    void combinedBootImportsUseOneSourcePerLocalName() {
+        Map<String, String> sources = new HashMap<>();
+        for (var plugin : java.util.List.of(AgChartsPageConfigurator.class, AgChartsEnterprisePageConfigurator.class)) {
+            for (var ref : plugin.getAnnotationsByType(NgBootImportReference.class)) {
+                String localName = ref.value().replaceFirst("^.* as ", "");
+                sources.putIfAbsent(localName, ref.reference());
+                assertEquals(sources.get(localName), ref.reference(), "Conflicting import for " + localName);
+            }
+        }
+        assertEquals("ag-charts-community", sources.get("AgChartsModuleRegistry"));
+    }
+
+    @Test
     void registersEnterpriseModuleAndAngularModuleAtBoot() {
         NgBootImportReference[] refs = AgChartsEnterprisePageConfigurator.class
                 .getAnnotationsByType(NgBootImportReference.class);
@@ -53,7 +66,7 @@ class AgChartsEnterprisePageConfiguratorTest {
         assertEquals("ag-charts-angular", byName.get("AgChartsModule"));
         // AG Charts 11+ refuses to create a chart until a module bundle is registered (found by the browser check on the community plugin)
         assertEquals("ag-charts-enterprise", byName.get("AllEnterpriseModule as AgChartsAllEnterpriseModule"));
-        assertEquals("ag-charts-enterprise", byName.get("ModuleRegistry as AgChartsModuleRegistry"));
+        assertEquals("ag-charts-community", byName.get("ModuleRegistry as AgChartsModuleRegistry"));
         com.jwebmp.core.base.angular.client.annotations.boot.NgBootConstructorBody body = AgChartsEnterprisePageConfigurator.class
                 .getAnnotation(com.jwebmp.core.base.angular.client.annotations.boot.NgBootConstructorBody.class);
         assertEquals("AgChartsModuleRegistry.registerModules([AgChartsAllEnterpriseModule]);", body.value());

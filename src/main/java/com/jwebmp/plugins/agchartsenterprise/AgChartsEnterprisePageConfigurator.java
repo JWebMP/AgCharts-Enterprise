@@ -32,7 +32,7 @@ import lombok.Setter;
         value = "AgChartsEnterpriseModule",
         reference = "ag-charts-enterprise")
 @com.jwebmp.core.base.angular.client.annotations.boot.NgBootImportReference(value = "AllEnterpriseModule as AgChartsAllEnterpriseModule", reference = "ag-charts-enterprise")
-@com.jwebmp.core.base.angular.client.annotations.boot.NgBootImportReference(value = "ModuleRegistry as AgChartsModuleRegistry", reference = "ag-charts-enterprise")
+@com.jwebmp.core.base.angular.client.annotations.boot.NgBootImportReference(value = "ModuleRegistry as AgChartsModuleRegistry", reference = "ag-charts-community")
 // AG Charts 11+ throws "No modules have been registered" until a bundle is registered; the enterprise bundle includes the community charts
 @com.jwebmp.core.base.angular.client.annotations.boot.NgBootConstructorBody("AgChartsModuleRegistry.registerModules([AgChartsAllEnterpriseModule]);")
 @com.jwebmp.core.base.angular.client.annotations.boot.NgBootImportReference(
